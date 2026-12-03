@@ -127,11 +127,12 @@
   .ctl input { font: inherit; width: 4.6em; padding: 2px 7px; border: 1px solid #c3ccd4; border-radius: 7px; }
   .ctl .hint { margin-left: auto; color: var(--faint); font-size: .84rem; }
 
-  .groups { margin-top: 30px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px 14px; }
+  .groups { margin-top: 30px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 26px 14px; align-items: end; }
   .group { grid-column: span var(--n); }
   .group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sub); }
   .group h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .picks { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 14px; }
+  .pick { min-height: 196px; }
   .pick { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 0; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 12px;
     overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
   .pick:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
@@ -372,7 +373,8 @@
   <div class="wrap">
     <p class="eyebrow">Videos</p>
     <h2>What the full endpoint costs, and what EditGoal keeps</h2>
-    <p class="lead">Examples on the backbones with learned endpoint conditioning. Each video plays No endpoint, Full endpoint, and
+    <p class="lead">Examples on the backbones with learned endpoint conditioning, and the purple bus on Wan2.2-Turbo for background
+      reversal. Each video plays No endpoint, Full endpoint, and
       EditGoal of the same video model side by side, for one prompt and seed. Pick an example below.</p>
     <ul class="legend">
       <li><span class="tag bad">&#10005; hard cut</span>Red: the artifact while it happens</li>
@@ -394,6 +396,9 @@
       </div></div>
       <div class="group" style="--n:1"><h3>Hard cut</h3><div class="picks">
         <button class="pick" type="button" data-id="sunglasses" aria-pressed="false"><img src="static/videos/sunglasses_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Chameleon behind sunglasses</span></span></button>
+      </div></div>
+      <div class="group" style="--n:1"><h3>Background reversal</h3><div class="picks">
+        <button class="pick" type="button" data-id="bus" aria-pressed="false"><img src="static/videos/bus_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.2-Turbo</span><span class="t">Purple city bus</span></span></button>
       </div></div>
     </div>
 
@@ -528,7 +533,7 @@
   </div>
 </footer>
 <script>
-const EX = {"painter": {"w": 1920, "h": 684, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A white wall shows a grey `W` after a person paints it.", "tag": "painter does not move", "ours": "painter paints"}, "cake": {"w": 1920, "h": 720, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A cake roatates and its frosting changes from a gradient of yellow, orange and pink to a gradient of purple, cyan and green.", "tag": "cake does not rotate", "ours": "cake rotates"}, "crane": {"w": 1920, "h": 684, "frames": 97, "fps": 16.0, "backbone": "MfM", "prompt": "A piece of paper folding from flat to a crane shape.", "tag": "hands do not move", "ours": "a hand folds the paper"}, "sculpture_h3": {"w": 1920, "h": 684, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sculpture_vace": {"w": 1920, "h": 736, "frames": 81, "fps": 16.0, "backbone": "Wan2.1-VACE", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sunglasses": {"w": 1920, "h": 764, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A green chameleon turns pink behind a pair of sunglasses with pink frames.", "tag": "hard cut", "ours": "color spreads gradually"}};
+const EX = {"painter": {"w": 1920, "h": 684, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A white wall shows a grey `W` after a person paints it.", "tag": "painter does not move", "ours": "painter paints"}, "cake": {"w": 1920, "h": 720, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A cake roatates and its frosting changes from a gradient of yellow, orange and pink to a gradient of purple, cyan and green.", "tag": "cake does not rotate", "ours": "cake rotates"}, "crane": {"w": 1920, "h": 684, "frames": 97, "fps": 16.0, "backbone": "MfM", "prompt": "A piece of paper folding from flat to a crane shape.", "tag": "hands do not move", "ours": "a hand folds the paper"}, "sculpture_h3": {"w": 1920, "h": 684, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sculpture_vace": {"w": 1920, "h": 736, "frames": 81, "fps": 16.0, "backbone": "Wan2.1-VACE", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sunglasses": {"w": 1920, "h": 764, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A green chameleon turns pink behind a pair of sunglasses with pink frames.", "tag": "hard cut", "ours": "color spreads gradually"}, "bus": {"w": 1920, "h": 764, "frames": 121, "fps": 24.0, "backbone": "Wan2.2-Turbo", "prompt": "A purple city bus is moving steadily along a street lined with trees and construction barriers.", "tag": "background returns", "ours": "background keeps moving"}};
 const V = document.getElementById("p-video"), box = document.getElementById("p-frame");
 const picks = [...document.querySelectorAll(".pick")], rates = [...document.querySelectorAll(".ctl [data-rate]")];
 let cur = null;
