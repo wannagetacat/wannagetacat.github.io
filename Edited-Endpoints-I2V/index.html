@@ -95,6 +95,8 @@
   h1 .hy { margin: 0 -.045em; }
   .tagline { margin: 0 auto 36px; max-width: 720px; font-size: clamp(1.08rem, 1.9vw, 1.3rem); line-height: 1.5; color: var(--ink2); text-wrap: balance; }
   .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; margin: 0 0 14px; font-size: 1.12rem; font-weight: 600; }
+  .authors a { color: inherit; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 5px; transition: color .15s, text-decoration-color .15s; }
+  .authors a:hover { color: var(--ours); text-decoration-color: var(--ours); }
   .authors sup, .affil sup, .corr sup { color: var(--ink3); }
   .affil { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 30px; margin: 0 0 8px; color: var(--ink2); font-size: .98rem; }
   .affil span { display: inline-flex; align-items: center; gap: 8px; }
@@ -436,7 +438,7 @@
     <p class="tagline">Which part of an edited endpoint should constrain a video's future?</p>
     <p class="authors">
       <span>Sihyun Kim<sup>1</sup></span>
-      <span>Sanghyun Jo<sup>1,2,†</sup></span>
+      <span><a href="https://shjo-april.github.io/">Sanghyun Jo</a><sup>1,2,†</sup></span>
       <span>Kyungsu Kim<sup>1,†</sup></span>
     </p>
     <p class="affil">
