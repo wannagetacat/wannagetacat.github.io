@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edited Endpoints as Partial Goals for Image-to-Video Generation</title>
-<meta name="description" content="Edited endpoint images make the target of an image-to-video transition explicit, but also preserve source context. We measure the temporal artifacts this induces and study Partial, a selective terminal constraint.">
-<meta property="og:title" content="Edited Endpoints as Partial Goals for Image-to-Video Generation">
-<meta property="og:description" content="Full-frame endpoint conditioning turns preserved source context into requirements on the video's final state. We measure the resulting temporal artifacts and study Partial, a selective terminal constraint.">
+<title>Edited Endpoints as Selective Goals for Image-to-Video Generation</title>
+<meta name="description" content="Constraining a whole edited endpoint adds background reversals, suppressed motion, and cuts to image-to-video generation. EditGoal constrains the last frame only inside the edit mask and is training-free.">
+<meta property="og:title" content="Edited Endpoints as Selective Goals for Image-to-Video Generation">
+<meta property="og:description" content="Constraining a whole edited endpoint adds background reversals, suppressed motion, and cuts to image-to-video generation. EditGoal constrains the last frame only inside the edit mask and is training-free.">
 <meta property="og:image" content="https://wannagetacat.github.io/Edited-Endpoints-I2V/static/images/social_preview.jpg">
 <meta property="og:url" content="https://wannagetacat.github.io/Edited-Endpoints-I2V/">
 <meta name="twitter:card" content="summary_large_image">
@@ -143,24 +143,42 @@
   @media (max-width: 420px) {
     .stats { grid-template-columns: 1fr; }
   }
+
+  h3.sub { font-size: 1.15rem; margin: 64px 0 22px; text-align: center; color: var(--text); }
+  h2 + h3.sub { margin-top: 0; }
+  figure img.narrow { max-width: 780px; }
+  .tablewrap { overflow-x: auto; margin-top: 56px; }
+  table.main { border-collapse: collapse; margin: 0 auto; font-size: 0.9rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  table.main th, table.main td { padding: 5px 14px; text-align: right; white-space: nowrap; }
+  table.main th:first-child, table.main td:first-child { text-align: left; }
+  table.main thead th { font-weight: 600; border-bottom: 1px solid var(--text); }
+  table.main thead tr:first-child th { border-top: 2px solid var(--text); border-bottom: none; text-align: center; }
+  table.main tr.group td { font-style: italic; color: var(--muted); text-align: left; padding-top: 12px; border-top: 1px solid var(--line); }
+  table.main tr.ours td { background: #e6f1e6; }
+  table.main tr.ours td:first-child, table.main tr.full td:first-child { padding-left: 30px; }
+  table.main tr.first td { padding-top: 10px; }
+  table.main tbody tr:last-child td { border-bottom: 2px solid var(--text); }
+  table.main u { text-underline-offset: 3px; }
+  .tablecap { font-size: 0.92rem; color: var(--muted); line-height: 1.6; max-width: 860px; margin: 16px auto 0; }
+  .tablecap b { color: var(--text); }
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="Sections">
   <div class="inner">
-    <a class="brand" href="#top">Edited Endpoints as Partial Goals</a>
+    <a class="brand" href="#top">EditGoal</a>
     <a href="#overview">Overview</a>
-    <a href="#findings">Findings</a>
-    <a href="#example">Example</a>
-    <a href="#analysis">Analysis</a>
+    <a href="#method">Method</a>
+    <a href="#examples">Examples</a>
+    <a href="#results">Results</a>
     <a href="#limitation">Limitation</a>
     <a href="#bibtex">BibTeX</a>
   </div>
 </nav>
 <main id="top">
   <header>
-    <h1>Edited Endpoints as Partial Goals for Image-to-Video Generation</h1>
-    <p class="tagline">Which parts of an edited endpoint should constrain a video's future?</p>
+    <h1>Edited Endpoints as Selective Goals for Image-to-Video Generation</h1>
+    <p class="tagline">Which part of an edited endpoint should constrain a video's future?</p>
     <p class="authors">
       <span>Sihyun Kim<sup>1</sup></span>
       <span>Sanghyun Jo<sup>1,2,†</sup></span>
@@ -173,159 +191,248 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg>
         Paper (coming soon)
       </span>
-      <span class="btn soon" title="Released upon publication">
+      <span class="btn soon" title="Coming soon">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
         Code (coming soon)
       </span>
     </div>
-    <p class="release-note">Code and data will be released upon publication.</p>
+    <p class="release-note">Code and data will be released.</p>
   </header>
 
   <figure>
-    <img src="static/images/endpoint_overview.webp" width="1815" height="535"
-         alt="An edited endpoint changes the bus to purple while preserving the source scene. Full conditioning constrains the whole terminal frame; Partial constrains only the edit-relevant support.">
-    <figcaption><b>Edited endpoints preserve context that need not specify the video's future.</b>
-      Full-frame endpoint conditioning constrains both requested appearance and preserved context. Partial constrains only
-      estimated edit-relevant support M<sub>0</sub> from image-editor attention (blue outline); washed-out positions retain the video prediction.
-      Source frame: DAVIS <i>bus</i> (<a href="https://openaccess.thecvf.com/content_cvpr_2016/html/Perazzi_A_Benchmark_Dataset_CVPR_2016_paper.html">Perazzi et al., CVPR 2016</a>)
-      via <a href="https://huggingface.co/datasets/LIMinghan/FiVE-Fine-Grained-Video-Editing-Benchmark">FiVE-Bench</a>
-      (<a href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_FiVE-Bench_A_Fine-grained_Video_Editing_Benchmark_for_Evaluating_Emerging_Diffusion_ICCV_2025_paper.html">Li et al., ICCV 2025</a>),
-      licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; resized and edited.</figcaption>
+    <video src="static/videos/snowman_wan22.mp4" poster="static/videos/snowman_wan22.jpg" width="1936" height="412"
+           autoplay muted loop playsinline controls preload="metadata"
+           aria-label="Snowman video without an endpoint, with the full endpoint, and with EditGoal, side by side."></video>
+    <figcaption><b>&ldquo;A snowman melting from a structured figure to an unrecognizable heap.&rdquo;</b>
+      Wan2.2-Turbo, same source image and seed. Without an endpoint the snowman is still standing at the last frame. The full
+      endpoint reaches the heap but jumps to the edited image between two adjacent frames. EditGoal reaches it without a cut.</figcaption>
+  </figure>
+  <figure>
+    <img src="static/images/teaser_filmstrip.webp" width="2000" height="782"
+         alt="Frames of the snowman video under No endpoint, Full endpoint, and EditGoal, with the hard cut of the full endpoint enlarged.">
+    <figcaption><b>Constraining the whole edited endpoint completes the transition but adds a hard cut, whereas constraining
+      only the edit completes it without one.</b> EditGoal is not a new model. It constrains only the edit mask
+      M<sub>0</sub> of the same endpoint.</figcaption>
   </figure>
 
   <div id="overview" class="insight">
     <span class="label">Key insight</span>
-    <p>An edited endpoint carries the requested change, but it also keeps the rest of the scene in the source image's layout.
-      Imposing the whole frame turns that preserved context into requirements on the video's final state, a
-      <b>spatial over-specification</b> that shows up as discontinuities, late background reversals, and motion suppression.
-      Imposing only the <b>edit-relevant support</b> keeps completion comparable to full-frame conditioning while reducing these artifacts.</p>
+    <p>An edited endpoint carries the requested change, but it also keeps the unedited background in the source image's layout.
+      Constraining the whole last frame makes that background a requirement on where things must be at the end of the video, a
+      <b>spatial over-specification</b> that shows up as late background reversals, suppressed motion, and abrupt cuts.
+      <b>EditGoal</b> constrains the last frame only inside the edit mask and leaves the background to the video model.</p>
   </div>
 
   <div class="stats">
     <div class="stat">
-      <div class="value">5 models</div>
-      <div class="desc">training-free and learned alike show significant temporal artifacts under full-frame endpoints, in model-specific forms</div>
+      <div class="value">8 models</div>
+      <div class="desc">show background reversals, suppressed motion, or cuts under the full endpoint, with training-free and learned conditioning alike</div>
     </div>
     <div class="stat">
-      <div class="value">&minus;38%</div>
-      <div class="desc">HC (&minus;37.5%) and BMR (&minus;38.8%) on HunyuanVideo-1.5 when only the preserved context is replaced, at unchanged full-frame support</div>
+      <div class="value">&le; 3 pp</div>
+      <div class="desc">TCR gap between EditGoal and the full endpoint on each of seven backbones, with no significant difference</div>
     </div>
     <div class="stat">
-      <div class="value">35&ndash;68%</div>
-      <div class="desc">lower BMR with Partial than with Full on three backbones, with TCR within 2.1 pp of Full</div>
+      <div class="value">92%</div>
+      <div class="desc">of the rise in background reversal (BMR) removed under last-frame projection, and 68% of the rise in hard cuts (HC)</div>
     </div>
     <div class="stat">
-      <div class="value">+12.2 pp</div>
-      <div class="desc">Dynamic Degree when Frame Guidance's loss is restricted to M<sub>0</sub>, back to the Endpoint-free level with the completion gain kept</div>
+      <div class="value">65%</div>
+      <div class="desc">of the suppressed motion recovered under learned endpoint conditioning (+13.1 pp Dynamic Degree)</div>
     </div>
   </div>
 
   <section>
     <h2>Abstract</h2>
-    <p class="abstract narrow">Edited endpoint images make the target of an image-to-video transition explicit and can improve transition completion,
-      but also preserve context in the source image's layout. Full-frame endpoint conditioning turns this preserved context into
-      requirements on the video's final state, potentially inducing temporal artifacts. We measure discontinuity with Hard-Cut (HC),
-      late background reversal with Background Motion Reversal (BMR), and motion suppression with Dynamic Degree (DD). These artifacts
-      appear across five video models spanning training-free and learned endpoint conditioning, in model-specific forms. We study
-      Partial, a selective conditioning scheme that constrains only an edit-relevant region estimated from image-editor attention and
-      leaves the remaining terminal content to the video model. Across three backbones on TC-Bench-I2V, Partial reduces temporal
-      artifacts relative to full-frame conditioning, with no significant difference in Transition Completion Ratio (TCR); on
-      Wan2.2-Turbo, uniformly weakening conditioning does not reproduce these reductions. A donor-context intervention keeps
-      full-frame conditioning and replaces only the context outside the edit-relevant region with the final frame of a Partial video.
-      It lowers HC and BMR on HunyuanVideo-1.5 and lowers BMR while restoring DD on Wan2.2-Turbo, with no significant difference in
-      TCR, so constraint extent alone does not account for these artifacts. Together, these findings suggest that edited endpoints
-      should serve as partial future goals, although edit relevance does not guarantee future validity.</p>
+    <p class="abstract narrow">Given a source image and a transition prompt, image-to-video generation should produce a video that
+      starts from the image and completes the described transition. Editing the source image and imposing the result as the
+      video's last frame makes the target explicit and often raises completion, but constraining this whole edited endpoint also
+      introduces late reversals of background motion, suppressed motion, and abrupt cuts across eight video models. We trace
+      these artifacts to the unedited background that the endpoint keeps in its source layout, a spatial over-specification, and
+      propose EditGoal, which uses the edited endpoint as a selective goal. It constrains the last frame only inside an edit mask
+      taken from the image editor's attention and leaves the unedited background to the video model. EditGoal is training-free
+      and works through each backbone's own way of imposing an endpoint: last-frame projection, a learned context mask, or
+      keyframe tokens. On TC-Bench-I2V with Wan2.2, HunyuanVideo-1.5, SANA-Video, LTX-2.5, MiniMax-H3, Wan2.1-VACE, and MfM,
+      EditGoal combines the transition completion of the full endpoint with most of the temporal quality of generation without
+      one: it reduces background reversals and cuts under projection and recovers suppressed motion under learned conditioning,
+      with higher VBench frame quality on five backbones and no loss on VideoScore2. With the whole last frame still constrained,
+      swapping only the unedited background for a plausible future one also reduces the artifacts, whereas weakening the whole
+      endpoint does not reproduce the reduction. What matters is which part of an edited endpoint constrains the future, not how
+      strongly.</p>
   </section>
 
-  <section id="findings">
-    <h2>Key findings</h2>
-    <div class="findings">
+  <section id="method">
+    <h2>EditGoal: constraining only the edit</h2>
+    <figure>
+      <img src="static/images/endpoint_overview.webp" width="2000" height="303" loading="lazy"
+           alt="An image editor turns the bus purple and keeps the background in its source layout. The full endpoint constrains the whole last frame, EditGoal only the edit mask. A control swaps the background outside the mask.">
+      <figcaption><b>Edited endpoints keep a source-time background that need not hold at the end of the video.</b>
+        (a) The purple bus is what the video should show at its end, but the background keeps the layout of the source image.
+        (b) The full endpoint constrains the whole last frame, whereas EditGoal constrains only the edit mask M<sub>0</sub>
+        (blue outline). (c) Control: the background swap takes everything outside M<sub>0</sub> from the last frame of an
+        EditGoal video and constrains the whole last frame again.
+        Source frame: DAVIS <i>bus</i> (<a href="https://openaccess.thecvf.com/content_cvpr_2016/html/Perazzi_A_Benchmark_Dataset_CVPR_2016_paper.html">Perazzi et al., CVPR 2016</a>)
+        via <a href="https://huggingface.co/datasets/LIMinghan/FiVE-Fine-Grained-Video-Editing-Benchmark">FiVE-Bench</a>
+        (<a href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_FiVE-Bench_A_Fine-grained_Video_Editing_Benchmark_for_Evaluating_Emerging_Diffusion_ICCV_2025_paper.html">Li et al., ICCV 2025</a>),
+        licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; resized and edited.</figcaption>
+    </figure>
+    <figure>
+      <img src="static/images/mask_steps.webp" width="2000" height="294" loading="lazy"
+           alt="Editor attention to the phrases city bus and purple, a two-component Gaussian mixture, and Ising smoothing give the edit mask.">
+      <figcaption><b>The edit mask comes from the image editor's own attention.</b> (1) Attention of the editor to the object
+        phrase and the edit phrase while it produces the endpoint. (2) A two-component Gaussian mixture splits the map into
+        high- and low-attention cells. (3) An Ising prior removes isolated cells and fills small holes. No segmentation model
+        or user-drawn mask is needed.</figcaption>
+    </figure>
+    <div class="findings" style="margin-top:44px">
       <div class="finding">
-        <span class="num">01</span>
-        <h3>Terminal content matters beyond constraint extent</h3>
-        <p>With full-frame support unchanged, the donor-context intervention lowers HC and BMR on HunyuanVideo-1.5, and lowers
-          BMR while restoring DD on Wan2.2-Turbo.</p>
+        <span class="num">PROJECTION</span>
+        <h3>Wan2.2, HunyuanVideo-1.5, SANA-Video</h3>
+        <p>These models take only a first frame, so the endpoint is imposed during sampling. EditGoal projects the last latent
+          frame onto the endpoint only inside the mask.</p>
       </div>
       <div class="finding">
-        <span class="num">02</span>
-        <h3>Support area and placement yield distinct trade-offs</h3>
-        <p>On Wan2.2-Turbo, edit-relevant placement favors completion at matched area; shrinking support lowers HC, whereas
-          enlarging it raises BMR. Tested global softening does not reproduce Partial's artifact reductions.</p>
+        <span class="num">CONTEXT MASK</span>
+        <h3>Wan2.1-VACE, MfM</h3>
+        <p>These models are trained with spatially masked conditioning. Their own context mask keeps the endpoint only
+          inside the edit mask.</p>
       </div>
       <div class="finding">
-        <span class="num">03</span>
-        <h3>Partial reduces temporal artifacts at comparable completion</h3>
-        <p>Across three backbones, Partial mitigates temporal artifacts relative to full-frame endpoint conditioning at comparable
-          TCR. Restricting Frame Guidance to the same support likewise keeps its completion gain and removes its motion suppression.</p>
+        <span class="num">KEYFRAME TOKENS</span>
+        <h3>LTX-2.5, MiniMax-H3</h3>
+        <p>These models condition on keyframe tokens. EditGoal supplies only the last-frame tokens inside the edit mask.</p>
       </div>
     </div>
   </section>
 
-  <section id="example">
-    <h2>Full-frame endpoints pull the background back</h2>
-    <p class="lead narrow">Both videos turn the bus purple. Under Full, the video must end exactly on the edited endpoint, including
-      its unchanged background, so the scene returns to the first frame's layout. Under Partial, only the bus is constrained and the
-      camera keeps following it.</p>
+  <section id="examples">
+    <h2>What the full endpoint costs, and what EditGoal keeps</h2>
+
+    <h3 class="sub">Background reversal</h3>
     <figure>
-      <video src="static/videos/bus_full_vs_partial.mp4" poster="static/videos/bus_full_vs_partial.jpg" width="1616" height="492"
+      <video src="static/videos/bus_wan22.mp4" poster="static/videos/bus_wan22.jpg" width="1936" height="412"
              autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Purple-bus video under Full and Partial, side by side."></video>
-      <figcaption>Wan2.2-Turbo, same source image, edited endpoint, prompt, and seed for both videos.</figcaption>
+             aria-label="Purple-bus video without an endpoint, with the full endpoint, and with EditGoal, side by side."></video>
+      <figcaption><b>&ldquo;A purple city bus is moving steadily along a street lined with trees and construction barriers.&rdquo;</b>
+        Wan2.2-Turbo. With the full endpoint, the background moves away and then returns to the layout of the source image.
+        EditGoal constrains only the bus, so the bus turns purple while the background keeps moving.</figcaption>
     </figure>
     <figure>
-      <img src="static/images/bus_bmr.webp" width="1924" height="507" loading="lazy"
-           alt="Frames of the purple-bus video under Full and Partial, and background motion over time: Full reverses in the second half, Partial does not.">
-      <figcaption><b>Background Motion Reversal on the purple-bus example.</b> (a) Frames of the two videos above. (b) Background
-        motion outside M<sub>0</sub>, projected on its early direction and normalized: Full reverses in the second half (BMR 0.95),
-        Partial does not (BMR 0.00). BMR is the share of second-half along-axis motion that runs backward.</figcaption>
+      <img src="static/images/artifacts.webp" width="2000" height="598" loading="lazy"
+           alt="Frames of the three bus videos with the source layout outlined, and the shift of the background over time: it returns to zero under the full endpoint.">
+      <figcaption><b>Background reversal of the full endpoint and how BMR measures it.</b> Cyan outlines mark the background
+        layout of the source image. The curves track background keypoints from the first frame. Under the full endpoint, late
+        motion runs against the early direction (BMR 0.63); under EditGoal it does not (BMR 0.00).</figcaption>
+    </figure>
+
+    <h3 class="sub">Hard cut</h3>
+    <figure>
+      <video src="static/videos/opera_hunyuan.mp4" poster="static/videos/opera_hunyuan.jpg" width="1936" height="412"
+             muted loop playsinline controls preload="metadata"
+             aria-label="Opera actor video on HunyuanVideo-1.5 without an endpoint, with the full endpoint, and with EditGoal."></video>
+      <figcaption><b>&ldquo;A Chinese opera actor's face rapidly changing from red to blue as he unfolds a hand fan and turns
+        head away and then back.&rdquo;</b> HunyuanVideo-1.5, same seed. The full endpoint jumps to the edited image near the
+        end of the video.</figcaption>
+    </figure>
+
+    <h3 class="sub">Suppressed motion</h3>
+    <figure>
+      <video src="static/videos/painter_ltx25.mp4" poster="static/videos/painter_ltx25.jpg" width="1936" height="412"
+             muted loop playsinline controls preload="metadata"
+             aria-label="Painter video on LTX-2.5 without an endpoint, with the full endpoint, and with EditGoal."></video>
+      <figcaption><b>&ldquo;A white wall shows a grey `W` after a person paints it.&rdquo;</b> LTX-2.5, same seed. The full
+        endpoint freezes the painter while the letter appears. With EditGoal the painter paints it.</figcaption>
+    </figure>
+    <figure>
+      <img src="static/images/qualitative_backbones.webp" width="2000" height="570" loading="lazy"
+           alt="Frames of the opera actor and painter examples under the three conditions.">
+      <figcaption><b>On HunyuanVideo-1.5 and LTX-2.5, the full endpoint completes the transition with a temporal artifact, and
+        EditGoal completes it without one.</b> Red outlines mark the frames that show each failure.</figcaption>
     </figure>
   </section>
 
-  <section id="analysis">
-    <h2>Terminal content, not only constraint extent</h2>
-    <p class="narrow">Full-frame endpoint conditioning and Partial differ in both the imposed terminal content and the constraint
-      extent. The donor-context intervention keeps the edited endpoint inside M<sub>0</sub>, substitutes the final frame of a paired
-      Partial rollout outside it, and constrains the entire terminal frame with the same full-frame projection.</p>
+  <section id="results">
+    <h2>Completion of the full endpoint, temporal quality close to no endpoint</h2>
+    <p class="lead narrow">103 TC-Bench-I2V prompts with five paired seeds per condition. No endpoint has the fewest artifacts
+      and the full endpoint the highest completion. EditGoal comes close to both.</p>
     <figure>
-      <img src="static/images/context_intervention.webp" width="1815" height="1513" loading="lazy"
-           alt="Donor-context construction, paired differences against Original Full, and an example where the Full discontinuity disappears.">
-      <figcaption><b>Terminal content, not only constraint extent, affects temporal artifacts.</b>
-        (a) The donor-context endpoint keeps the edited endpoint inside M<sub>0</sub> (blue outline) and uses the final frame of a
-        paired Partial rollout outside it (orange tint). (b) Donor-context minus Original Full with paired 95% CIs over 103 prompts
-        and five seeds; open markers are not significant; ticks mark Partial minus Original Full. (c) HunyuanVideo-1.5: the
-        Original Full discontinuity between frames 114 and 117 is absent under Donor-context Full.</figcaption>
+      <img src="static/images/pooled_tradeoff.webp" width="2000" height="725" loading="lazy"
+           alt="Completion against hard cuts, background reversal, and motion, pooled over seven backbones. EditGoal lies above the line between the two baselines.">
+      <figcaption><b>EditGoal lies beyond every mixture of the two baselines.</b> Levels pooled over the seven backbones,
+        with each axis oriented so that the upper right is better. Dashed line: using the full endpoint for a share of the
+        videos and No endpoint for the rest. Percentages: the share of the artifact added by the full endpoint that EditGoal
+        removes.</figcaption>
     </figure>
-  </section>
 
-  <section>
-    <h2>Partial versus full-frame conditioning</h2>
-    <figure>
-      <img src="static/images/paired_effects.png" width="1815" height="931" loading="lazy"
-           alt="Paired differences with 95% confidence intervals for TCR, HC, DD, and BMR on three backbones.">
-      <figcaption><b>Partial reduces temporal artifacts relative to Full.</b> (a) Partial minus Full and (b) Partial minus
-        Endpoint-free, as paired differences with 95% CIs over 103 TC-Bench-I2V prompts and five seeds; open markers are not
-        significant.</figcaption>
-    </figure>
-  </section>
+    <div class="tablewrap">
+      <table class="main">
+        <thead>
+          <tr><th></th><th colspan="3">Temporal artifacts</th><th colspan="2">Transition completion</th></tr>
+          <tr><th>Method</th><th>BMR &darr;</th><th>DD &uarr;</th><th>HC &darr;</th><th>TCR &uarr;</th><th>TC-Score &uarr;</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="6">Training-free last-frame projection</td></tr>
+          <tr class="first"><td>Wan2.2-Turbo</td><td><b>0.360</b></td><td><b>79.4</b></td><td><b>4.57</b></td><td>33.79</td><td>0.784</td></tr>
+          <tr class="full"><td>+ Full endpoint</td><td>0.599</td><td>66.8</td><td>6.47</td><td><u>41.94</u></td><td><b>0.835</b></td></tr>
+          <tr class="ours"><td>+ EditGoal (Ours)</td><td><u>0.387</u></td><td><u>76.7</u></td><td><u>5.76</u></td><td><b>42.91</b></td><td><u>0.819</u></td></tr>
+          <tr class="first"><td>HunyuanVideo-1.5</td><td><b>0.305</b></td><td><u>51.5</u></td><td><b>3.47</b></td><td>40.97</td><td><u>0.872</u></td></tr>
+          <tr class="full"><td>+ Full endpoint</td><td>0.585</td><td><b>52.6</b></td><td>12.96</td><td><b>46.60</b></td><td>0.859</td></tr>
+          <tr class="ours"><td>+ EditGoal (Ours)</td><td><u>0.333</u></td><td><u>51.5</u></td><td><u>5.69</u></td><td><u>44.47</u></td><td><b>0.880</b></td></tr>
+          <tr class="first"><td>SANA-Video</td><td><b>0.122</b></td><td><b>42.7</b></td><td><b>8.07</b></td><td>23.50</td><td>0.753</td></tr>
+          <tr class="full"><td>+ Full endpoint</td><td>0.420</td><td>32.8</td><td>9.77</td><td><b>35.73</b></td><td><b>0.794</b></td></tr>
+          <tr class="ours"><td>+ EditGoal (Ours)</td><td><u>0.135</u></td><td><u>42.3</u></td><td><u>8.80</u></td><td><u>35.34</u></td><td><b>0.794</b></td></tr>
+          <tr class="group"><td colspan="6">Learned endpoint conditioning</td></tr>
+          <tr class="first"><td>LTX-2.5</td><td><b>0.374</b></td><td><b>60.6</b></td><td>3.95</td><td>37.67</td><td>0.843</td></tr>
+          <tr class="full"><td>+ Full endpoint</td><td><u>0.376</u></td><td>33.8</td><td><b>3.27</b></td><td><u>45.63</u></td><td><b>0.892</b></td></tr>
+          <tr class="ours"><td>+ EditGoal (Ours)</td><td>0.404</td><td><u>53.2</u></td><td><u>3.62</u></td><td><b>45.83</b></td><td><u>0.876</u></td></tr>
+          <tr class="first"><td>MiniMax-H3</td><td><b>0.333</b></td><td><b>61.0</b></td><td>4.83</td><td><b>45.63</b></td><td>0.862</td></tr>
+          <tr class="full"><td>+ Full endpoint</td><td><u>0.429</u></td><td>41.0</td><td><b>4.11</b></td><td><u>44.47</u></td><td><b>0.876</b></td></tr>
+          <tr class="ours"><td>+ EditGoal (Ours)</td><td>0.458</td><td><u>53.2</u></td><td><u>4.78</u></td><td>43.69</td><td><u>0.874</u></td></tr>
+          <tr class="first"><td>Wan2.1-VACE-1.3B</td><td><b>0.376</b></td><td><b>53.8</b></td><td><u>6.70</u></td><td>27.38</td><td>0.794</td></tr>
+          <tr class="full"><td>+ Full endpoint</td><td>0.506</td><td>40.4</td><td><b>6.29</b></td><td><b>45.63</b></td><td><b>0.878</b></td></tr>
+          <tr class="ours"><td>+ EditGoal (Ours)</td><td><u>0.451</u></td><td><u>47.4</u></td><td>6.94</td><td><u>42.91</u></td><td><u>0.854</u></td></tr>
+          <tr class="first"><td>MfM</td><td><b>0.368</b></td><td><b>48.3</b></td><td><b>3.61</b></td><td>32.62</td><td>0.823</td></tr>
+          <tr class="full"><td>+ Full endpoint</td><td><u>0.387</u></td><td>28.2</td><td><u>4.13</u></td><td><b>43.88</b></td><td><b>0.887</b></td></tr>
+          <tr class="ours"><td>+ EditGoal (Ours)</td><td>0.429</td><td><u>41.9</u></td><td>4.22</td><td><u>40.97</u></td><td><u>0.866</u></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tablecap"><b>EditGoal balances transition completion and temporal artifacts.</b> BMR: background motion
+      reversal. DD: share of dynamic videos (%). HC: hard-cut score (&times;100). TCR: Transition Completion Ratio (%).
+      Bold: best; underline: second best, per model.</p>
 
-  <section>
-    <h2>Edit-relevant support from image-editor attention</h2>
-    <figure>
-      <img src="static/images/support_examples.webp" width="1815" height="1380" loading="lazy"
-           alt="Source images, edited endpoints, and estimated support masks for three prompts.">
-      <figcaption><b>Estimated edit-relevant support.</b> Source images, edited endpoints, and GMM&ndash;Ising masks for three
-        TC-Bench-I2V prompts. Blue marks support; percentages give the constrained area.</figcaption>
+    <figure style="margin-top:56px">
+      <img src="static/images/motion_tradeoff.webp" width="2000" height="841" loading="lazy"
+           alt="Changes from No endpoint in motion, hard cuts, and background reversal, pooled by how the endpoint is imposed.">
+      <figcaption><b>EditGoal lowers the cost of the full endpoint in both of its forms.</b> Changes from No endpoint, pooled
+        over the three projection backbones and over the four with learned conditioning. The full endpoint adds cuts and
+        reversal under projection and suppresses motion under learned conditioning. EditGoal keeps 94% of the completion gain
+        under projection and 83% under learned conditioning.</figcaption>
     </figure>
+    <figure>
+      <img class="narrow" src="static/images/human_votes.webp" width="2000" height="482" loading="lazy"
+           alt="Shares of rater votes on hard cuts and background reversal.">
+      <figcaption><b>People see fewer artifacts with EditGoal than with the full endpoint.</b> Ten raters, blinded, on Wan2.2
+        and HunyuanVideo-1.5. On hard cuts, 42.2% of the answers are votes for EditGoal and 14.2% for the full endpoint; on
+        background reversal, 56.1% and 8.8%.</figcaption>
+    </figure>
+
+    <div class="insight" style="margin-top:56px">
+      <span class="label">Controls</span>
+      <p>With the whole last frame still constrained, swapping only the unedited background for the last frame of an EditGoal
+        video reduces the artifacts. Weakening the whole endpoint does not reproduce EditGoal: at the same completion it has
+        more background reversal, less motion, and more cuts.</p>
+    </div>
   </section>
 
   <section id="limitation">
-    <h2>Limitation: edit relevance is not future validity</h2>
+    <h2>Limitation: the edit mask is not a validity mask</h2>
     <figure>
-      <img src="static/images/fixed_support_failure.webp" width="1815" height="845" loading="lazy"
-           alt="A preserved bus-stop sign disappears and then reappears near the end of a Partial video.">
-      <figcaption><b>Estimated edit-relevant support does not guarantee a future-valid terminal constraint.</b> An
-        endpoint-preserved sign is absent at frames 108 and 112 under Partial, then reappears at frame 114. Source frame
-        credited in the first figure.</figcaption>
+      <img src="static/images/fixed_support_failure.webp" width="2000" height="932" loading="lazy"
+           alt="A bus-stop sign inside the bus mask disappears and then reappears near the end of an EditGoal video.">
+      <figcaption><b>The mask marks what the edit changes, not what remains valid at the end of the video.</b> A bus-stop sign
+        in front of the bus lies mostly inside the bus mask, and under EditGoal the sign disappears and then reappears in the
+        last frames. Source frame credited above.</figcaption>
     </figure>
   </section>
 
@@ -334,7 +441,7 @@
     <div class="bibtex narrow">
       <button class="copy-btn" type="button" onclick="copyBib(this)">Copy</button>
 <pre><code id="bibtex-code">@article{kim2026edited,
-  title   = {Edited Endpoints as Partial Goals for Image-to-Video Generation},
+  title   = {Edited Endpoints as Selective Goals for Image-to-Video Generation},
   author  = {Kim, Sihyun and Jo, Sanghyun and Kim, Kyungsu},
   journal = {arXiv preprint},
   year    = {2026}
@@ -343,7 +450,7 @@
   </section>
 
   <footer>
-    <span>&copy; 2026 the authors. Code and data will be released upon publication.</span>
+    <span>&copy; 2026 the authors. Code and data will be released.</span>
     <a href="https://aibl.snu.ac.kr" aria-label="AIBL, Seoul National University"><img src="static/images/aibl_logo.png" alt="AIBL logo" width="820" height="720"></a>
   </footer>
 </main>
