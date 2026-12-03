@@ -259,12 +259,8 @@
       <div class="card"><img src="static/images/teaser_filmstrip.webp" width="2000" height="782"
            alt="Frames of the snowman video under No endpoint, Full endpoint, and EditGoal, with the hard cut of the full endpoint enlarged."></div>
       <figcaption><b>Constraining the whole edited endpoint completes the transition but adds a hard cut, whereas constraining
-        only the edit completes it without one.</b> Given a source image (t = 0) and a transition prompt, the video should start
-        from the image and complete the transition. All rows use the same video model, Wan2.2-Turbo. Without an endpoint, the
-        snowman is still standing at the last frame. Constraining the whole last frame to an edited endpoint (Full endpoint)
-        reaches the heap, but the video jumps to the edited image between two adjacent frames. EditGoal, which is not a new
-        model, constrains only the edit mask M<sub>0</sub> of the same endpoint, and the snowman collapses into a heap without
-        a cut.</figcaption>
+        only the edit completes it without one.</b> All rows use the same video model. EditGoal is not a new model: it constrains
+        only the edit mask M<sub>0</sub> of the same endpoint.</figcaption>
     </figure>
     <figure class="fig">
       <div class="card player">
@@ -272,8 +268,7 @@
                autoplay muted loop playsinline controls preload="metadata"
                aria-label="Snowman video without an endpoint, with the full endpoint, and with EditGoal, side by side."></video>
       </div>
-      <figcaption><b>The three videos of the figure above.</b> Red marks the hard cut of the full endpoint while it happens.
-        The curves show the CLIP similarity of adjacent frames.</figcaption>
+      <figcaption><b>The three videos of the figure above.</b></figcaption>
     </figure>
   </div>
 </section>
@@ -286,23 +281,6 @@
       layout. Constraining the whole last frame turns that unedited background into a requirement on the end of the video,
       a <b>spatial over-specification</b>. EditGoal constrains the last frame only inside the edit mask.</p>
     <div class="grid3">
-      <div class="card cond" style="--c:var(--no)">
-        <p class="name">No endpoint</p>
-        <p>Standard image-to-video generation from the source image and the prompt.</p>
-        <ul><li class="ok">fewest temporal artifacts</li><li class="no">transition often incomplete</li></ul>
-      </div>
-      <div class="card cond" style="--c:var(--full)">
-        <p class="name">Full endpoint</p>
-        <p>The edited image constrains the whole last frame, as in first-last-frame conditioning.</p>
-        <ul><li class="ok">highest completion</li><li class="no">background reversals, suppressed motion, hard cuts</li></ul>
-      </div>
-      <div class="card cond ours" style="--c:var(--ours)">
-        <p class="name">EditGoal (Ours)</p>
-        <p>The same endpoint constrains only the edit mask. Same model, training-free.</p>
-        <ul><li class="ok">completion of the full endpoint</li><li class="ok">most of the temporal quality of no endpoint</li></ul>
-      </div>
-    </div>
-    <div class="grid3 stats">
       <div class="card stat">
         <div class="value">8 models</div>
         <div class="desc">show background reversals, suppressed motion, or cuts under the full endpoint, with training-free and learned conditioning alike</div>
@@ -350,10 +328,9 @@
       <div class="card"><img src="static/images/endpoint_overview.webp" width="2000" height="303" loading="lazy"
            alt="An image editor turns the bus purple and keeps the background in its source layout. The full endpoint constrains the whole last frame, EditGoal only the edit mask. A control swaps the background outside the mask."></div>
       <figcaption><b>Edited endpoints keep a source-time background that need not hold at the end of the video.</b>
-        (a) The purple bus is what the video should show at its end, but the background keeps the layout of the source image.
-        (b) The full endpoint constrains the whole last frame, whereas EditGoal constrains only the edit mask M<sub>0</sub>
-        (blue outline). (c) Control: the background swap takes everything outside M<sub>0</sub> from the last frame of an
-        EditGoal video and constrains the whole last frame again.
+        (a) The edit is what the video should show at its end, but the background keeps the layout of the source image.
+        (b) The full endpoint constrains the whole last frame, EditGoal only the edit mask M<sub>0</sub>. (c) Control: the
+        background outside M<sub>0</sub> is swapped for the last frame of an EditGoal video.
         Source frame: DAVIS <i>bus</i> (<a href="https://openaccess.thecvf.com/content_cvpr_2016/html/Perazzi_A_Benchmark_Dataset_CVPR_2016_paper.html">Perazzi et al., CVPR 2016</a>)
         via <a href="https://huggingface.co/datasets/LIMinghan/FiVE-Fine-Grained-Video-Editing-Benchmark">FiVE-Bench</a>
         (<a href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_FiVE-Bench_A_Fine-grained_Video_Editing_Benchmark_for_Evaluating_Emerging_Diffusion_ICCV_2025_paper.html">Li et al., ICCV 2025</a>),
@@ -362,9 +339,7 @@
     <figure class="fig">
       <div class="card"><img src="static/images/mask_steps.webp" width="2000" height="294" loading="lazy"
            alt="Editor attention to the phrases city bus and purple, a two-component Gaussian mixture, and Ising smoothing give the edit mask."></div>
-      <figcaption><b>Estimating the edit mask.</b> (1) Attention of the editor to the object phrase and the edit phrase while
-        it produces the endpoint. (2) A two-component Gaussian mixture splits the map into high- and low-attention cells.
-        (3) An Ising prior removes isolated cells and fills small holes.</figcaption>
+      <figcaption><b>Estimating the edit mask</b> from the editor's attention to the object and edit phrases.</figcaption>
     </figure>
     <div class="grid3 how">
       <div class="card">
@@ -392,9 +367,7 @@
   <div class="wrap">
     <p class="eyebrow">Videos</p>
     <h2>What the full endpoint costs, and what EditGoal keeps</h2>
-    <p class="lead">Examples on the backbones with learned endpoint conditioning, and the purple bus on Wan2.2-Turbo for background
-      reversal. Each video plays No endpoint, Full endpoint, and
-      EditGoal of the same video model side by side, for one prompt and seed. Pick an artifact of the full endpoint to see it.</p>
+    <p class="lead">No endpoint, Full endpoint, and EditGoal of the same video model, for one prompt and seed.</p>
     <div class="arts" role="tablist" aria-label="Artifact of the full endpoint">
       <button class="art" type="button" role="tab" aria-selected="false" data-g="Suppressed motion" data-first="painter"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span class="name">Suppressed motion<small>measured by DD</small></span><span class="desc">The scene stays almost still while the edit appears, even when the prompt asks for motion.</span></button>
       <button class="art" type="button" role="tab" aria-selected="false" data-g="Hard cut" data-first="sunglasses"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h6l3 8h9"/><path d="M12 3v3M12 18v3" stroke-dasharray="1.5 3"/></svg></span><span class="name">Hard cut<small>measured by HC</small></span><span class="desc">The video jumps to the edited image between two adjacent frames.</span></button>
@@ -402,7 +375,7 @@
     </div>
     <div class="card player" id="player">
       <video id="p-video" controls muted playsinline preload="metadata"></video>
-      <div class="ctl"><b>Speed</b><button type="button" data-rate="0.25">0.25&#215;</button><button type="button" data-rate="0.5">0.5&#215;</button><button type="button" data-rate="1" class="on">1&#215;</button><span class="gap"></span><b>Frame</b><input id="p-frame" type="number" min="1" value="1" aria-label="frame"><span class="of" id="p-of"></span><span class="hint">Slow down or step by frame to see the artifact</span></div>
+      <div class="ctl"><b>Speed</b><button type="button" data-rate="0.25">0.25&#215;</button><button type="button" data-rate="0.5">0.5&#215;</button><button type="button" data-rate="1" class="on">1&#215;</button><span class="gap"></span><b>Frame</b><input id="p-frame" type="number" min="1" value="1" aria-label="frame"><span class="of" id="p-of"></span></div>
     </div>
     <div class="strip" id="strip">
       <div class="picks">
@@ -415,19 +388,6 @@
         <button class="pick" type="button" data-id="bus" aria-pressed="false"><img src="static/videos/bus_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.2-Turbo</span><span class="t">Purple city bus</span></span></button>
       </div>
     </div>
-    <ul class="legend">
-      <li><span class="tag bad">&#10005; artifact</span>Red tag: the artifact while it happens</li>
-      <li><span class="tag good">&#10003; avoided</span>Green tag: the condition without it</li>
-      <li><span><span class="badge good">&#10003;</span><span class="badge bad">&#10005;</span></span>Last frames: transition complete or incomplete (TC-Bench)</li>
-    </ul>
-
-    <figure class="fig" style="margin-top:64px">
-      <div class="card"><img src="static/images/artifacts.webp" width="2000" height="598" loading="lazy"
-           alt="Frames of the three bus videos with the source layout outlined, and the shift of the background over time: it returns to zero under the full endpoint."></div>
-      <figcaption><b>Background reversal of the full endpoint and how BMR measures it.</b> Cyan outlines mark the background
-        layout of the source image. The curves track background keypoints from the first frame. Under the full endpoint, late
-        motion runs against the early direction (BMR 0.63); under EditGoal it does not (BMR 0.00).</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -439,10 +399,8 @@
     <figure class="fig">
       <div class="card"><img src="static/images/pooled_tradeoff.webp" width="2000" height="725" loading="lazy"
            alt="Completion against hard cuts, background reversal, and motion, pooled over seven backbones. EditGoal lies above the line between the two baselines."></div>
-      <figcaption><b>EditGoal lies beyond every mixture of the two baselines.</b> Levels pooled over the seven backbones,
-        with each axis oriented so that the upper right is better. Dashed line: using the full endpoint for a share of the
-        videos and No endpoint for the rest. Percentages: the share of the artifact added by the full endpoint that EditGoal
-        removes.</figcaption>
+      <figcaption><b>EditGoal lies beyond every mixture of the two baselines.</b> Levels pooled over the seven backbones;
+        the upper right is better. Dashed line: the full endpoint for a share of the videos and No endpoint for the rest.</figcaption>
     </figure>
 
     <div class="card tablecard">
@@ -478,24 +436,19 @@
         </tbody>
       </table>
     </div>
-    <p class="cap"><b>EditGoal balances transition completion and temporal artifacts.</b> BMR: background motion
-      reversal. DD: share of dynamic videos (%). HC: hard-cut score (&times;100). TCR: Transition Completion Ratio (%).
-      Bold: best; underline: second best, per model.</p>
+    <p class="cap"><b>EditGoal balances transition completion and temporal artifacts.</b> Bold: best; underline: second best, per model.</p>
 
     <figure class="fig mid" style="margin-top:36px">
       <div class="card"><img src="static/images/motion_tradeoff.webp" width="2000" height="841" loading="lazy"
            alt="Changes from No endpoint in motion, hard cuts, and background reversal, pooled by how the endpoint is imposed."></div>
       <figcaption><b>EditGoal lowers the cost of the full endpoint in both of its forms.</b> Changes from No endpoint, pooled
-        over the three projection backbones and over the four with learned conditioning. The full endpoint adds cuts and
-        reversal under projection and suppresses motion under learned conditioning. EditGoal keeps 94% of the completion gain
-        under projection and 83% under learned conditioning.</figcaption>
+        over the three projection backbones and over the four with learned conditioning.</figcaption>
     </figure>
     <figure class="fig mid">
       <div class="card"><img src="static/images/human_votes.webp" width="2000" height="482" loading="lazy"
            alt="Shares of rater votes on hard cuts and background reversal."></div>
       <figcaption><b>People see fewer artifacts with EditGoal than with the full endpoint.</b> Ten raters, blinded, on Wan2.2
-        and HunyuanVideo-1.5. On hard cuts, 42.2% of the answers are votes for EditGoal and 14.2% for the full endpoint; on
-        background reversal, 56.1% and 8.8%.</figcaption>
+        and HunyuanVideo-1.5.</figcaption>
     </figure>
 
     <div class="callout">
@@ -521,12 +474,6 @@
                aria-label="Crops of the bus video in which the bus-stop sign reappears under EditGoal."></video>
       </div>
     </figure>
-    <figure class="fig mid">
-      <div class="card"><img src="static/images/fixed_support_failure.webp" width="2000" height="932" loading="lazy"
-           alt="A bus-stop sign inside the bus mask disappears and then reappears near the end of an EditGoal video."></div>
-      <figcaption><b>A residual failure of the fixed mask.</b> The edited endpoint preserves an occluding sign, which is
-        absent at frames 108 and 112 under EditGoal and reappears at frame 114. Source frame credited above.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -547,7 +494,7 @@
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 the authors. Code and data will be released.</span>
+    <span>&copy; 2026 the authors</span>
     <a href="https://aibl.snu.ac.kr" aria-label="AIBL, Seoul National University"><img src="static/images/aibl_logo.png" alt="AIBL logo" width="820" height="720"></a>
   </div>
 </footer>
