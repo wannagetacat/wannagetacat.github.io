@@ -128,7 +128,7 @@
   .ctl .hint { margin-left: auto; color: var(--faint); font-size: .84rem; }
 
   .arts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 18px; }
-  .art { position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ico name count" "desc desc desc"; gap: 8px 12px;
+  .art { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ico name" "desc desc"; gap: 8px 12px;
     align-items: center; padding: 16px 18px; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line);
     border-radius: 14px; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s, background .15s; }
   .art:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
@@ -396,16 +396,15 @@
       reversal. Each video plays No endpoint, Full endpoint, and
       EditGoal of the same video model side by side, for one prompt and seed. Pick an artifact of the full endpoint to see it.</p>
     <div class="arts" role="tablist" aria-label="Artifact of the full endpoint">
-      <button class="art" type="button" role="tab" aria-selected="false" data-g="Suppressed motion" data-first="painter"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span class="name">Suppressed motion<small>measured by DD</small></span><span class="count">5 videos</span><span class="desc">The scene stays almost still while the edit appears, even when the prompt asks for motion.</span></button>
-      <button class="art" type="button" role="tab" aria-selected="false" data-g="Hard cut" data-first="sunglasses"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h6l3 8h9"/><path d="M12 3v3M12 18v3" stroke-dasharray="1.5 3"/></svg></span><span class="name">Hard cut<small>measured by HC</small></span><span class="count">1 video</span><span class="desc">The video jumps to the edited image between two adjacent frames.</span></button>
-      <button class="art" type="button" role="tab" aria-selected="false" data-g="Background reversal" data-first="bus"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11a4.5 4.5 0 0 1 0 9H6"/><path d="M9 14l-3 3 3 3"/></svg></span><span class="name">Background reversal<small>measured by BMR</small></span><span class="count">1 video</span><span class="desc">The background moves away, then returns to the layout of the source image.</span></button>
+      <button class="art" type="button" role="tab" aria-selected="false" data-g="Suppressed motion" data-first="painter"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span class="name">Suppressed motion<small>measured by DD</small></span><span class="desc">The scene stays almost still while the edit appears, even when the prompt asks for motion.</span></button>
+      <button class="art" type="button" role="tab" aria-selected="false" data-g="Hard cut" data-first="sunglasses"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h6l3 8h9"/><path d="M12 3v3M12 18v3" stroke-dasharray="1.5 3"/></svg></span><span class="name">Hard cut<small>measured by HC</small></span><span class="desc">The video jumps to the edited image between two adjacent frames.</span></button>
+      <button class="art" type="button" role="tab" aria-selected="false" data-g="Background reversal" data-first="bus"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11a4.5 4.5 0 0 1 0 9H6"/><path d="M9 14l-3 3 3 3"/></svg></span><span class="name">Background reversal<small>measured by BMR</small></span><span class="desc">The background moves away, then returns to the layout of the source image.</span></button>
     </div>
     <div class="card player" id="player">
       <video id="p-video" controls muted playsinline preload="metadata"></video>
       <div class="ctl"><b>Speed</b><button type="button" data-rate="0.25">0.25&#215;</button><button type="button" data-rate="0.5">0.5&#215;</button><button type="button" data-rate="1" class="on">1&#215;</button><span class="gap"></span><b>Frame</b><input id="p-frame" type="number" min="1" value="1" aria-label="frame"><span class="of" id="p-of"></span><span class="hint">Slow down or step by frame to see the artifact</span></div>
     </div>
     <div class="strip" id="strip">
-      <p class="striplabel" id="striplabel"></p>
       <div class="picks">
         <button class="pick" type="button" data-id="painter" aria-pressed="false"><img src="static/videos/painter_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Painting a grey W</span></span></button>
         <button class="pick" type="button" data-id="cake" aria-pressed="false"><img src="static/videos/cake_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Rotating cake</span></span></button>
@@ -571,7 +570,6 @@ function load(id, play) {
   for (const p of picks) { p.hidden = EX[p.dataset.id].g !== e.g; if (!p.hidden) n++; p.setAttribute("aria-pressed", p.dataset.id === id); }
   for (const a of arts) a.setAttribute("aria-selected", a.dataset.g === e.g);
   strip.hidden = n < 2;
-  document.getElementById("striplabel").innerHTML = "<b>" + n + " examples</b> of " + e.g.toLowerCase() + ". Pick one to play it.";
   if (play) start();
 }
 for (const p of picks) p.addEventListener("click", () => load(p.dataset.id, true));
