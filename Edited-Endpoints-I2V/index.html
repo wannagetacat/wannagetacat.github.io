@@ -401,7 +401,6 @@
       <button class="art" type="button" role="tab" aria-selected="false" data-g="Background reversal" data-first="bus"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11a4.5 4.5 0 0 1 0 9H6"/><path d="M9 14l-3 3 3 3"/></svg></span><span class="name">Background reversal<small>measured by BMR</small></span><span class="count">1 video</span><span class="desc">The background moves away, then returns to the layout of the source image.</span></button>
     </div>
     <div class="card player" id="player">
-      <div class="head"><span class="apill" id="p-art"></span><span class="chip" id="p-chip"></span><span class="vs">Full endpoint: <b class="f" id="p-full"></b></span><span class="vs">EditGoal: <b class="o" id="p-ours"></b></span></div>
       <video id="p-video" controls muted playsinline preload="metadata"></video>
       <div class="ctl"><b>Speed</b><button type="button" data-rate="0.25">0.25&#215;</button><button type="button" data-rate="0.5">0.5&#215;</button><button type="button" data-rate="1" class="on">1&#215;</button><span class="gap"></span><b>Frame</b><input id="p-frame" type="number" min="1" value="1" aria-label="frame"><span class="of" id="p-of"></span><span class="hint">Slow down or step by frame to see the artifact</span></div>
     </div>
@@ -565,10 +564,6 @@ function load(id, play) {
   V.poster = "static/videos/" + id + ".jpg"; V.src = "static/videos/" + id + ".mp4";
   V.width = e.w; V.height = e.h; V.style.aspectRatio = e.w + " / " + e.h;
   V.setAttribute("aria-label", e.backbone + ": " + e.prompt);
-  document.getElementById("p-art").textContent = e.g;
-  document.getElementById("p-chip").textContent = e.backbone;
-  document.getElementById("p-full").textContent = e.tag;
-  document.getElementById("p-ours").textContent = e.ours;
   document.getElementById("p-of").textContent = "/ " + e.frames;
   box.max = e.frames; box.value = 1;
   V.playbackRate = 1; for (const b of rates) b.classList.toggle("on", b.dataset.rate === "1");
