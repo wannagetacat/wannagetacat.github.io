@@ -44,7 +44,7 @@
   .hero { text-align: center; padding: 76px 0 50px; background: radial-gradient(1100px 380px at 50% -80px, #e7f0f7 0, rgba(231, 240, 247, 0) 70%); }
   .pill { display: inline-block; margin: 0 0 22px; padding: 5px 14px; border: 1px solid #c9dcea; border-radius: 999px; background: #fff;
     font-size: .82rem; font-weight: 600; letter-spacing: .04em; color: var(--ours); text-decoration: none; }
-  h1 { margin: 0 auto 18px; max-width: 900px; font: 700 clamp(2rem, 4.9vw, 3.3rem)/1.13 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+  h1 { margin: 0 auto 18px; max-width: 900px; font: 700 clamp(1.7rem, 4.9vw, 3.3rem)/1.13 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
   h1 em { font-style: normal; color: var(--ours); }
   .tagline { margin: 0 auto 32px; max-width: 700px; font-size: 1.18rem; color: var(--sub); text-wrap: balance; }
   .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin: 0 0 12px; font-size: 1.1rem; font-weight: 600; }
@@ -65,8 +65,12 @@
   section.band { background: var(--band); border-block: 1px solid var(--line); }
   section.tight { padding-top: 0; }
   .eyebrow { margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ours); }
-  h2 { margin: 0 0 16px; max-width: 820px; font: 700 clamp(1.6rem, 3.2vw, 2.2rem)/1.2 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
-  .lead { margin: 0 0 40px; max-width: 760px; font-size: 1.08rem; color: var(--sub); }
+  h2 { margin: 0 0 16px; max-width: 900px; font: 700 clamp(1.6rem, 3.2vw, 2.2rem)/1.2 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+  .lead { margin: 0 0 40px; max-width: 780px; font-size: 1.08rem; color: var(--sub); }
+  h2 .s { display: inline-block; }
+  .nw { white-space: nowrap; }
+  p, figcaption, .desc, .cap { text-wrap: pretty; }
+  .stat .desc, .art .desc, .how p, .pick .t, h3 { text-wrap: balance; }
   h3 { margin: 0 0 8px; font-size: 1.04rem; line-height: 1.35; }
   p { margin: 0 0 16px; }
 
@@ -228,7 +232,7 @@
 <header class="hero">
   <div class="wrap">
     <a class="pill" href="https://arxiv.org/abs/2610.39179">arXiv 2610.39179</a>
-    <h1>Edited Endpoints as <em>Selective Goals</em> for Image-to-Video Generation</h1>
+    <h1>Edited Endpoints as <em class="nw">Selective Goals</em> for <span class="nw">Image-to-Video</span> Generation</h1>
     <p class="tagline">Which part of an edited endpoint should constrain a video's future?</p>
     <p class="authors">
       <span>Sihyun Kim<sup>1</sup></span>
@@ -276,22 +280,22 @@
 <section id="overview" class="band">
   <div class="wrap">
     <p class="eyebrow">Overview</p>
-    <h2>An edited endpoint says where the edit should end up. It should not say where everything else must be.</h2>
+    <h2><span class="s">An edited endpoint says where the edit should end up.</span> <span class="s">It should not say where everything else must be.</span></h2>
     <p class="lead">An image editor changes the requested content and copies the rest of the scene in the source image's
       layout. Constraining the whole last frame turns that unedited background into a requirement on the end of the video,
-      a <b>spatial over-specification</b>. EditGoal constrains the last frame only inside the edit mask.</p>
+      a <b class="nw">spatial <span class="nw">over-specification</span></b>. EditGoal constrains the last frame only inside the edit mask.</p>
     <div class="grid3">
       <div class="card stat">
         <div class="value">8 models</div>
-        <div class="desc">show background reversals, suppressed motion, or cuts under the full endpoint, with training-free and learned conditioning alike</div>
+        <div class="desc">show background reversals, suppressed motion, or cuts under the full endpoint, with <span class="nw">training-free</span> and learned conditioning alike</div>
       </div>
       <div class="card stat">
         <div class="value">92%</div>
-        <div class="desc">of the rise in background reversal (BMR) removed under last-frame projection, and 68% of the rise in hard cuts (HC)</div>
+        <div class="desc">of the rise in <span class="nw">background reversal (BMR)</span> removed under <span class="nw">last-frame</span> projection, and 68% of the rise in <span class="nw">hard cuts (HC)</span></div>
       </div>
       <div class="card stat">
         <div class="value">65%</div>
-        <div class="desc">of the suppressed motion recovered under learned endpoint conditioning (+13.1 pp Dynamic Degree)</div>
+        <div class="desc">of the suppressed motion recovered under learned endpoint conditioning <span class="nw">(+13.1 pp Dynamic Degree)</span></div>
       </div>
     </div>
   </div>
@@ -300,15 +304,15 @@
 <section>
   <div class="wrap narrow">
     <p class="eyebrow">Abstract</p>
-    <p class="abstract">Given a source image and a transition prompt, image-to-video generation should produce a video that
+    <p class="abstract">Given a source image and a transition prompt, <span class="nw">image-to-video</span> generation should produce a video that
       starts from the image and completes the described transition. Editing the source image and imposing the result as the
       video's last frame makes the target explicit and often raises completion, but constraining this whole edited endpoint also
       introduces late reversals of background motion, suppressed motion, and abrupt cuts across eight video models. We trace
-      these artifacts to the unedited background that the endpoint keeps in its source layout, a spatial over-specification, and
+      these artifacts to the unedited background that the endpoint keeps in its source layout, a spatial <span class="nw">over-specification</span>, and
       propose EditGoal, which uses the edited endpoint as a selective goal. It constrains the last frame only inside an edit mask
-      taken from the image editor's attention and leaves the unedited background to the video model. EditGoal is training-free
-      and works through each backbone's own way of imposing an endpoint: last-frame projection, a learned context mask, or
-      keyframe tokens. On TC-Bench-I2V with Wan2.2, HunyuanVideo-1.5, SANA-Video, LTX-2.5, MiniMax-H3, Wan2.1-VACE, and MfM,
+      taken from the image editor's attention and leaves the unedited background to the video model. EditGoal is <span class="nw">training-free</span>
+      and works through each backbone's own way of imposing an endpoint: <span class="nw">last-frame</span> projection, a learned context mask, or
+      keyframe tokens. On <span class="nw">TC-Bench-I2V</span> with Wan2.2, <span class="nw">HunyuanVideo-1.5</span>, <span class="nw">SANA-Video</span>, <span class="nw">LTX-2.5</span>, <span class="nw">MiniMax-H3</span>, <span class="nw">Wan2.1-VACE</span>, and MfM,
       EditGoal combines the transition completion of the full endpoint with most of the temporal quality of generation without
       one: it reduces background reversals and cuts under projection and recovers suppressed motion under learned conditioning,
       with higher VBench frame quality on five backbones and no loss on VideoScore2. With the whole last frame still constrained,
@@ -322,19 +326,19 @@
   <div class="wrap">
     <p class="eyebrow">Method</p>
     <h2>EditGoal constrains only the edit</h2>
-    <p class="lead">The mask comes from the image editor's own attention, so no segmentation model or user-drawn mask is
+    <p class="lead">The mask comes from the image editor's own attention, so no segmentation model or <span class="nw">user-drawn</span> mask is
       needed, and no model is trained.</p>
     <figure class="fig">
       <div class="card"><img src="static/images/endpoint_overview.webp" width="2000" height="303" loading="lazy"
            alt="An image editor turns the bus purple and keeps the background in its source layout. The full endpoint constrains the whole last frame, EditGoal only the edit mask. A control swaps the background outside the mask."></div>
-      <figcaption><b>Edited endpoints keep a source-time background that need not hold at the end of the video.</b>
+      <figcaption><b>Edited endpoints keep a <span class="nw">source-time</span> background that need not hold at the end of the video.</b>
         (a) The edit is what the video should show at its end, but the background keeps the layout of the source image.
         (b) The full endpoint constrains the whole last frame, EditGoal only the edit mask M<sub>0</sub>. (c) Control: the
         background outside M<sub>0</sub> is swapped for the last frame of an EditGoal video.
         Source frame: DAVIS <i>bus</i> (<a href="https://openaccess.thecvf.com/content_cvpr_2016/html/Perazzi_A_Benchmark_Dataset_CVPR_2016_paper.html">Perazzi et al., CVPR 2016</a>)
-        via <a href="https://huggingface.co/datasets/LIMinghan/FiVE-Fine-Grained-Video-Editing-Benchmark">FiVE-Bench</a>
+        via <a href="https://huggingface.co/datasets/LIMinghan/FiVE-Fine-Grained-Video-Editing-Benchmark"><span class="nw">FiVE-Bench</span></a>
         (<a href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_FiVE-Bench_A_Fine-grained_Video_Editing_Benchmark_for_Evaluating_Emerging_Diffusion_ICCV_2025_paper.html">Li et al., ICCV 2025</a>),
-        licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; resized and edited.</figcaption>
+        licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC <span class="nw">BY-NC</span> 4.0</a>; resized and edited.</figcaption>
     </figure>
     <figure class="fig">
       <div class="card"><img src="static/images/mask_steps.webp" width="2000" height="294" loading="lazy"
@@ -343,21 +347,21 @@
     </figure>
     <div class="grid3 how">
       <div class="card">
-        <span class="k">Last-frame projection</span>
-        <h3>Wan2.2, HunyuanVideo-1.5, SANA-Video</h3>
+        <span class="k"><span class="nw">Last-frame</span> projection</span>
+        <h3>Wan2.2, <span class="nw">HunyuanVideo-1.5</span>, <span class="nw">SANA-Video</span></h3>
         <p>These models take only a first frame, so the endpoint is imposed during sampling. EditGoal projects the last latent
           frame onto the endpoint only inside the mask.</p>
       </div>
       <div class="card">
         <span class="k">Learned context mask</span>
-        <h3>Wan2.1-VACE, MfM</h3>
+        <h3><span class="nw">Wan2.1-VACE</span>, MfM</h3>
         <p>These models are trained with spatially masked conditioning. Their own context mask keeps the endpoint only inside
           the edit mask.</p>
       </div>
       <div class="card">
         <span class="k">Keyframe tokens</span>
-        <h3>LTX-2.5, MiniMax-H3</h3>
-        <p>These models condition on keyframe tokens. EditGoal supplies only the last-frame tokens inside the edit mask.</p>
+        <h3><span class="nw">LTX-2.5</span>, <span class="nw">MiniMax-H3</span></h3>
+        <p>These models condition on keyframe tokens. EditGoal supplies only the <span class="nw">last-frame</span> tokens inside the edit mask.</p>
       </div>
     </div>
   </div>
@@ -366,7 +370,7 @@
 <section id="videos">
   <div class="wrap">
     <p class="eyebrow">Videos</p>
-    <h2>What the full endpoint costs, and what EditGoal keeps</h2>
+    <h2><span class="s">What the full endpoint costs,</span> <span class="s">and what EditGoal keeps</span></h2>
     <p class="lead">No endpoint, Full endpoint, and EditGoal of the same video model, for one prompt and seed.</p>
     <div class="arts" role="tablist" aria-label="Artifact of the full endpoint">
       <button class="art" type="button" role="tab" aria-selected="false" data-g="Suppressed motion" data-first="painter"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span class="name">Suppressed motion<small>measured by DD</small></span><span class="desc">The scene stays almost still while the edit appears, even when the prompt asks for motion.</span></button>
@@ -379,13 +383,13 @@
     </div>
     <div class="strip" id="strip">
       <div class="picks">
-        <button class="pick" type="button" data-id="painter" aria-pressed="false"><img src="static/videos/painter_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Painting a grey W</span></span></button>
-        <button class="pick" type="button" data-id="cake" aria-pressed="false"><img src="static/videos/cake_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Rotating cake</span></span></button>
+        <button class="pick" type="button" data-id="painter" aria-pressed="false"><img src="static/videos/painter_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip"><span class="nw">LTX-2.5</span></span><span class="t">Painting a grey W</span></span></button>
+        <button class="pick" type="button" data-id="cake" aria-pressed="false"><img src="static/videos/cake_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip"><span class="nw">LTX-2.5</span></span><span class="t">Rotating cake</span></span></button>
         <button class="pick" type="button" data-id="crane" aria-pressed="false"><img src="static/videos/crane_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MfM</span><span class="t">Folding a paper crane</span></span></button>
-        <button class="pick" type="button" data-id="sculpture_h3" aria-pressed="false"><img src="static/videos/sculpture_h3_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Wire sculpture, camera moves right</span></span></button>
-        <button class="pick" type="button" data-id="sculpture_vace" aria-pressed="false"><img src="static/videos/sculpture_vace_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.1-VACE</span><span class="t">Wire sculpture, camera moves right</span></span></button>
-        <button class="pick" type="button" data-id="sunglasses" aria-pressed="false"><img src="static/videos/sunglasses_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Chameleon behind sunglasses</span></span></button>
-        <button class="pick" type="button" data-id="bus" aria-pressed="false"><img src="static/videos/bus_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.2-Turbo</span><span class="t">Purple city bus</span></span></button>
+        <button class="pick" type="button" data-id="sculpture_h3" aria-pressed="false"><img src="static/videos/sculpture_h3_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip"><span class="nw">MiniMax-H3</span></span><span class="t">Wire sculpture, camera moves right</span></span></button>
+        <button class="pick" type="button" data-id="sculpture_vace" aria-pressed="false"><img src="static/videos/sculpture_vace_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip"><span class="nw">Wan2.1-VACE</span></span><span class="t">Wire sculpture, camera moves right</span></span></button>
+        <button class="pick" type="button" data-id="sunglasses" aria-pressed="false"><img src="static/videos/sunglasses_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip"><span class="nw">MiniMax-H3</span></span><span class="t">Chameleon behind sunglasses</span></span></button>
+        <button class="pick" type="button" data-id="bus" aria-pressed="false"><img src="static/videos/bus_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip"><span class="nw">Wan2.2-Turbo</span></span><span class="t">Purple city bus</span></span></button>
       </div>
     </div>
   </div>
@@ -394,8 +398,8 @@
 <section id="results" class="band">
   <div class="wrap">
     <p class="eyebrow">Results</p>
-    <h2>The completion of the full endpoint, with temporal quality close to no endpoint</h2>
-    <p class="lead">103 TC-Bench-I2V prompts with five paired seeds per condition, on seven backbones.</p>
+    <h2><span class="s">The completion of the full endpoint,</span> <span class="s">with temporal quality close to no endpoint</span></h2>
+    <p class="lead">103 <span class="nw">TC-Bench-I2V</span> prompts with five paired seeds per condition, on seven backbones.</p>
     <figure class="fig">
       <div class="card"><img src="static/images/pooled_tradeoff.webp" width="2000" height="725" loading="lazy"
            alt="Completion against hard cuts, background reversal, and motion, pooled over seven backbones. EditGoal lies above the line between the two baselines."></div>
@@ -448,7 +452,7 @@
       <div class="card"><img src="static/images/human_votes.webp" width="2000" height="482" loading="lazy"
            alt="Shares of rater votes on hard cuts and background reversal."></div>
       <figcaption><b>People see fewer artifacts with EditGoal than with the full endpoint.</b> Ten raters, blinded, on Wan2.2
-        and HunyuanVideo-1.5.</figcaption>
+        and <span class="nw">HunyuanVideo-1.5.</span></figcaption>
     </figure>
 
     <div class="callout">
@@ -464,7 +468,7 @@
   <div class="wrap">
     <p class="eyebrow">Limitation</p>
     <h2>The edit mask is not a validity mask</h2>
-    <p class="lead">The mask marks what the edit changes, not what remains valid at the end of the video. A bus-stop sign in
+    <p class="lead">The mask marks what the edit changes, not what remains valid at the end of the video. A <span class="nw">bus-stop</span> sign in
       front of the bus lies mostly inside the bus mask, and under EditGoal the sign disappears and then reappears in the last
       frames.</p>
     <figure class="fig">
