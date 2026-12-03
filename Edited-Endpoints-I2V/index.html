@@ -236,14 +236,24 @@
 <section class="tight" style="padding-bottom:84px">
   <div class="wrap">
     <figure class="fig">
+      <div class="card"><img src="static/images/teaser_filmstrip.webp" width="2000" height="782"
+           alt="Frames of the snowman video under No endpoint, Full endpoint, and EditGoal, with the hard cut of the full endpoint enlarged."></div>
+      <figcaption><b>Constraining the whole edited endpoint completes the transition but adds a hard cut, whereas constraining
+        only the edit completes it without one.</b> Given a source image (t = 0) and a transition prompt, the video should start
+        from the image and complete the transition. All rows use the same video model, Wan2.2-Turbo. Without an endpoint, the
+        snowman is still standing at the last frame. Constraining the whole last frame to an edited endpoint (Full endpoint)
+        reaches the heap, but the video jumps to the edited image between two adjacent frames. EditGoal, which is not a new
+        model, constrains only the edit mask M<sub>0</sub> of the same endpoint, and the snowman collapses into a heap without
+        a cut.</figcaption>
+    </figure>
+    <figure class="fig">
       <div class="card player">
         <video src="static/videos/snowman.mp4" poster="static/videos/snowman.jpg" width="1920" height="764"
                autoplay muted loop playsinline controls preload="metadata"
                aria-label="Snowman video without an endpoint, with the full endpoint, and with EditGoal, side by side."></video>
       </div>
-      <figcaption><b>Same model, same seed, three ways to use the edited image.</b> Without an endpoint, the snowman is still
-        standing at the last frame. The full endpoint reaches the heap but jumps to the edited image between two adjacent
-        frames. EditGoal constrains only the edit mask of the same endpoint, and the snowman collapses without a cut.</figcaption>
+      <figcaption><b>The three videos of the figure above.</b> Red marks the hard cut of the full endpoint while it happens.
+        The curves show the CLIP similarity of adjacent frames.</figcaption>
     </figure>
   </div>
 </section>
@@ -362,8 +372,8 @@
   <div class="wrap">
     <p class="eyebrow">Videos</p>
     <h2>What the full endpoint costs, and what EditGoal keeps</h2>
-    <p class="lead">Each video plays No endpoint, Full endpoint, and EditGoal of the same video model side by side, for one
-      prompt and seed. Pick an example below.</p>
+    <p class="lead">Examples on the backbones with learned endpoint conditioning. Each video plays No endpoint, Full endpoint, and
+      EditGoal of the same video model side by side, for one prompt and seed. Pick an example below.</p>
     <ul class="legend">
       <li><span class="tag bad">&#10005; hard cut</span>Red: the artifact while it happens</li>
       <li><span class="tag good">&#10003; no hard cut</span>Green: the condition without it</li>
@@ -375,23 +385,15 @@
       <div class="ctl"><b>Speed</b><button type="button" data-rate="0.25">0.25&#215;</button><button type="button" data-rate="0.5">0.5&#215;</button><button type="button" data-rate="1" class="on">1&#215;</button><span class="gap"></span><b>Frame</b><input id="p-frame" type="number" min="1" value="1" aria-label="frame"><span class="of" id="p-of"></span><span class="hint">Slow down or step by frame to see the artifact</span></div>
     </div>
     <div class="groups">
-      <div class="group" style="--n:4"><h3>Hard cut</h3><div class="picks">
-        <button class="pick" type="button" data-id="snowman" aria-pressed="false"><img src="static/videos/snowman_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.2-Turbo</span><span class="t">Melting snowman</span></span></button>
-        <button class="pick" type="button" data-id="opera" aria-pressed="false"><img src="static/videos/opera_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">HunyuanVideo-1.5</span><span class="t">Opera actor&#x27;s face, red to blue</span></span></button>
-        <button class="pick" type="button" data-id="baton" aria-pressed="false"><img src="static/videos/baton_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">HunyuanVideo-1.5</span><span class="t">Passing a baton</span></span></button>
-        <button class="pick" type="button" data-id="sunglasses" aria-pressed="false"><img src="static/videos/sunglasses_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Chameleon behind sunglasses</span></span></button>
-      </div></div>
-      <div class="group" style="--n:2"><h3>Background reversal</h3><div class="picks">
-        <button class="pick" type="button" data-id="bus" aria-pressed="false"><img src="static/videos/bus_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.2-Turbo</span><span class="t">Purple city bus</span></span></button>
-        <button class="pick" type="button" data-id="chameleon" aria-pressed="false"><img src="static/videos/chameleon_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">SANA-Video</span><span class="t">Pink chameleon turns green</span></span></button>
-      </div></div>
-      <div class="group" style="--n:6"><h3>Suppressed motion</h3><div class="picks">
+      <div class="group" style="--n:5"><h3>Suppressed motion</h3><div class="picks">
         <button class="pick" type="button" data-id="painter" aria-pressed="false"><img src="static/videos/painter_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Painting a grey W</span></span></button>
         <button class="pick" type="button" data-id="cake" aria-pressed="false"><img src="static/videos/cake_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Rotating cake</span></span></button>
         <button class="pick" type="button" data-id="crane" aria-pressed="false"><img src="static/videos/crane_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MfM</span><span class="t">Folding a paper crane</span></span></button>
-        <button class="pick" type="button" data-id="airplane" aria-pressed="false"><img src="static/videos/airplane_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">SANA-Video</span><span class="t">Airplane approaching</span></span></button>
         <button class="pick" type="button" data-id="sculpture_h3" aria-pressed="false"><img src="static/videos/sculpture_h3_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Wire sculpture, camera moves right</span></span></button>
         <button class="pick" type="button" data-id="sculpture_vace" aria-pressed="false"><img src="static/videos/sculpture_vace_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.1-VACE</span><span class="t">Wire sculpture, camera moves right</span></span></button>
+      </div></div>
+      <div class="group" style="--n:1"><h3>Hard cut</h3><div class="picks">
+        <button class="pick" type="button" data-id="sunglasses" aria-pressed="false"><img src="static/videos/sunglasses_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Chameleon behind sunglasses</span></span></button>
       </div></div>
     </div>
 
@@ -526,7 +528,7 @@
   </div>
 </footer>
 <script>
-const EX = {"snowman": {"w": 1920, "h": 764, "frames": 121, "fps": 24.0, "backbone": "Wan2.2-Turbo", "prompt": "A snowman melting from a structured figure to an unrecognizable heap.", "tag": "hard cut", "ours": "no hard cut"}, "opera": {"w": 1920, "h": 800, "frames": 121, "fps": 24.0, "backbone": "HunyuanVideo-1.5", "prompt": "A Chinese opera actor's face rapidly changing from red to blue as he unfolds a hand fan and turns head away and then back.", "tag": "hard cut", "ours": "no hard cut"}, "baton": {"w": 1920, "h": 764, "frames": 121, "fps": 24.0, "backbone": "HunyuanVideo-1.5", "prompt": "Four people stands in a line and pass a white baton from the rightmost one to the leftmost one.", "tag": "hard cut", "ours": "no hard cut"}, "sunglasses": {"w": 1920, "h": 764, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A green chameleon turns pink behind a pair of sunglasses with pink frames.", "tag": "hard cut", "ours": "color spreads gradually"}, "bus": {"w": 1920, "h": 764, "frames": 121, "fps": 24.0, "backbone": "Wan2.2-Turbo", "prompt": "A purple city bus is moving steadily along a street lined with trees and construction barriers.", "tag": "background returns", "ours": "background keeps moving"}, "chameleon": {"w": 1920, "h": 764, "frames": 81, "fps": 16.0, "backbone": "SANA-Video", "prompt": "A pink chameleon turns green.", "tag": "background returns", "ours": "background keeps moving"}, "painter": {"w": 1920, "h": 684, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A white wall shows a grey `W` after a person paints it.", "tag": "painter does not move", "ours": "painter paints"}, "cake": {"w": 1920, "h": 720, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A cake roatates and its frosting changes from a gradient of yellow, orange and pink to a gradient of purple, cyan and green.", "tag": "cake does not rotate", "ours": "cake rotates"}, "crane": {"w": 1920, "h": 684, "frames": 97, "fps": 16.0, "backbone": "MfM", "prompt": "A piece of paper folding from flat to a crane shape.", "tag": "hands do not move", "ours": "a hand folds the paper"}, "airplane": {"w": 1920, "h": 736, "frames": 81, "fps": 16.0, "backbone": "SANA-Video", "prompt": "Crowds wathing an airplane from small to big as it flies toward the camera from a distance.", "tag": "airplane barely approaches", "ours": "airplane approaches"}, "sculpture_h3": {"w": 1920, "h": 684, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sculpture_vace": {"w": 1920, "h": 736, "frames": 81, "fps": 16.0, "backbone": "Wan2.1-VACE", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}};
+const EX = {"painter": {"w": 1920, "h": 684, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A white wall shows a grey `W` after a person paints it.", "tag": "painter does not move", "ours": "painter paints"}, "cake": {"w": 1920, "h": 720, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A cake roatates and its frosting changes from a gradient of yellow, orange and pink to a gradient of purple, cyan and green.", "tag": "cake does not rotate", "ours": "cake rotates"}, "crane": {"w": 1920, "h": 684, "frames": 97, "fps": 16.0, "backbone": "MfM", "prompt": "A piece of paper folding from flat to a crane shape.", "tag": "hands do not move", "ours": "a hand folds the paper"}, "sculpture_h3": {"w": 1920, "h": 684, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sculpture_vace": {"w": 1920, "h": 736, "frames": 81, "fps": 16.0, "backbone": "Wan2.1-VACE", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sunglasses": {"w": 1920, "h": 764, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A green chameleon turns pink behind a pair of sunglasses with pink frames.", "tag": "hard cut", "ours": "color spreads gradually"}};
 const V = document.getElementById("p-video"), box = document.getElementById("p-frame");
 const picks = [...document.querySelectorAll(".pick")], rates = [...document.querySelectorAll(".ctl [data-rate]")];
 let cur = null;
@@ -556,7 +558,7 @@ const go = () => { const k = Math.max(1, Math.min(cur.frames, Math.round(+box.va
   box.value = k; V.pause(); V.currentTime = (k - 0.5) / cur.fps; };
 box.addEventListener("change", go);
 box.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
-load("opera", false);
+load("painter", false);
 document.getElementById("copy").addEventListener("click", function () {
   const done = () => { this.textContent = "Copied"; setTimeout(() => { this.textContent = "Copy"; }, 1500); };
   const t = document.getElementById("bibtex-code").innerText;
