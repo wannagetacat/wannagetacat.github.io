@@ -105,7 +105,7 @@
   .how p { margin: 0; font-size: .93rem; color: var(--sub); line-height: 1.6; }
 
   /* video player */
-  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
   .legend li { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 9px; border: 1px solid var(--line); border-radius: 10px;
     background: #fff; font-size: .9rem; color: var(--sub); }
   .tag { display: inline-block; padding: 2px 10px 2px 8px; border-radius: 6px; color: #fff; font-weight: 700; font-size: .86rem; white-space: nowrap; }
@@ -127,14 +127,33 @@
   .ctl input { font: inherit; width: 4.6em; padding: 2px 7px; border: 1px solid #c3ccd4; border-radius: 7px; }
   .ctl .hint { margin-left: auto; color: var(--faint); font-size: .84rem; }
 
-  .groups { margin-top: 30px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 26px 14px; align-items: end; }
-  .group { grid-column: span var(--n); }
-  .group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sub); }
-  .group h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  .picks { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 14px; }
-  .pick { min-height: 196px; }
+  .arts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 18px; }
+  .art { position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ico name count" "desc desc desc"; gap: 8px 12px;
+    align-items: center; padding: 16px 18px; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line);
+    border-radius: 14px; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s, background .15s; }
+  .art:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .art .ico { grid-area: ico; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #fbeaea; color: var(--bad); }
+  .art .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .art .name { grid-area: name; font: 700 1.16rem var(--serif); line-height: 1.2; }
+  .art .name small { display: block; margin-top: 2px; font: 600 .76rem var(--sans); letter-spacing: .04em; color: var(--faint); }
+  .art .count { grid-area: count; align-self: start; padding: 2px 10px; border-radius: 999px; background: var(--band); font-size: .78rem; font-weight: 600; color: var(--sub); white-space: nowrap; }
+  .art .desc { grid-area: desc; font-size: .92rem; line-height: 1.5; color: var(--sub); }
+  .art[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: #fff; box-shadow: var(--shadow); }
+  .art[aria-selected="true"] .desc { color: #c9d3dc; }
+  .art[aria-selected="true"] .name small { color: #9fb0bf; }
+  .art[aria-selected="true"] .count { background: rgba(255, 255, 255, .14); color: #fff; }
+  .art[aria-selected="true"] .ico { background: var(--bad); color: #fff; }
+  .art[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 16px; height: 16px; margin-left: -8px;
+    background: var(--ink); transform: rotate(45deg); border-radius: 0 0 3px 0; }
+  .apill { padding: 2px 11px; border-radius: 7px; background: var(--bad); color: #fff; font-size: .84rem; font-weight: 700; white-space: nowrap; }
+  .strip { margin-top: 16px; }
+  .strip[hidden] { display: none; }
+  .striplabel { margin: 0 0 10px; font-size: .9rem; color: var(--sub); }
+  .striplabel b { color: var(--ink); }
+  .picks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
   .pick { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 0; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 12px;
     overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .pick[hidden] { display: none; }
   .pick:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
   .pick img { display: block; width: 100%; height: auto; background: #e9edf0; }
   .pick .meta { display: block; padding: 10px 12px 12px; }
@@ -185,7 +204,7 @@
     .brand { display: none; }
     .topnav .wrap { gap: 20px; }
     .ctl .hint { display: none; }
-    .groups { grid-template-columns: 1fr; } .group { grid-column: auto; }
+    .arts { grid-template-columns: 1fr; gap: 10px; } .art[aria-selected="true"]::after { display: none; }
     .picks { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     table.main th, table.main td { padding: 4px 9px; }
   }
@@ -375,32 +394,34 @@
     <h2>What the full endpoint costs, and what EditGoal keeps</h2>
     <p class="lead">Examples on the backbones with learned endpoint conditioning, and the purple bus on Wan2.2-Turbo for background
       reversal. Each video plays No endpoint, Full endpoint, and
-      EditGoal of the same video model side by side, for one prompt and seed. Pick an example below.</p>
-    <ul class="legend">
-      <li><span class="tag bad">&#10005; hard cut</span>Red: the artifact while it happens</li>
-      <li><span class="tag good">&#10003; no hard cut</span>Green: the condition without it</li>
-      <li><span><span class="badge good">&#10003;</span><span class="badge bad">&#10005;</span></span>Last frames: transition complete or incomplete (TC-Bench)</li>
-    </ul>
+      EditGoal of the same video model side by side, for one prompt and seed. Pick an artifact of the full endpoint to see it.</p>
+    <div class="arts" role="tablist" aria-label="Artifact of the full endpoint">
+      <button class="art" type="button" role="tab" aria-selected="false" data-g="Suppressed motion" data-first="painter"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span class="name">Suppressed motion<small>measured by DD</small></span><span class="count">5 videos</span><span class="desc">The scene stays almost still while the edit appears, even when the prompt asks for motion.</span></button>
+      <button class="art" type="button" role="tab" aria-selected="false" data-g="Hard cut" data-first="sunglasses"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h6l3 8h9"/><path d="M12 3v3M12 18v3" stroke-dasharray="1.5 3"/></svg></span><span class="name">Hard cut<small>measured by HC</small></span><span class="count">1 video</span><span class="desc">The video jumps to the edited image between two adjacent frames.</span></button>
+      <button class="art" type="button" role="tab" aria-selected="false" data-g="Background reversal" data-first="bus"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11a4.5 4.5 0 0 1 0 9H6"/><path d="M9 14l-3 3 3 3"/></svg></span><span class="name">Background reversal<small>measured by BMR</small></span><span class="count">1 video</span><span class="desc">The background moves away, then returns to the layout of the source image.</span></button>
+    </div>
     <div class="card player" id="player">
-      <div class="head"><span class="chip" id="p-chip"></span><span class="vs">Full endpoint: <b class="f" id="p-full"></b></span><span class="vs">EditGoal: <b class="o" id="p-ours"></b></span></div>
+      <div class="head"><span class="apill" id="p-art"></span><span class="chip" id="p-chip"></span><span class="vs">Full endpoint: <b class="f" id="p-full"></b></span><span class="vs">EditGoal: <b class="o" id="p-ours"></b></span></div>
       <video id="p-video" controls muted playsinline preload="metadata"></video>
       <div class="ctl"><b>Speed</b><button type="button" data-rate="0.25">0.25&#215;</button><button type="button" data-rate="0.5">0.5&#215;</button><button type="button" data-rate="1" class="on">1&#215;</button><span class="gap"></span><b>Frame</b><input id="p-frame" type="number" min="1" value="1" aria-label="frame"><span class="of" id="p-of"></span><span class="hint">Slow down or step by frame to see the artifact</span></div>
     </div>
-    <div class="groups">
-      <div class="group" style="--n:5"><h3>Suppressed motion</h3><div class="picks">
+    <div class="strip" id="strip">
+      <p class="striplabel" id="striplabel"></p>
+      <div class="picks">
         <button class="pick" type="button" data-id="painter" aria-pressed="false"><img src="static/videos/painter_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Painting a grey W</span></span></button>
         <button class="pick" type="button" data-id="cake" aria-pressed="false"><img src="static/videos/cake_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">LTX-2.5</span><span class="t">Rotating cake</span></span></button>
         <button class="pick" type="button" data-id="crane" aria-pressed="false"><img src="static/videos/crane_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MfM</span><span class="t">Folding a paper crane</span></span></button>
         <button class="pick" type="button" data-id="sculpture_h3" aria-pressed="false"><img src="static/videos/sculpture_h3_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Wire sculpture, camera moves right</span></span></button>
         <button class="pick" type="button" data-id="sculpture_vace" aria-pressed="false"><img src="static/videos/sculpture_vace_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.1-VACE</span><span class="t">Wire sculpture, camera moves right</span></span></button>
-      </div></div>
-      <div class="group" style="--n:1"><h3>Hard cut</h3><div class="picks">
         <button class="pick" type="button" data-id="sunglasses" aria-pressed="false"><img src="static/videos/sunglasses_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">MiniMax-H3</span><span class="t">Chameleon behind sunglasses</span></span></button>
-      </div></div>
-      <div class="group" style="--n:1"><h3>Background reversal</h3><div class="picks">
         <button class="pick" type="button" data-id="bus" aria-pressed="false"><img src="static/videos/bus_t.webp" alt="" width="440" height="248" loading="lazy"><span class="meta"><span class="chip">Wan2.2-Turbo</span><span class="t">Purple city bus</span></span></button>
-      </div></div>
+      </div>
     </div>
+    <ul class="legend">
+      <li><span class="tag bad">&#10005; artifact</span>Red tag: the artifact while it happens</li>
+      <li><span class="tag good">&#10003; avoided</span>Green tag: the condition without it</li>
+      <li><span><span class="badge good">&#10003;</span><span class="badge bad">&#10005;</span></span>Last frames: transition complete or incomplete (TC-Bench)</li>
+    </ul>
 
     <figure class="fig" style="margin-top:64px">
       <div class="card"><img src="static/images/artifacts.webp" width="2000" height="598" loading="lazy"
@@ -533,9 +554,10 @@
   </div>
 </footer>
 <script>
-const EX = {"painter": {"w": 1920, "h": 684, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A white wall shows a grey `W` after a person paints it.", "tag": "painter does not move", "ours": "painter paints"}, "cake": {"w": 1920, "h": 720, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A cake roatates and its frosting changes from a gradient of yellow, orange and pink to a gradient of purple, cyan and green.", "tag": "cake does not rotate", "ours": "cake rotates"}, "crane": {"w": 1920, "h": 684, "frames": 97, "fps": 16.0, "backbone": "MfM", "prompt": "A piece of paper folding from flat to a crane shape.", "tag": "hands do not move", "ours": "a hand folds the paper"}, "sculpture_h3": {"w": 1920, "h": 684, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sculpture_vace": {"w": 1920, "h": 736, "frames": 81, "fps": 16.0, "backbone": "Wan2.1-VACE", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept"}, "sunglasses": {"w": 1920, "h": 764, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A green chameleon turns pink behind a pair of sunglasses with pink frames.", "tag": "hard cut", "ours": "color spreads gradually"}, "bus": {"w": 1920, "h": 764, "frames": 121, "fps": 24.0, "backbone": "Wan2.2-Turbo", "prompt": "A purple city bus is moving steadily along a street lined with trees and construction barriers.", "tag": "background returns", "ours": "background keeps moving"}};
+const EX = {"painter": {"w": 1920, "h": 684, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A white wall shows a grey `W` after a person paints it.", "tag": "painter does not move", "ours": "painter paints", "g": "Suppressed motion"}, "cake": {"w": 1920, "h": 720, "frames": 121, "fps": 24.0, "backbone": "LTX-2.5", "prompt": "A cake roatates and its frosting changes from a gradient of yellow, orange and pink to a gradient of purple, cyan and green.", "tag": "cake does not rotate", "ours": "cake rotates", "g": "Suppressed motion"}, "crane": {"w": 1920, "h": 684, "frames": 97, "fps": 16.0, "backbone": "MfM", "prompt": "A piece of paper folding from flat to a crane shape.", "tag": "hands do not move", "ours": "a hand folds the paper", "g": "Suppressed motion"}, "sculpture_h3": {"w": 1920, "h": 684, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept", "g": "Suppressed motion"}, "sculpture_vace": {"w": 1920, "h": 736, "frames": 81, "fps": 16.0, "backbone": "Wan2.1-VACE", "prompt": "A wire sculpture of two giraffes turn into an elephant when the camera moves rightward.", "tag": "camera motion suppressed", "ours": "camera motion kept", "g": "Suppressed motion"}, "sunglasses": {"w": 1920, "h": 764, "frames": 124, "fps": 24.0, "backbone": "MiniMax-H3", "prompt": "A green chameleon turns pink behind a pair of sunglasses with pink frames.", "tag": "hard cut", "ours": "color spreads gradually", "g": "Hard cut"}, "bus": {"w": 1920, "h": 764, "frames": 121, "fps": 24.0, "backbone": "Wan2.2-Turbo", "prompt": "A purple city bus is moving steadily along a street lined with trees and construction barriers.", "tag": "background returns", "ours": "background keeps moving", "g": "Background reversal"}};
 const V = document.getElementById("p-video"), box = document.getElementById("p-frame");
 const picks = [...document.querySelectorAll(".pick")], rates = [...document.querySelectorAll(".ctl [data-rate]")];
+const arts = [...document.querySelectorAll(".art")], strip = document.getElementById("strip");
 let cur = null;
 const start = () => { const p = V.play(); if (p && p.catch) p.catch(() => {}); };
 function load(id, play) {
@@ -543,16 +565,22 @@ function load(id, play) {
   V.poster = "static/videos/" + id + ".jpg"; V.src = "static/videos/" + id + ".mp4";
   V.width = e.w; V.height = e.h; V.style.aspectRatio = e.w + " / " + e.h;
   V.setAttribute("aria-label", e.backbone + ": " + e.prompt);
+  document.getElementById("p-art").textContent = e.g;
   document.getElementById("p-chip").textContent = e.backbone;
   document.getElementById("p-full").textContent = e.tag;
   document.getElementById("p-ours").textContent = e.ours;
   document.getElementById("p-of").textContent = "/ " + e.frames;
   box.max = e.frames; box.value = 1;
   V.playbackRate = 1; for (const b of rates) b.classList.toggle("on", b.dataset.rate === "1");
-  for (const p of picks) p.setAttribute("aria-pressed", p.dataset.id === id);
-  if (play) { start(); document.getElementById("player").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  let n = 0;
+  for (const p of picks) { p.hidden = EX[p.dataset.id].g !== e.g; if (!p.hidden) n++; p.setAttribute("aria-pressed", p.dataset.id === id); }
+  for (const a of arts) a.setAttribute("aria-selected", a.dataset.g === e.g);
+  strip.hidden = n < 2;
+  document.getElementById("striplabel").innerHTML = "<b>" + n + " examples</b> of " + e.g.toLowerCase() + ". Pick one to play it.";
+  if (play) start();
 }
 for (const p of picks) p.addEventListener("click", () => load(p.dataset.id, true));
+for (const a of arts) a.addEventListener("click", () => load(a.dataset.first, true));
 const idx = () => Math.min(cur.frames - 1, Math.floor(V.currentTime * cur.fps + 1e-3));
 const show = force => { if (force === true || !V.paused || document.activeElement !== box) box.value = idx() + 1; };
 for (const ev of ["timeupdate", "pause"]) V.addEventListener(ev, show);
