@@ -915,7 +915,7 @@
              alt="Frames of the snowman video under No endpoint, Full endpoint, and EditGoal, with the hard cut of the full endpoint enlarged."></div>
       </div>
       <figcaption><b>Constraining the whole edited endpoint completes the transition but adds a hard cut, whereas constraining
-        only the edit completes it without one.</b> All rows use the same video model. EditGoal is not a new model: it constrains
+        only the edit completes it without one.</b> All rows use the same video model. EditGoal constrains
         only the edit mask M<sub>0</sub> of the same endpoint.</figcaption>
     </figure>
   </div>
@@ -925,7 +925,7 @@
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Overview</p>
-      <h2><span class="s">An edited endpoint says where the edit should end up.</span> <span class="s">It should not say where everything else must be.</span></h2>
+      <h2><span class="s">An edited endpoint should say where the edit ends up,</span> <span class="s">and leave the rest to the video model</span></h2>
       <p class="lead">An image editor changes the requested content and copies the rest of the scene in the source image's
         layout. Constraining the whole last frame turns that unedited background into a requirement on the end of the video,
         a <b class="nw">spatial <span class="nw">over-specification</span></b>. EditGoal constrains the last frame only inside the edit mask.</p>
@@ -1139,7 +1139,7 @@
     <div class="plate callout rv">
       <span class="k">Controls</span>
       <p>With the whole last frame still constrained, swapping only the unedited background for the last frame of an EditGoal
-        video reduces the artifacts. Weakening the whole endpoint does not reproduce EditGoal: at the same completion it has
+        video reduces the artifacts. Weakening the whole endpoint does not reproduce EditGoal. At the same completion it has
         more background reversal, less motion, and more cuts.</p>
     </div>
   </div>
