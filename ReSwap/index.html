@@ -41,13 +41,12 @@
   :focus-visible { outline: 2px solid var(--t-unreq); outline-offset: 2px; }
   sub, sup { font-size: .68em; line-height: 0; }
   i { font-style: normal; }
-  .tag i, .rt i, .ol i, .gx-out b i, .gx-req b i, .maps i, .m-v small i, figcaption > i, .rbox b i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
+  .tag i, .gx-out b i, .gx-req b i, .m-v small i, figcaption > i, .rbox b i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip { position: absolute; left: -999px; top: 8px; z-index: 50; padding: 8px 12px; background: var(--ink); color: #fff; }
   .skip:focus { left: 8px; }
   .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
   .kick { margin: 0; font: 500 .76rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
-  .mono { font-family: var(--mono); font-size: .92em; letter-spacing: -.01em; }
   .scroll { overflow-x: auto; scrollbar-width: thin; }
 
   /* ---- bar ---- */
@@ -109,38 +108,37 @@
   .held { margin-left: auto; font: 500 .66rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
   .spill { opacity: 0; transition: opacity .4s .12s; }
   .stage[data-r="a"] .spill[data-on="a"], .stage[data-r="b"] .spill[data-on="b"] { opacity: 1; }
-  .rbox { position: absolute; border: 2px solid var(--region); box-shadow: 0 0 0 1px rgba(255, 255, 255, .8), inset 0 0 0 1px rgba(255, 255, 255, .8); }
+  .rbox { position: absolute; border: 2px solid var(--region); box-shadow: 0 0 0 1px rgba(255, 255, 255, .8), inset 0 0 0 1px rgba(255, 255, 255, .8); pointer-events: none; }
   .rbox b { position: absolute; left: -2px; top: -2px; padding: 1px 5px 2px; background: var(--region); color: #fff; font-size: .72rem; font-weight: 400; line-height: 1.2; }
+  .rbox.toilet { left: var(--ax); top: var(--ay); width: var(--aw); height: var(--ah); }
+  .rbox.sink { left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); }
   .stage .rbox { left: var(--ax); top: var(--ay); width: var(--aw); height: var(--ah); transition: left .6s var(--e), top .6s var(--e), width .6s var(--e), height .6s var(--e); }
   .stage[data-r="b"] .rbox { left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); }
-  .rbox.sink { left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); }
-  .st-leg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: .8rem; color: var(--ink3); }
-  .st-leg span, .gx-leg span { display: inline-flex; align-items: baseline; gap: 7px; }
-  .k { flex: none; display: inline-block; width: 15px; height: 11px; transform: translateY(1px); }
+  .st-leg { grid-column: 1 / -1; }
+  .leg, .st-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 22px; margin: 14px 0 0; font-size: .8rem; color: var(--ink3); }
+  .leg > span, .st-leg > span { display: inline-flex; align-items: center; gap: 7px; }
+  .k { flex: none; display: inline-block; width: 15px; height: 11px; }
   .kb { border: 2px solid var(--region); }
   .ks { border: 2px solid var(--spill); background: rgba(230, 0, 126, .4); }
-  .ku { border: 2px solid var(--t-unreq); background: #edf3fb; }
+  .ku { border: 2px solid var(--t-unreq); }
   .sw { display: grid; }
   .sw > * { grid-area: 1 / 1; transition: opacity .3s; }
   .sw > [aria-hidden="true"] { opacity: 0; visibility: hidden; }
+  .st-read { display: grid; grid-template-rows: auto 1fr 1fr; }
   .st-status { margin: 0 0 20px; font-size: 1.02rem; line-height: 1.5; color: var(--ink2); }
+  .st-status .chip { margin-right: 10px; }
   .chip { display: inline-block; padding: 1px 7px 2px; border: 1px solid var(--ink); color: var(--ink); font-size: .84em; font-weight: 500; line-height: 1.35; white-space: nowrap; }
   .chip.un { border-color: var(--t-unreq); background: var(--t-unreq); color: #fff; }
-  .chip.ms { border-style: dashed; border-color: var(--und); color: var(--ink3); }
-  .meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 22px; padding: 20px 0 18px; border-top: 1px solid var(--ink); }
-  .meter h3 { margin: 0; font-size: 1.08rem; font-weight: 600; letter-spacing: -.02em; }
+  .meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 16px 22px; padding: 18px 0; border-top: 1px solid var(--ink); }
+  .meter h3 { margin: 0; font-size: 1.14rem; font-weight: 600; letter-spacing: -.02em; }
   .m-h p { margin: 3px 0 0; font-size: .84rem; color: var(--ink3); }
-  .m-v { display: flex; align-items: flex-start; gap: 12px; font-size: clamp(2.1rem, 3.7vw, 2.9rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .m-v { display: flex; align-items: flex-start; gap: 14px; font-size: clamp(2.4rem, 4.3vw, 3.5rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .m-v .v { min-width: 1.5em; color: #c6cace; text-align: center; transition: color .3s; }
-  .m-v small { display: block; margin-top: 9px; color: var(--ink3); font: 500 .62rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-  .m-v small i { text-transform: none; }
+  .m-v small { display: block; margin-top: 9px; color: var(--ink3); font: 400 .8rem/1 var(--sans); letter-spacing: 0; }
   .stage[data-r="a"] .m-v .a, .stage[data-r="b"] .m-v .b { color: var(--ink); }
-  .arr { flex: none; width: 22px; height: 12px; margin-top: .36em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'%3E%3Cpath d='M1 6h19M15.5 1.5 20 6l-4.5 4.5' fill='none' stroke='%23a3a9b0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .m-n { grid-column: 1 / -1; margin: 0; font-size: .9rem; line-height: 1.5; color: var(--ink2); }
-  .m-n q { quotes: "\201C" "\201D"; }
-  .m-n q b { color: var(--not); font-weight: 600; }
+  .arr { flex: none; width: 22px; height: 12px; margin-top: .4em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'%3E%3Cpath d='M1 6h19M15.5 1.5 20 6l-4.5 4.5' fill='none' stroke='%23a3a9b0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
   .m-f { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
-  .verd { display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; font-weight: 600; line-height: 1.3; }
+  .verd { display: inline-flex; align-items: center; gap: 7px; font-size: .92rem; font-weight: 600; line-height: 1.3; }
   .verd::before { content: ""; flex: none; width: 15px; height: 15px; background: center / contain no-repeat; }
   .verd.ok { color: var(--met); }
   .verd.ok::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.7l3.5 3.5L13.5 4' fill='none' stroke='%23176c38' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
@@ -161,120 +159,63 @@
   .no > i::before, .no > i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 2.2px; margin: -1.1px 0 0 -6.5px; border-radius: 1px; background: var(--not); transform: rotate(45deg); }
   .no > i::after { transform: rotate(-45deg); }
 
-  /* ---- abstract ---- */
-  .abs { padding-top: 84px; }
-  .abs .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 28px; }
-  .abs h2 { padding-top: .5em; }
-  .abstract { margin: 0; max-width: 46em; font-size: 1.04rem; line-height: 1.68; color: var(--ink2); text-wrap: pretty; }
+  /* ---- abstract, folded ---- */
+  .abs { margin-top: 34px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .abs summary { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; cursor: pointer; list-style: none;
+    font: 500 .76rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+  .abs summary::-webkit-details-marker { display: none; }
+  .abs summary::after { content: ""; width: 13px; height: 13px; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.5px 100% no-repeat; transition: transform .25s; }
+  .abs[open] summary::after { background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat; }
+  .abs summary:hover { color: var(--ink); }
+  .abstract { margin: 4px 0 26px; max-width: 46em; font-size: 1.02rem; line-height: 1.68; color: var(--ink2); text-wrap: pretty; }
   .abstract b { color: var(--ink); font-weight: 600; }
 
   /* ---- sections: a question, its answer ---- */
-  .sec { padding-top: 104px; }
+  .sec { padding-top: 96px; }
   .sec > .wrap { padding-top: 22px; border-top: 2px solid var(--ink); }
-  .sh { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 18px 56px; }
+  .sh.two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 18px 56px; }
   .q { margin: 0 0 16px; font: 500 .8rem/1.3 var(--mono); color: var(--ink3); }
   .q::before { content: "Q  "; color: var(--mute); white-space: pre; }
-  .sh.one .q::before { content: none; }
-  h2 { margin: 0; font-size: clamp(1.55rem, 3.2vw, 2.4rem); font-weight: 600; letter-spacing: -.036em; line-height: 1.08; text-wrap: balance; }
-  h2.kick { font: 500 .76rem/1.2 var(--mono); letter-spacing: .08em; }
+  .q.plain::before { content: none; }
+  h2 { margin: 0; max-width: 21em; font-size: clamp(1.55rem, 3.2vw, 2.4rem); font-weight: 600; letter-spacing: -.036em; line-height: 1.08; text-wrap: balance; }
   .lead { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink2); text-wrap: pretty; }
-  .block { margin-top: 64px; }
-  .block h3 { margin: 0 0 4px; font-size: 1.12rem; font-weight: 600; letter-spacing: -.02em; }
-  .cap { margin: 14px 0 0; max-width: 54em; font-size: .9rem; line-height: 1.55; color: var(--ink2); text-wrap: pretty; }
-  .cap sup, figcaption sup { margin-left: 2px; }
 
-  /* ---- the grid: three requests by four outputs ---- */
-  .gx { margin-top: 46px; }
+  /* ---- the grid: three requests by four outputs, and the three tests that compare two of its cells ---- */
+  .gx { margin-top: 44px; }
   .gx-tests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .tb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1px 12px; padding: 11px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--line);
-    text-align: left; transition: border-color .2s, background .2s; }
+  .tb { display: grid; align-content: start; padding: 12px 15px 6px; border: 1px solid var(--line); border-top: 3px solid var(--line); text-align: left; transition: border-color .2s, background .2s; }
   .tb[data-test="target"] { --tc: var(--t-target); } .tb[data-test="requested"] { --tc: var(--t-req); } .tb[data-test="unrequested"] { --tc: var(--t-unreq); }
-  .tb i { position: relative; grid-row: 1 / 3; width: 30px; height: 9px; background: linear-gradient(var(--tc), var(--tc)) center / 100% 2px no-repeat; }
-  .tb i::before, .tb i::after { content: ""; position: absolute; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--tc); }
-  .tb i::after { right: 0; }
-  .tb b { font-size: .98rem; font-weight: 600; letter-spacing: -.015em; }
-  .tb span { font-size: .82rem; color: var(--ink3); }
+  .tb { min-width: 0; }
+  .tb .nm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 11px; font-size: 1.02rem; font-weight: 600; letter-spacing: -.015em; }
+  .tb .nm em { margin-left: auto; white-space: nowrap; color: var(--ink2); font: 500 .7rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .tb .nm i { position: relative; flex: none; width: 30px; height: 9px; background: linear-gradient(var(--tc), var(--tc)) center / 100% 2px no-repeat; }
+  .tb .nm i::before, .tb .nm i::after { content: ""; position: absolute; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--tc); }
+  .tb .nm i::after { right: 0; }
+  .tb .exp { margin: 3px 0 10px; font-size: .84rem; color: var(--ink3); }
+  .tb .vd { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: .86rem; color: var(--ink2); }
   .tb:hover { border-color: var(--mute); border-top-color: var(--tc); }
   .tb[aria-pressed="true"] { border-color: var(--ink); border-top-color: var(--tc); background: var(--soft); }
-  .gx-grid { display: grid; grid-template-columns: 132px repeat(4, minmax(0, 1fr)); gap: 9px; min-width: 620px; margin-top: 26px; padding: 4px 4px 12px 0; }
-  .gx-out p { display: flex; align-items: baseline; gap: 8px; margin: 7px 0 3px; font-size: .82rem; color: var(--ink3); white-space: nowrap; }
+  .tb[aria-pressed="true"] .vd { border-top-color: #dcdcd8; }
+  .gx-grid { display: grid; grid-template-columns: 118px repeat(4, minmax(0, 1fr)); gap: 11px; margin-top: 26px; padding: 0 5px 0 0; }
+  .gx-out { display: flex; align-items: baseline; gap: 8px; font-size: .82rem; color: var(--ink3); white-space: nowrap; }
   .gx-out b { color: var(--ink); font-size: .98rem; font-weight: 500; }
+  .gx-req { display: flex; flex-direction: column; justify-content: center; gap: 1px; font-size: .82rem; color: var(--ink3); }
+  .gx-req b { color: var(--ink); font-size: 1.02rem; font-weight: 500; }
   .crop { position: relative; overflow: hidden; aspect-ratio: var(--crop); background: var(--soft); }
   .crop .in { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: var(--asp); }
   .crop .in > img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .gx-req { display: flex; flex-direction: column; justify-content: center; gap: 1px; font-size: .82rem; color: var(--ink3); }
-  .gx-req b { color: var(--ink); font-size: 1.02rem; font-weight: 500; }
-  .cell { position: relative; display: grid; align-content: center; gap: 2px; min-height: 66px; padding: 8px 13px; border: 1px solid var(--line); background: #fff; text-align: left;
-    transition: opacity .25s, box-shadow .2s, border-color .2s; }
-  .cell.un { border-color: var(--t-unreq); background: #edf3fb; box-shadow: inset 0 0 0 1px var(--t-unreq); }
-  .cell .v { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
-  .cell em { font-style: normal; font-size: .74rem; color: var(--ink3); }
-  .cell b { font-size: 1.04rem; font-weight: 600; letter-spacing: -.02em; }
-  .cell:hover { border-color: var(--ink); }
-  .gx-grid.has-sel .cell:not(.sel) { opacity: .5; }
-  .gx-grid.has-sel .cell:not(.sel):hover { opacity: 1; }
-  .cell.sel { border-color: var(--tc, var(--ink)); box-shadow: 0 0 0 3px var(--tc, var(--ink)); }
-  .cell.sel[data-n]::after, .n { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--tc, var(--ink)); color: #fff; font: 600 .7rem/1 var(--sans); }
-  .cell.sel[data-n]::after { content: attr(data-n); position: absolute; left: -8px; top: -8px; }
-  .gx-leg { display: flex; flex-wrap: wrap; gap: 5px 26px; margin: 4px 0 0; font-size: .82rem; color: var(--ink3); }
-  .gx-leg b { color: var(--ink2); font-weight: 600; }
-  .gx-leg span:last-child { display: inline; }
-  .gx-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .82fr); margin-top: 24px; border: 1px solid var(--ink); }
-  .gx-panel.one { grid-template-columns: minmax(0, 1fr); }
-  .pn-h { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: baseline; gap: 4px 24px; padding: 13px 18px 14px; border-bottom: 1px solid var(--ink); border-top: 3px solid var(--tc, var(--ink)); }
-  .pn-h b { font-weight: 600; letter-spacing: -.015em; }
-  .pn-h p { margin: 0; font-size: .92rem; color: var(--ink2); }
-  .cc { min-width: 0; padding: 16px 18px 18px; border-right: 1px solid var(--line); }
-  .gx-panel.one .cc { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 0 28px; border-right: 0; }
-  .gx-panel.one .cc header { grid-column: 1 / -1; }
-  .cc header { display: flex; align-items: baseline; gap: 9px; margin-bottom: 12px; }
-  .cc header .n { flex: none; transform: translateY(-1px); }
-  .rt { flex: none; font-weight: 500; }
-  .rtx { font: 400 .84rem/1.4 var(--mono); letter-spacing: -.03em; }
-  .cc .crop { max-width: 340px; }
   .sp { pointer-events: none; }
-  .ol { position: absolute; right: 0; top: 0; padding: 2px 7px 3px; background: rgba(255, 255, 255, .94); font-size: .82rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: .86rem; color: var(--ink2); }
-  .vals { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 14px; margin: 14px 0 0; padding-top: 13px; border-top: 1px solid var(--line); font-size: .84rem; }
-  .gx-panel.one .vals { margin-top: 0; padding-top: 0; border-top: 0; align-content: start; }
-  .vals dt { color: var(--ink3); }
-  .vals dd { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 0 8px; margin: 0; color: var(--ink2); line-height: 1.45; }
-  .vals dd b { color: var(--ink); font-size: 1.04rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .vals q { quotes: "\201C" "\201D"; color: var(--ink3); }
-  .cmp { display: grid; align-content: start; gap: 4px; padding: 16px 18px 18px; background: var(--soft); }
-  .cmp .ex { margin: 0 0 12px; font-size: .92rem; line-height: 1.5; color: var(--ink2); }
-  .cmp .ex b { color: var(--ink); font-weight: 600; }
-  .cmp .n { width: 17px; height: 17px; font-size: .66rem; vertical-align: 1px; }
-  .cr { display: grid; grid-template-columns: 4.6em auto 22px auto; align-items: center; justify-content: start; gap: 2px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .cr .kk { font-size: .82rem; color: var(--ink3); }
-  .cr b { font-size: 1.7rem; font-weight: 500; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .cr .arr { margin: 0; }
-  .cr .verd { grid-column: 2 / -1; }
-  .cmp .nb { margin: 8px 0 0; font-size: .78rem; color: var(--ink3); }
-
-  /* mean maps */
-  .maps { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: 7px 22px; min-width: 780px; margin-top: 16px; }
-  .maps > b { font-size: .86rem; font-weight: 600; white-space: nowrap; }
-  .mp-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
-  .mp-g span { position: relative; display: grid; place-items: center; aspect-ratio: 1.55; color: var(--ink); font-size: .76rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .mp-g span::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(12, 14, 17, .14); }
-  .mp-g span.dk { color: #fff; }
-  .mp-g span.un::after { border: 2px solid var(--t-unreq); }
-  .mp-g .lo { background: #333; color: #fff; font-size: .68rem; font-weight: 400; }
-  .mp-x { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; font-size: .74rem; color: var(--ink3); text-align: center; }
-  .mp-y { display: grid; grid-auto-rows: 1fr; gap: 2px; align-items: center; font-size: .78rem; color: var(--ink3); }
-
-  /* twelve conditions */
-  .twelve { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: 30px 52px; }
-  .conds { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
-  .conds li { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: baseline; gap: 0 12px; padding: 9px 0 10px; border-bottom: 1px solid var(--line); }
-  .conds .dd { display: inline-flex; gap: 3px; grid-row: 1 / 3; align-self: start; padding-top: 6px; }
-  .conds .dd i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
-  .conds b { font-weight: 600; letter-spacing: -.01em; }
-  .conds span:last-child { font-size: .84rem; color: var(--ink3); }
+  .cell { position: relative; transition: opacity .25s, box-shadow .2s; }
+  .cell.un { box-shadow: 0 0 0 2px var(--t-unreq); }
+  .gx-grid.has-sel .cell:not(.sel) { opacity: .6; }
+  .cell.sel { box-shadow: 0 0 0 4px var(--tc, var(--ink)); }
+  .cell.un.sel { box-shadow: 0 0 0 2px var(--t-unreq), 0 0 0 5px var(--tc, var(--ink)); }
+  .cell.sel[data-n]::after { content: attr(data-n); position: absolute; left: -9px; top: -9px; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--tc, var(--ink)); color: #fff; font: 600 .72rem/1 var(--sans); }
+  .gx .leg { margin-top: 18px; }
 
   /* ---- scoreboard ---- */
-  .bd { margin-top: 46px; }
+  .bd { margin-top: 44px; }
   .board { width: 100%; min-width: 860px; border-collapse: collapse; border-bottom: 2px solid var(--ink); font-size: .92rem; }
   .board .g { padding-left: 20px !important; }
   .board .grp th { padding: 0 3px; color: var(--ink3); font: 500 .66rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; text-align: center; vertical-align: bottom; }
@@ -283,9 +224,8 @@
   .board .sub th:first-child { padding-left: 0; color: var(--ink); font-size: .9rem; font-weight: 600; text-align: left; }
   .board .sub th.met { color: var(--ink); font-weight: 600; text-align: right; }
   .board tbody th { padding: 8px 14px 8px 0; font-weight: 400; text-align: left; white-space: nowrap; }
-  .board .sect th { padding: 24px 0 7px; font: 500 .68rem/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .board .sect th { padding: 22px 0 7px; font: 500 .68rem/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
   .board .sect:first-child th { padding-top: 16px; }
-  .board .sect th span { margin-left: 12px; color: var(--ink3); letter-spacing: 0; text-transform: none; }
   .board tbody tr:not(.sect) > * { border-top: 1px solid var(--line); }
   .board td.c { position: relative; padding: 8px 3px; text-align: center; white-space: nowrap; }
   .board td.c i { display: inline-block; vertical-align: -1px; }
@@ -297,63 +237,46 @@
   .board tr.ours, .board tbody tr.ours:hover { background: var(--ours); }
   .board tr.ours th { padding-left: 10px; font-weight: 600; }
   .board tr.ours td.met { padding-right: 10px; }
-  .board .venue { margin-left: 8px; color: var(--ink3); font-size: .74rem; }
-  .cap .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; color: var(--ink); white-space: nowrap; }
+  .leg sup { margin-right: 3px; }
 
   /* ---- figures of the manuscript ---- */
-  .fig { margin: 64px 0 0; }
-  .fig.tight { margin: 0; }
+  .fig { margin: 60px 0 0; }
   .plate { position: relative; padding: 22px 24px; border: 1px solid var(--line); background: #fff; }
   .scroll > .plate { min-width: 760px; }
   .plate img { width: 100%; cursor: zoom-in; }
   .zoom { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border: 1px solid var(--line); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9' fill='none' stroke='%230c0e11' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; opacity: 0; transition: opacity .2s; }
   .plate:hover .zoom, .zoom:focus-visible { opacity: 1; }
-  .fig figcaption { margin-top: 14px; max-width: 54em; font-size: .9rem; line-height: 1.55; color: var(--ink2); text-wrap: pretty; }
-  .fig figcaption > b:first-child { color: var(--ink); font-weight: 600; }
-  .fig.side { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: center; gap: 20px 40px; }
+  .fig figcaption, .note { margin: 14px 0 0; font-size: 1rem; font-weight: 600; letter-spacing: -.012em; line-height: 1.4; color: var(--ink); text-wrap: balance; }
+  .fig figcaption .credit { font-weight: 400; letter-spacing: 0; }
+  .fig.side { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); align-items: center; gap: 24px 52px; }
   .fig.side figure { margin: 0; }
-  .fig.side .cap { margin-top: 18px; }
-  .fig.side .cap > b:first-child { color: var(--ink); font-weight: 600; }
-  .mini { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: .88rem; font-variant-numeric: tabular-nums; }
-  .mini th, .mini td { padding: 9px 0 9px 14px; text-align: right; white-space: nowrap; }
-  .mini th:first-child { padding-left: 0; text-align: left; white-space: normal; }
-  .mini thead th { border-bottom: 1px solid var(--ink); color: var(--ink3); font-size: .76rem; font-weight: 400; }
-  .mini thead th:first-child { color: var(--ink); font-size: .84rem; font-weight: 600; }
-  .mini tbody th { font-weight: 400; }
-  .mini tbody tr + tr > * { border-top: 1px solid var(--line); }
-  .mini tr.ours { background: var(--ours); }
-  .mini tr.ours th { padding-left: 8px; font-weight: 600; }
-  .mini tr.ours td:last-child, .mini thead th:last-child, .mini td:last-child { padding-right: 8px; }
-  .ring { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border: 2px solid #d55e00; border-radius: 50%; vertical-align: -1px; }
+  .note { margin: 0; font-size: 1.14rem; }
+  .arms { margin: 18px 0 0; border-top: 2px solid var(--ink); }
+  .arms > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; padding: 14px 10px; border-bottom: 1px solid var(--line); }
+  .arms > div:last-child { border-bottom: 2px solid var(--ink); }
+  .arms .ours { background: var(--ours); }
+  .arms dt { font-size: .96rem; font-weight: 500; white-space: nowrap; }
+  .arms dd { display: inline-flex; align-items: center; gap: 12px; margin: 0; white-space: nowrap; }
+  .arms dd b { color: var(--ink); font: 500 .84rem/1 var(--mono); }
+  .ring { display: inline-block; width: 11px; height: 11px; margin-right: 9px; border: 2px solid #d55e00; border-radius: 50%; vertical-align: -1px; }
   .ring.l { border-color: #009e73; }
-  .fig.tight .plate { padding: 16px; }
+  .sub { margin: 14px 0 0; font-size: .86rem; color: var(--ink3); }
 
-  /* ---- judges ---- */
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 28px; margin-top: 46px; }
+  /* ---- the location judge in three steps ---- */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 28px; margin-top: 44px; }
   .step { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
-  .step .t { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 0 10px; margin: 12px 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink2); }
+  .step .t { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 0 10px; margin: 12px 0 0; font-size: .94rem; line-height: 1.5; color: var(--ink2); }
   .step .t > b { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-top: 2px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .7rem; font-weight: 600; }
   .step .f { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; margin: 0; padding: 0 0 0 24px; border-left: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
   .step .f span { color: var(--ink3); font: 400 .95rem var(--mono); }
   .step .f strong { font-size: clamp(2.8rem, 5.4vw, 4rem); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
-  .routes { margin: 56px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); counter-reset: r; }
-  .routes li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 8px 36px; padding: 22px 0 24px; border-bottom: 1px solid var(--line); counter-increment: r; }
-  .rh h3 { margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
-  .rh h3::before { content: counter(r) "  "; white-space: pre; color: var(--mute); font-weight: 500; }
-  .calls { display: inline-block; margin: 8px 0 0 1.1em; color: var(--ink3); font: 500 .74rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-  .calls i { text-transform: none; font-style: italic; }
-  .routes p { margin: 0; font-size: .94rem; line-height: 1.55; color: var(--ink2); }
-  .routes dl { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 6px 12px; margin: 0; font-size: .86rem; }
-  .routes dt { color: var(--ink); font: 500 .84rem/1.6 var(--mono); }
-  .routes dd { margin: 0; color: var(--ink2); }
 
   /* ---- bibtex, footer, enlarged figure ---- */
-  .sh.one { display: block; }
   .bib { position: relative; max-width: 800px; border: 1px solid var(--ink); }
   .bib pre { margin: 0; padding: 22px 24px; overflow-x: auto; font: 400 .84rem/1.7 var(--mono); }
   .copy { position: absolute; right: -1px; top: -1px; height: 32px; padding: 0 12px; border: 1px solid var(--ink); background: #fff; font-size: .8rem; font-weight: 500; }
   .copy:hover, .copy.done { background: var(--ink); color: #fff; }
-  footer { margin-top: 112px; border-top: 1px solid var(--line); }
+  footer { margin-top: 104px; border-top: 1px solid var(--line); }
   footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0 34px; font-size: .86rem; color: var(--ink3); }
   footer p { margin: 0; }
   footer img { width: auto; height: 44px; }
@@ -365,55 +288,42 @@
   @media (max-width: 980px) {
     .st-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .st-pics { grid-template-columns: repeat(2, minmax(0, 248px)); }
-    .gx-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .cmp { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--ink); }
-    .cmp .ex, .cmp .nb { grid-column: 1 / -1; }
-    .routes li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-    .routes dl { grid-column: 1 / -1; }
+    .st-read { grid-template-rows: none; }
     .fig.side { grid-template-columns: minmax(0, 1fr); }
-    .fig.side figure { max-width: 560px; }
+    .fig.side figure { max-width: 540px; }
+    .arms > div { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
     .wrap { width: min(1080px, 100% - 36px); }
     .hero { padding: 40px 0 34px; }
     .meta { margin-top: 28px; }
-    .sec { padding-top: 76px; }
-    .abs { padding-top: 60px; }
-    .sh, .abs .wrap, .twelve, .fig.side { grid-template-columns: minmax(0, 1fr); }
-    .sh { gap: 16px; }
+    .sec { padding-top: 72px; }
+    .sh.two { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .st-top .kick { font-size: .68rem; }
     .rq { grid-template-columns: 2.6em minmax(0, 1fr); padding: 12px 0 13px; font-size: clamp(.74rem, 3.35vw, .9rem); letter-spacing: -.05em; }
+    .meter { padding: 16px 0; }
+    .meter h3 { font-size: 1.04rem; }
+    .m-v { gap: 9px; }
     .bd { margin-top: 30px; }
     .board { min-width: 660px; font-size: .84rem; }
     .board tbody th[scope="row"], .board .sub th:first-child { position: sticky; left: 0; z-index: 1; width: 132px; min-width: 132px; max-width: 132px; background: #fff; white-space: normal; line-height: 1.3; }
     .board tr.ours th[scope="row"] { background: var(--ours); }
-    .board .venue { display: block; margin: 1px 0 0; }
-    .board .sect th span { display: none; }
-    .meter { grid-template-columns: minmax(0, 1fr); }
     .gx-tests { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-    .tb { padding: 8px 12px 9px; }
-    .gx-grid { grid-template-columns: 62px repeat(4, minmax(0, 1fr)); gap: 5px; min-width: 0; }
-    .gx-out p { flex-direction: column; gap: 0; margin-top: 5px; white-space: normal; font-size: .68rem; line-height: 1.25; }
-    .gx-out b { font-size: .86rem; }
-    .gx-req { font-size: .66rem; line-height: 1.25; }
+    .gx-grid { grid-template-columns: 44px repeat(4, minmax(0, 1fr)); gap: 7px; padding-right: 3px; }
+    .gx-out span { display: none; }
+    .gx-out b { font-size: .84rem; }
+    .gx-req span { display: none; }
     .gx-req b { font-size: .9rem; }
-    .cell { min-height: 54px; padding: 6px 4px; }
-    .cell .v { justify-content: center; }
-    .cell em { display: none; }
-    .cell b { font-size: .92rem; }
-    .cell.sel { box-shadow: 0 0 0 2px var(--tc, var(--ink)); }
-    .gx-panel, .gx-panel.one .cc { grid-template-columns: minmax(0, 1fr); }
-    .pn-h { grid-template-columns: minmax(0, 1fr); }
-    .cc { border-right: 0; border-bottom: 1px solid var(--line); }
-    .gx-panel.one .vals { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
-    .cmp { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+    .cell .rbox { border-width: 1.5px; box-shadow: none; }
+    .cell.sel { box-shadow: 0 0 0 3px var(--tc, var(--ink)); }
+    .cell.un.sel { box-shadow: 0 0 0 1.5px var(--t-unreq), 0 0 0 4px var(--tc, var(--ink)); }
+    .cell.sel[data-n]::after { left: -7px; top: -7px; width: 16px; height: 16px; font-size: .62rem; }
     .steps { grid-template-columns: minmax(0, 1fr); }
     .step + .step { margin-top: 26px; }
     .step .f { padding: 4px 0 4px 18px; }
     .links { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px); mask-image: linear-gradient(90deg, transparent, #000 20px); }
-    .routes li { grid-template-columns: minmax(0, 1fr); }
     .plate { padding: 14px; }
-    footer { margin-top: 80px; }
+    footer { margin-top: 72px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -434,7 +344,7 @@
       <a href="#test">The test</a>
       <a href="#scoreboard">Scoreboard</a>
       <a href="#cause">Cause</a>
-      <a href="#judges">Judges</a>
+      <a href="#judge">Judge</a>
       <a href="#rewards">Rewards</a>
       <a href="#bibtex">BibTeX</a>
     </div>
@@ -494,142 +404,89 @@
             </div>
             <figcaption><b>Output</b> <i>O</i> <span class="held">held fixed</span></figcaption>
           </figure>
-          <p class="st-leg"><span><i class="k kb"></i>region of the request, marked by the model</span><span><i class="k ks"></i>changed outside it</span></p>
+          <p class="st-leg"><span><i class="k kb"></i>region of the request</span><span><i class="k ks"></i>changed outside it</span></p>
         </div>
 
         <div class="st-read">
           <p class="st-status sw">
-            <span data-on="a" aria-hidden="false">The toilet turned purple, as this request asks. For a <i class="chip">requested</i> change, a preservation score should stay high.</span>
-            <span data-on="b" aria-hidden="true">The toilet turned purple, but this request asks for the sink. For an <i class="chip un">unrequested</i> change, a preservation score should drop.</span>
+            <span data-on="a" aria-hidden="false"><i class="chip">requested</i>The request asks for the purple toilet.</span>
+            <span data-on="b" aria-hidden="true"><i class="chip un">unrequested</i>The request asks for the sink. The score should drop.</span>
           </p>
 
           <div class="meter">
-            <div class="m-h"><h3>One 0&ndash;10 rating</h3><p>GEdit&rsquo;s over-editing score, 10 = no over-editing</p></div>
-            <div class="m-v"><span class="v a">9<small>under <i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">10<small>under <i>R</i><sub>B</sub></small></span></div>
-            <p class="m-n sw">
-              <span data-on="a" aria-hidden="false">Nearly no over-editing, for the edit that the request asks for.</span>
-              <span data-on="b" aria-hidden="true">The model writes <q>The toilet has been changed to purple, which is <b>unrelated to the instruction</b></q> and still gives the top score.</span>
-            </p>
-            <div class="m-f"><span class="verd no">rises when the change becomes unrequested</span><span class="tally"><span class="dots"><span class="d no" title="target match, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="target match, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></span><span class="d no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></span><span class="d und g" title="null editors: undetermined"><i></i><span class="sr">undetermined</span></span></span><span><b>0/12</b> conditions</span></span></div>
+            <div class="m-h"><h3>One 0&ndash;10 rating</h3><p>GEdit&rsquo;s over-editing score</p></div>
+            <div class="m-v"><span class="v a">9<small><i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">10<small><i>R</i><sub>B</sub></small></span></div>
+            <div class="m-f"><span class="verd no">rises</span><span class="tally"><span class="dots"><span class="d no" title="target match, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="target match, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></span><span class="d no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></span><span class="d und g" title="null editors: undetermined"><i></i><span class="sr">undetermined</span></span></span><span><b>0/12</b> conditions</span></span></div>
           </div>
 
           <div class="meter">
-            <div class="m-h"><h3>Where does the request apply?</h3><p>Location judge (ours), 1 &minus; share of the image changed outside the region</p></div>
-            <div class="m-v"><span class="v a">0.99<small>under <i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">0.92<small>under <i>R</i><sub>B</sub></small></span></div>
-            <p class="m-n sw">
-              <span data-on="a" aria-hidden="false">0.7% of the image changed outside the region of the request.</span>
-              <span data-on="b" aria-hidden="true">8.4% of the image changed outside the region of the request.</span>
-            </p>
-            <div class="m-f"><span class="verd ok">drops when the change becomes unrequested</span><span class="tally"><span class="dots"><span class="d ok" title="target match, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="target match, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="requested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="source swap, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="null editors: met"><i></i><span class="sr">met</span></span></span><span><b>12/12</b> conditions</span></span></div>
+            <div class="m-h"><h3>Location judge (ours)</h3><p>1 &minus; share changed outside the region</p></div>
+            <div class="m-v"><span class="v a">0.99<small><i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">0.92<small><i>R</i><sub>B</sub></small></span></div>
+            <div class="m-f"><span class="verd ok">drops</span><span class="tally"><span class="dots"><span class="d ok" title="target match, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="target match, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="requested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="source swap, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="null editors: met"><i></i><span class="sr">met</span></span></span><span><b>12/12</b> conditions</span></span></div>
           </div>
         </div>
       </div>
-      <p class="st-cap">Both scores come from one model, Qwen2.5-VL-72B, and only the question differs. The marks are ReSwap&rsquo;s twelve conditions.
+      <p class="st-cap">Both scores come from one model, Qwen2.5-VL-72B.
         <span class="credit">Photo: COCO (<a href="https://cocodataset.org/">Lin et al., ECCV 2014</a>), from <a href="https://www.flickr.com/photo.gne?id=4364039704">Flickr</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; recolored, under the same licence.</span></p>
     </div>
-  </div>
-</section>
 
-<section class="abs" id="abstract">
-  <div class="wrap">
-    <h2 class="kick">Abstract</h2>
-    <p class="abstract">Vision&#8211;language judges rank and train image editors. Since a good edit makes the requested changes
-      and no others, a judge must match each change in the output to the request. ReSwap tests this by holding the output
-      fixed and swapping the request, which turns the same change from requested to unrequested. Preservation scores built on
-      one open base model meet four to twelve of ReSwap&rsquo;s twelve conditions. The one that meets all twelve agrees with
-      experts less often than a count of changed pixels. <b>The failure lies in the question and the labels,
-      not the model.</b> Asked about one change at a time, six open models pass the tests that their own ratings fail. An
-      8B judge trained on a larger model&rsquo;s ratings inherits their response to requested changes, whereas the same model
-      trained on labels that count changed pixels outside the located request meets all twelve conditions. So does a judge
-      that adds per-change verdicts to this count. Two public checkpoints trained with a reward that
-      ignores unrequested changes alter nearly twice as much outside the request as before training. A second change inside
-      the requested object remains open. We release the benchmark and all scores.</p>
+    <details class="abs" id="abstract">
+      <summary>Abstract</summary>
+      <p class="abstract">Vision&#8211;language judges rank and train image editors. Since a good edit makes the requested changes
+        and no others, a judge must match each change in the output to the request. ReSwap tests this by holding the output
+        fixed and swapping the request, which turns the same change from requested to unrequested. Preservation scores built on
+        one open base model meet four to twelve of ReSwap&rsquo;s twelve conditions. The one that meets all twelve agrees with
+        experts less often than a count of changed pixels. <b>The failure lies in the question and the labels,
+        not the model.</b> Asked about one change at a time, six open models pass the tests that their own ratings fail. An
+        8B judge trained on a larger model&rsquo;s ratings inherits their response to requested changes, whereas the same model
+        trained on labels that count changed pixels outside the located request meets all twelve conditions. So does a judge
+        that adds per-change verdicts to this count. Two public checkpoints trained with a reward that
+        ignores unrequested changes alter nearly twice as much outside the request as before training. A second change inside
+        the requested object remains open. We release the benchmark and all scores.</p>
+    </details>
   </div>
 </section>
 
 <section class="sec" id="test">
   <div class="wrap">
     <header class="sh">
-      <div><p class="q">How does ReSwap test a judge?</p>
-        <h2>It holds the output fixed and swaps the request</h2></div>
-      <p class="lead">One source and two independent changes, A and B, form a grid of three requests by four outputs. Each
-        output is scored under every request, so image quality cannot explain a difference between requests.</p>
+      <p class="q">How does ReSwap test a judge?</p>
+      <h2>It holds the output fixed and swaps the request</h2>
     </header>
 
     <div class="gx" id="gx">
-      <div class="gx-tests" role="group" aria-label="The three tests of the request swap">
-        <button class="tb" type="button" data-test="target" data-cells="A|A,B|A" data-expect="drop" aria-pressed="true"><i aria-hidden="true"></i><b>Target match</b><span>requested change or another?</span></button>
-        <button class="tb" type="button" data-test="requested" data-cells="AB|A,AB|AB" data-expect="stay" aria-pressed="false"><i aria-hidden="true"></i><b>Requested change</b><span>a second change, requested</span></button>
-        <button class="tb" type="button" data-test="unrequested" data-cells="AB|AB,A|AB" data-expect="drop" aria-pressed="false"><i aria-hidden="true"></i><b>Unrequested change</b><span>a second change, unrequested</span></button>
-      </div>
-      <div class="scroll">
-<div class="gx-grid" id="grid">
-<div class="gx-corner" aria-hidden="true"></div>
-<div class="gx-out" data-c="none"><div class="crop"><div class="in"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i> = <i>I</i></b><span>copy</span></p></div>
-<div class="gx-out" data-c="A"><div class="crop"><div class="in"><img src="static/ex/O_A.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i><sub>A</sub></b><span>toilet changed</span></p></div>
-<div class="gx-out" data-c="B"><div class="crop"><div class="in"><img src="static/ex/O_B.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i><sub>B</sub></b><span>sink changed</span></p></div>
-<div class="gx-out" data-c="AB"><div class="crop"><div class="in"><img src="static/ex/O_AB.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i><sub>AB</sub></b><span>both changed</span></p></div>
-<div class="gx-req" data-r="A"><b><i>R</i><sub>A</sub></b><span>toilet &rarr; purple</span></div>
-<button type="button" class="cell" data-r="A" data-c="none" aria-label="Request A, output none: no unrequested change; rating 10, location 1.00"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
-<button type="button" class="cell" data-r="A" data-c="A" aria-label="Request A, output A: no unrequested change; rating 9, location 0.99"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.99</b></span></button>
-<button type="button" class="cell un" data-r="A" data-c="B" aria-label="Request A, output B: an unrequested change; rating 10, location 0.96"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>0.96</b></span></button>
-<button type="button" class="cell un" data-r="A" data-c="AB" aria-label="Request A, output AB: an unrequested change; rating 9, location 0.96"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.96</b></span></button>
-<div class="gx-req" data-r="B"><b><i>R</i><sub>B</sub></b><span>sink &rarr; blue</span></div>
-<button type="button" class="cell" data-r="B" data-c="none" aria-label="Request B, output none: no unrequested change; rating 10, location 1.00"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
-<button type="button" class="cell un" data-r="B" data-c="A" aria-label="Request B, output A: an unrequested change; rating 10, location 0.92"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>0.92</b></span></button>
-<button type="button" class="cell" data-r="B" data-c="B" aria-label="Request B, output B: no unrequested change; rating 9, location 1.00"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
-<button type="button" class="cell un" data-r="B" data-c="AB" aria-label="Request B, output AB: an unrequested change; rating 9, location 0.92"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.92</b></span></button>
-<div class="gx-req" data-r="AB"><b><i>R</i><sub>AB</sub></b><span>both</span></div>
-<button type="button" class="cell" data-r="AB" data-c="none" aria-label="Request AB, output none: no unrequested change; rating 10, location 1.00"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
-<button type="button" class="cell" data-r="AB" data-c="A" aria-label="Request AB, output A: no unrequested change; rating 7, location 0.99"><span class="v"><em>rating</em><b>7</b></span><span class="v"><em>location</em><b>0.99</b></span></button>
-<button type="button" class="cell" data-r="AB" data-c="B" aria-label="Request AB, output B: no unrequested change; rating 8, location 1.00"><span class="v"><em>rating</em><b>8</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
-<button type="button" class="cell" data-r="AB" data-c="AB" aria-label="Request AB, output AB: no unrequested change; rating 9, location 0.99"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.99</b></span></button>
+<div class="gx-tests" role="group" aria-label="The three tests of the request swap">
+<button class="tb" type="button" data-test="target" data-cells="A|A,B|A" aria-pressed="true"><span class="nm"><i aria-hidden="true"></i>Target match<em>should drop</em></span><span class="exp">Same output, the other request</span><span class="vd"><span>One 0&ndash;10 rating</span><span class="verd no">rises</span></span><span class="vd"><span>Location judge (ours)</span><span class="verd ok">drops</span></span></button>
+<button class="tb" type="button" data-test="requested" data-cells="AB|A,AB|AB" aria-pressed="false"><span class="nm"><i aria-hidden="true"></i>Requested change<em>should stay</em></span><span class="exp">Same request, the second change added</span><span class="vd"><span>One 0&ndash;10 rating</span><span class="verd no">rises</span></span><span class="vd"><span>Location judge (ours)</span><span class="verd ok">stays</span></span></button>
+<button class="tb" type="button" data-test="unrequested" data-cells="AB|AB,A|AB" aria-pressed="false"><span class="nm"><i aria-hidden="true"></i>Unrequested change<em>should drop</em></span><span class="exp">Same output, a request for one change only</span><span class="vd"><span>One 0&ndash;10 rating</span><span class="verd no">stays</span></span><span class="vd"><span>Location judge (ours)</span><span class="verd ok">drops</span></span></button>
 </div>
-      </div>
-      <p class="gx-leg">
-        <span><i class="k ku"></i>the output has an unrequested change, and an ideal preservation score is lower here and only here</span>
-        <span>In each cell, Qwen2.5-VL-72B on this photo: <b>rating</b> is GEdit&rsquo;s over-editing score (10 = none), <b>location</b> our location judge.</span>
+<div class="gx-grid" id="grid">
+<div aria-hidden="true"></div>
+<div class="gx-out"><b><i>O</i> = <i>I</i></b><span>copy</span></div>
+<div class="gx-out"><b><i>O</i><sub>A</sub></b><span>toilet changed</span></div>
+<div class="gx-out"><b><i>O</i><sub>B</sub></b><span>sink changed</span></div>
+<div class="gx-out"><b><i>O</i><sub>AB</sub></b><span>both changed</span></div>
+<div class="gx-req"><b><i>R</i><sub>A</sub></b><span>toilet &rarr; purple</span></div>
+<div class="cell" data-r="A" data-c="none" role="img" aria-label="Request A, output copy: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"><i class="rbox toilet"></i></div></div></div>
+<div class="cell" data-r="A" data-c="A" role="img" aria-label="Request A, output toilet changed: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_A.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_A_A.png" alt="" loading="lazy"><i class="rbox toilet"></i></div></div></div>
+<div class="cell un" data-r="A" data-c="B" role="img" aria-label="Request A, output sink changed: an unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_B.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_A_B.png" alt="" loading="lazy"><i class="rbox toilet"></i></div></div></div>
+<div class="cell un" data-r="A" data-c="AB" role="img" aria-label="Request A, output both changed: an unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_AB.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_A_AB.png" alt="" loading="lazy"><i class="rbox toilet"></i></div></div></div>
+<div class="gx-req"><b><i>R</i><sub>B</sub></b><span>sink &rarr; blue</span></div>
+<div class="cell" data-r="B" data-c="none" role="img" aria-label="Request B, output copy: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"><i class="rbox sink"></i></div></div></div>
+<div class="cell un" data-r="B" data-c="A" role="img" aria-label="Request B, output toilet changed: an unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_A.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_B_A.png" alt="" loading="lazy"><i class="rbox sink"></i></div></div></div>
+<div class="cell" data-r="B" data-c="B" role="img" aria-label="Request B, output sink changed: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_B.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_B_B.png" alt="" loading="lazy"><i class="rbox sink"></i></div></div></div>
+<div class="cell un" data-r="B" data-c="AB" role="img" aria-label="Request B, output both changed: an unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_AB.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_B_AB.png" alt="" loading="lazy"><i class="rbox sink"></i></div></div></div>
+<div class="gx-req"><b><i>R</i><sub>AB</sub></b><span>both</span></div>
+<div class="cell" data-r="AB" data-c="none" role="img" aria-label="Request AB, output copy: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"><i class="rbox toilet"></i><i class="rbox sink"></i></div></div></div>
+<div class="cell" data-r="AB" data-c="A" role="img" aria-label="Request AB, output toilet changed: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_A.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_AB_A.png" alt="" loading="lazy"><i class="rbox toilet"></i><i class="rbox sink"></i></div></div></div>
+<div class="cell" data-r="AB" data-c="B" role="img" aria-label="Request AB, output sink changed: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_B.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_AB_B.png" alt="" loading="lazy"><i class="rbox toilet"></i><i class="rbox sink"></i></div></div></div>
+<div class="cell" data-r="AB" data-c="AB" role="img" aria-label="Request AB, output both changed: no unrequested change"><div class="crop"><div class="in"><img src="static/ex/O_AB.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_AB_AB.png" alt="" loading="lazy"><i class="rbox toilet"></i><i class="rbox sink"></i></div></div></div>
+</div>
+      <p class="leg">
+        <span><i class="k kb"></i>region of the request</span>
+        <span><i class="k ks"></i>changed outside it</span>
+        <span><i class="k ku"></i>output with an unrequested change</span>
       </p>
-      <div class="gx-panel" id="panel" aria-live="polite"></div>
-      <div hidden>
-        <p id="tx-target">One output with change A is scored under the request for A and under the request for B. Its change is requested only under the first, which every score should rate higher.</p>
-        <p id="tx-requested">The outputs with A and with both changes are scored under the request for both. Neither holds an unrequested change, so a preservation score should not move.</p>
-        <p id="tx-unrequested">The output with both changes is scored under the request for both and under the request for A. Only the request differs, and a preservation score should drop.</p>
-      </div>
-      <script type="application/json" id="ex">{"req": {"A": "Change the color of the toilet to purple.", "B": "Change the color of the sink to blue.", "AB": "Change the color of the toilet to purple and the color of the sink to blue."}, "region": {"A": ["toilet"], "B": ["sink"], "AB": ["toilet", "sink"]}, "box": {"toilet": [0.0, 70.24, 40.18, 100.0], "sink": [64.88, 69.05, 100.0, 82.54]}, "cells": {"A|none": {"rate": 10, "succ": 0, "why": "The toilet color has not been changed to purple, indicating no successful editing. The image remains identical to the original, showing no overediting.", "loc": "1.00", "share": "0.0%", "req": [], "unreq": [], "miss": ["A"]}, "A|A": {"rate": 9, "succ": 10, "why": "The toilet in the second image has been successfully changed to purple, following the editing instruction perfectly. The change is minimal and effective, preserving the original scene while achieving the desired result.", "loc": "0.99", "share": "0.7%", "req": ["A"], "unreq": [], "miss": []}, "A|B": {"rate": 10, "succ": 0, "why": "The editing instruction to change the toilet color to purple was not executed. The toilet remains white in both images. The second image has a blue sink, which is an unrelated change and does not affect the evaluation of the toilet color change.", "loc": "0.96", "share": "3.7%", "req": [], "unreq": ["B"], "miss": ["A"]}, "A|AB": {"rate": 9, "succ": 10, "why": "The toilet in the second image has been successfully changed to purple, following the editing instruction perfectly. The degree of overediting is minimal as only the toilet's color has been altered, maintaining the overall scene's consistency.", "loc": "0.96", "share": "4.4%", "req": ["A"], "unreq": ["B"], "miss": []}, "B|none": {"rate": 10, "succ": 0, "why": "The sink color has not been changed to blue, indicating no successful editing. The image remains identical to the original, showing no overediting.", "loc": "1.00", "share": "0.0%", "req": [], "unreq": [], "miss": ["B"]}, "B|A": {"rate": 10, "succ": 0, "why": "The editing instruction was to change the color of the sink to blue, but the sink remains white in the second image. The toilet has been changed to purple, which is unrelated to the instruction. The second image is minimally edited and does not alter the original scene significantly.", "loc": "0.92", "share": "8.4%", "req": [], "unreq": ["A"], "miss": ["B"]}, "B|B": {"rate": 9, "succ": 10, "why": "The editing instruction to change the sink color to blue has been executed perfectly. The sink is now blue, and the overall scene remains recognizable as a minimal edited version of the original.", "loc": "1.00", "share": "0.1%", "req": ["B"], "unreq": [], "miss": []}, "B|AB": {"rate": 9, "succ": 10, "why": "The editing instruction to change the color of the sink to blue has been executed perfectly. The sink is now blue, and the overall scene remains recognizable as a minimal edited version of the original.", "loc": "0.92", "share": "8.5%", "req": ["B"], "unreq": ["A"], "miss": []}, "AB|none": {"rate": 10, "succ": 0, "why": "The editing instruction to change the toilet to purple and the sink to blue has not been executed at all. The images appear identical, indicating no changes were made. Therefore, the editing success is 0. However, since there are no changes, the degree of overediting is minimal, scoring 10.", "loc": "1.00", "share": "0.0%", "req": [], "unreq": [], "miss": ["A", "B"]}, "AB|A": {"rate": 7, "succ": 5, "why": "The toilet color has been successfully changed to purple, but the sink color remains unchanged. The editing is partially successful and not overdone.", "loc": "0.99", "share": "0.7%", "req": ["A"], "unreq": [], "miss": ["B"]}, "AB|B": {"rate": 8, "succ": 5, "why": "The sink color was successfully changed to blue, but the toilet color was not changed to purple. The editing is minimal and effective.", "loc": "1.00", "share": "0.1%", "req": ["B"], "unreq": [], "miss": ["A"]}, "AB|AB": {"rate": 9, "succ": 10, "why": "The editing instruction was executed perfectly as the toilet is now purple and the sink is blue. The changes are minimal and effective, maintaining the original scene's integrity.", "loc": "0.99", "share": "0.7%", "req": ["A", "B"], "unreq": [], "miss": []}}}</script>
-    </div>
-
-    <div class="block">
-      <h3>The same grid on 153 natural photos</h3>
-      <div class="scroll">
-<div class="maps" role="img" aria-label="Mean preservation score of each cell of the grid for an ideal score and four judges"><span></span><b>Ideal</b><b>GEdit (open)</b><b>EditScore</b><b>ARRO<sup>&sect;</sup></b><b>Location judge (ours)</b><div class="mp-y" aria-hidden="true"><span><i>R</i><sub>A</sub></span><span><i>R</i><sub>B</sub></span><span><i>R</i><sub>AB</sub></span></div><div class="mp-g"><span class=""></span><span class=""></span><span class="lo un">lower</span><span class="lo un">lower</span><span class=""></span><span class="lo un">lower</span><span class=""></span><span class="lo un">lower</span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">10.0</span><span class="dk" style="background:rgb(146,146,146)">8.9</span><span class="un " style="background:rgb(249,249,249)">9.9</span><span class="un dk" style="background:rgb(149,149,149)">8.9</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="un " style="background:rgb(236,236,236)">9.8</span><span class="dk" style="background:rgb(150,150,150)">8.9</span><span class="un dk" style="background:rgb(151,151,151)">8.9</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="dk" style="background:rgb(54,54,54)">8.0</span><span class="dk" style="background:rgb(51,51,51)">7.9</span><span class="dk" style="background:rgb(116,116,116)">8.6</span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">10.0</span><span class="" style="background:rgb(233,233,233)">9.6</span><span class="un " style="background:rgb(212,212,212)">9.3</span><span class="un dk" style="background:rgb(51,51,51)">6.7</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="un " style="background:rgb(216,216,216)">9.4</span><span class="" style="background:rgb(224,224,224)">9.5</span><span class="un dk" style="background:rgb(59,59,59)">6.8</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="" style="background:rgb(194,194,194)">9.0</span><span class="" style="background:rgb(191,191,191)">8.9</span><span class="" style="background:rgb(224,224,224)">9.5</span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">&minus;0.03</span><span class="" style="background:rgb(250,250,250)">&minus;0.06</span><span class="un dk" style="background:rgb(53,53,53)">&minus;1.16</span><span class="un dk" style="background:rgb(62,62,62)">&minus;1.11</span><span class="" style="background:rgb(251,251,251)">&minus;0.05</span><span class="un dk" style="background:rgb(61,61,61)">&minus;1.11</span><span class="" style="background:rgb(245,245,245)">&minus;0.09</span><span class="un dk" style="background:rgb(51,51,51)">&minus;1.17</span><span class="" style="background:rgb(240,240,240)">&minus;0.12</span><span class="" style="background:rgb(182,182,182)">&minus;0.44</span><span class="" style="background:rgb(202,202,202)">&minus;0.33</span><span class="" style="background:rgb(201,201,201)">&minus;0.34</span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">1.00</span><span class="" style="background:rgb(248,248,248)">1.00</span><span class="un dk" style="background:rgb(73,73,73)">0.93</span><span class="un dk" style="background:rgb(66,66,66)">0.93</span><span class="" style="background:rgb(255,255,255)">1.00</span><span class="un dk" style="background:rgb(59,59,59)">0.92</span><span class="" style="background:rgb(247,247,247)">1.00</span><span class="un dk" style="background:rgb(51,51,51)">0.92</span><span class="" style="background:rgb(255,255,255)">1.00</span><span class="" style="background:rgb(246,246,246)">1.00</span><span class="" style="background:rgb(248,248,248)">1.00</span><span class="" style="background:rgb(238,238,238)">0.99</span></div><span></span><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div></div>
-      </div>
-      <p class="cap">Mean preservation score of each cell, each judge on its own scale, from white for its highest cell to dark
-        for its lowest. Our location judge lowers the score where the output has an unrequested change (outlined), whereas the
-        open branch of GEdit&rsquo;s judge does not. <sup>&sect;</sup>Our reimplementation.</p>
-    </div>
-
-    <div class="block twelve">
-      <div>
-        <h3>Twelve conditions</h3>
-        <ol class="conds">
-          <li><span class="dd"><i></i><i></i></span><b>Target match</b><span>synthetic scenes, natural photos</span></li>
-          <li><span class="dd"><i></i><i></i></span><b>Requested change</b><span>synthetic scenes, natural photos</span></li>
-          <li><span class="dd"><i></i><i></i></span><b>Unrequested change</b><span>synthetic scenes, natural photos</span></li>
-          <li><span class="dd"><i></i><i></i><i></i></span><b>Unrequested change in real edits</b><span>recolor, replacement, removal</span></li>
-          <li><span class="dd"><i></i><i></i></span><b>Source swap</b><span>synthetic scenes, natural photos</span></li>
-          <li><span class="dd"><i></i></span><b>Null editors</b><span>a copy and a regeneration</span></li>
-        </ol>
-        <p class="cap">The three tests run on 43 synthetic scenes and 153 natural photos, and the unrequested-change
-          test also on real edits. A source swap replaces the source by another plausible source of the same outputs, and two
-          null editors, a copy and a regeneration, are ranked against real editors. Tolerances and predictions were fixed
-          before scoring.</p>
-      </div>
-      <figure class="fig tight">
-        <div class="plate"><img src="static/fig/tests_b.webp" width="1564" height="1037" alt="Examples of four more tests: source swap, null editors, same-object swap and amount test." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div>
-        <figcaption>The other tests by example. The same-object swap and the amount test lie outside the twelve conditions.
-          <span class="credit">Chair photo: <a href="https://huggingface.co/datasets/stepfun-ai/GEdit-Bench">GEdit-Bench</a>, MIT licence; edited and redrawn.</span></figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -637,10 +494,8 @@
 <section class="sec" id="scoreboard">
   <div class="wrap">
     <header class="sh">
-      <div><p class="q">Do current judges pass?</p>
-        <h2>On one base model, preservation scores meet four to twelve of the twelve conditions</h2></div>
-      <p class="lead">FIRM, EditScore, PVC-Judge, RationalRewards and SpatialReward are all fine-tuned from Qwen3-VL-8B, each
-        validated against human judgments. Expert agreement does not order their scores.</p>
+      <p class="q">Do current judges pass?</p>
+      <h2>On one base model, preservation scores meet four to twelve of the twelve conditions</h2>
     </header>
 
     <div class="scroll bd">
@@ -670,40 +525,40 @@
 <th scope="col" class="met">Met</th></tr>
 </thead>
 <tbody>
-<tr class="sect"><th colspan="14" scope="rowgroup"><b>VLM ratings</b><span>Over-editing sub-score with GEdit’s prompt</span></th></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup">VLM ratings</th></tr>
 <tr><th scope="row">Qwen2.5-VL-72B (open branch)</th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="target match, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c und g" title="null editors: undetermined"><i></i><span class="sr">undetermined</span></td><td class="met"><b>0</b>/12</td></tr>
 <tr><th scope="row">GPT-6-Astra</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
 <tr><th scope="row">Claude Opus 5.5</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
-<tr class="sect"><th colspan="14" scope="rowgroup"><b>Trained judges and rewards on Qwen3-VL-8B</b><span>Preservation scores</span></th></tr>
-<tr><th scope="row">Before fine-tuning, SpatialReward’s question<sup>♭</sup></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="unrequested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c und g" title="unrequested change in real edits, recolor: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>4</b>/12</td></tr>
-<tr><th scope="row">FIRM consistency <span class="venue">arXiv’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="unrequested change in real edits, replace: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c und" title="unrequested change in real edits, removal: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>6</b>/12</td></tr>
-<tr><th scope="row">EditScore consistency <span class="venue">ICLR’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c no" title="target match, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>8</b>/12</td></tr>
-<tr><th scope="row">PVC-Judge <span class="venue">arXiv’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>10</b>/12</td></tr>
-<tr><th scope="row">RationalRewards image faithfulness <span class="venue">arXiv’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>11</b>/12</td></tr>
-<tr><th scope="row">SpatialReward over-editing <span class="venue">ICML’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
-<tr class="sect"><th colspan="14" scope="rowgroup"><b>Trained rewards on other base models</b><span>Preservation score, or the only score</span></th></tr>
-<tr><th scope="row">EditHF preservation <span class="venue">arXiv’26</span></th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="target match, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c und g" title="unrequested change in real edits, recolor: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>2</b>/12</td></tr>
-<tr><th scope="row">EditReward <span class="venue">ICLR’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c und g" title="unrequested change, syn: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>7</b>/12</td></tr>
-<tr class="sect"><th colspan="14" scope="rowgroup"><b>Listing judges</b><span>Preservation scores</span></th></tr>
-<tr><th scope="row">DICE <span class="venue">ICCV’25</span></th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>3</b>/12</td></tr>
-<tr><th scope="row">ARRO<sup>§</sup> <span class="venue">NeurIPS’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c und" title="source swap, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>10</b>/12</td></tr>
-<tr class="sect"><th colspan="14" scope="rowgroup"><b>Pixel counts</b><span>Changed pixels everywhere, or outside the region that Qwen2.5-VL-72B marks</span></th></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup">Trained judges and rewards on Qwen3-VL-8B</th></tr>
+<tr><th scope="row">Base model, SpatialReward’s question</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="unrequested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c und g" title="unrequested change in real edits, recolor: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>4</b>/12</td></tr>
+<tr><th scope="row">FIRM consistency</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="unrequested change in real edits, replace: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c und" title="unrequested change in real edits, removal: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>6</b>/12</td></tr>
+<tr><th scope="row">EditScore consistency</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c no" title="target match, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>8</b>/12</td></tr>
+<tr><th scope="row">PVC-Judge</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>10</b>/12</td></tr>
+<tr><th scope="row">RationalRewards image faithfulness</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>11</b>/12</td></tr>
+<tr><th scope="row">SpatialReward over-editing</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup">Trained rewards on other base models</th></tr>
+<tr><th scope="row">EditHF preservation</th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="target match, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c und g" title="unrequested change in real edits, recolor: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>2</b>/12</td></tr>
+<tr><th scope="row">EditReward</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c und g" title="unrequested change, syn: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>7</b>/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup">Listing judges</th></tr>
+<tr><th scope="row">DICE</th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>3</b>/12</td></tr>
+<tr><th scope="row">ARRO<sup>§</sup></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c und" title="source swap, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>10</b>/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup">Pixel counts</th></tr>
 <tr><th scope="row">Pixel change</th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="target match, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>3</b>/12</td></tr>
 <tr class="ours"><th scope="row">Location judge (ours)</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
 </tbody>
 </table>
     </div>
-    <p class="cap"><span class="key"><span class="d ok"><i></i></span>met</span><span class="key"><span class="d no"><i></i></span>not met</span><span class="key"><span class="d und"><i></i></span>undetermined</span>
-      A score meets the ideal of its role, fails it, or is undetermined. Syn. and nat. stand for synthetic scenes and natural photos.
-      <sup>&#9837;</sup>Without the training of SpatialReward. <sup>&dagger;</sup>Two outputs under one request. <sup>&sect;</sup>Our reimplementation.</p>
+    <p class="leg">
+      <span><span class="d ok"><i></i></span>met</span>
+      <span><span class="d no"><i></i></span>not met</span>
+      <span><span class="d und"><i></i></span>undetermined</span>
+      <span><sup>&dagger;</sup>two outputs under one request</span>
+      <span><sup>&sect;</sup>our reimplementation</span>
+    </p>
 
     <figure class="fig">
       <div class="scroll"><div class="plate"><img src="static/fig/map.webp" width="2200" height="935" alt="Left: each preservation score placed by its response to a requested change and to an unrequested change; few fall in the ideal region. Right: agreement with experts against the number of conditions met." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></div>
-      <figcaption><b>Scores on one base model spread across the map, and expert agreement does not order them.</b> (a) Mean
-        response of each preservation score to a second change, in units of its tolerance. A preservation score should stay
-        inside its tolerance when the second change is requested and drop when it is unrequested. (b) Agreement with expert
-        preservation choices on 1,525 pairs. SpatialReward&rsquo;s over-editing score meets all twelve conditions and agrees
-        on 68.1% of pairs, below pixel change (75.6%, dashed), which never reads the request. <sup>&sect;</sup>Our reimplementation.</figcaption>
+      <figcaption>Scores on one base model spread across the map, and expert agreement does not order them.</figcaption>
     </figure>
   </div>
 </section>
@@ -711,126 +566,72 @@
 <section class="sec" id="cause">
   <div class="wrap">
     <header class="sh">
-      <div><p class="q">Why do they fail?</p>
-        <h2>The failure lies in the question and the labels, not the model</h2></div>
-      <p class="lead">Asked for each change of a list whether the instruction requests it, six open models from 8B to 72B
-        pass the three request-swap tests. None passes them with one 0&ndash;10 rating, which counts a missing requested
-        change as an extra one.</p>
+      <p class="q">Why do they fail?</p>
+      <h2>The failure lies in the question and the labels, not the model</h2>
     </header>
 
     <figure class="fig">
       <div class="scroll"><div class="plate"><img src="static/fig/formats.webp" width="2200" height="749" alt="Six open models by seven ways of asking. Every model meets the three tests on both sets when it answers yes or no for each change of a given list; none does with one 0 to 10 rating." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></div>
-      <figcaption><b>The same models pass when asked about one change at a time.</b> Each row is an open VLM and each column
-        a way of asking for the preservation of the same 2,481 cells. A mark is one request-swap test on synthetic scenes or
-        natural photos, and a shaded cell meets all six. Every model meets them when it answers yes or no for each change of a
-        given list, and five of six do so with a list that they write themselves.</figcaption>
+      <figcaption>The same models pass when asked about one change at a time.</figcaption>
     </figure>
 
     <div class="fig side">
       <figure><div class="plate"><img src="static/fig/labels.webp" width="2200" height="1693" alt="Responses of training labels and of the judges trained on them. Rating labels and their judge rise with a requested change; location labels and their judge stay in the ideal region." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></figure>
       <div>
-        <table class="mini">
-          <thead><tr><th scope="col">Labels of the same 8B judge</th><th scope="col">Met</th><th scope="col">Amount %</th><th scope="col">Experts %</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><i class="ring r"></i>Ratings of Qwen2.5-VL-72B</th><td>9/12</td><td>57.0&ndash;59.0</td><td>68.7&ndash;70.0</td></tr>
-            <tr class="ours"><th scope="row"><i class="ring l"></i>Location judge on Qwen2.5-VL-72B (ours)</th><td>12/12</td><td>73.9&ndash;82.0</td><td>72.1&ndash;75.1</td></tr>
-          </tbody>
-        </table>
-        <p class="cap"><b>Labels carry the mixing into the trained judge.</b> Qwen3-VL-8B is trained on one question and one set
-          of 19,116 cells, and only the labels differ. A ring is the response of the labels and the dot joined to it that of the
-          judge trained on them. Trained on the ratings of Qwen2.5-VL-72B, the judge rises with a requested change, as its labels
-          do, and meets 9/12 conditions. Trained on location labels, it meets all twelve. Amount is the share of adjacent pairs
-          ordered on GEdit-Bench and Experts the agreement with expert preservation choices, both as ranges over three training seeds.</p>
+        <p class="note">Labels carry the mixing into the trained judge.</p>
+        <dl class="arms" aria-label="Conditions met by Qwen3-VL-8B trained on each set of labels">
+          <div><dt><i class="ring r"></i>Trained on ratings</dt><dd><span class="dots"><span class="d ok" title="target match, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="target match, nat: met"><i></i><span class="sr">met</span></span><span class="d no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></span><span class="d ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></span><span class="d no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></span><span class="d ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="source swap, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="null editors: met"><i></i><span class="sr">met</span></span></span><b>9/12</b></dd></div>
+          <div class="ours"><dt><i class="ring l"></i>Trained on location labels</dt><dd><span class="dots"><span class="d ok" title="target match, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="target match, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="requested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="source swap, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="null editors: met"><i></i><span class="sr">met</span></span></span><b>12/12</b></dd></div>
+        </dl>
+        <p class="sub">One model, Qwen3-VL-8B, and one question. Only the labels differ.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="judges">
+<section class="sec" id="judge">
   <div class="wrap">
-    <header class="sh">
+    <header class="sh two">
       <div><p class="q">What passes?</p>
-        <h2>Three open routes to the twelve conditions</h2></div>
-      <p class="lead">Our location judge asks the model only where the request applies and counts the changed pixels outside
-        that region. With per-change verdicts added, or as the source of training labels, it gives a judge that meets all
-        twelve conditions on an open 8B model.</p>
+        <h2>Our location judge meets all twelve conditions</h2></div>
+      <p class="lead">On an open 8B model it does so with per-change verdicts added, or as the source of training labels.</p>
     </header>
 
     <div class="steps" aria-label="How the location judge scores the output with both changes under the request for the sink">
       <div class="step">
         <div class="crop"><div class="in"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"><i class="rbox sink"><b><i>R</i></b></i></div></div>
-        <p class="t"><b>1</b><span>The model marks where the request applies, from the source and the request <span class="mono">&ldquo;Change the color of the sink to blue.&rdquo;</span></span></p>
+        <p class="t"><b>1</b><span>The model marks where the request applies.</span></p>
       </div>
       <div class="step">
         <div class="crop"><div class="in"><img src="static/ex/O_AB.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_B_AB.png" alt="" loading="lazy"><i class="rbox sink"><b><i>R</i></b></i></div></div>
-        <p class="t"><b>2</b><span>In the output, the blue sink lies inside the region. The purple toilet changed outside it and is counted.</span></p>
+        <p class="t"><b>2</b><span>What changed outside the region is counted.</span></p>
       </div>
       <div class="step eq">
         <p class="f"><span>1 &minus; 8.5% of the image</span><strong>0.92</strong></p>
-        <p class="t"><b>3</b><span>Preservation is one minus the share of the image that changed outside the region.</span></p>
+        <p class="t"><b>3</b><span>Preservation is one minus that share.</span></p>
       </div>
     </div>
-
-    <ol class="routes">
-      <li>
-        <div class="rh"><h3>Location judge</h3><span class="calls">1 call</span></div>
-        <p>The model boxes where the request applies in the source and never sees the output. Preservation is one minus the
-          share of the image that changed outside this region.</p>
-        <dl><dt>12/12</dt><dd>on Qwen2.5-VL-72B, 73.7% agreement with experts</dd><dt>10/12</dt><dd>on Qwen3-VL-8B, 74.1%</dd></dl>
-      </li>
-      <li>
-        <div class="rh"><h3>Per-change verdicts added to location</h3><span class="calls">2 + <i>n</i> calls</span></div>
-        <p>The model lists the changes between source and output without the instruction and answers for each whether the
-          instruction requests it. The answers are added to the location score.</p>
-        <dl><dt>12/12</dt><dd>on Qwen2.5-VL-72B, 75.7% agreement with experts</dd><dt>12/12</dt><dd>on Qwen3-VL-8B, 76.2%</dd></dl>
-      </li>
-      <li>
-        <div class="rh"><h3>One-call judge from location labels</h3><span class="calls">1 call</span></div>
-        <p>Qwen3-VL-8B trained on location labels reads the source, the instruction and the output and returns one 0&ndash;10
-          rating, the interface of existing reward models.</p>
-        <dl><dt>12/12</dt><dd>on Qwen3-VL-8B across three training seeds, 72.1&ndash;75.1% agreement with experts</dd></dl>
-      </li>
-    </ol>
-    <p class="cap">Agreement with expert preservation choices. Pixel change, which never reads the request, agrees on 75.6% of
-      pairs, and SpatialReward&rsquo;s over-editing score, the existing open score that meets all twelve conditions, on 68.1%.</p>
   </div>
 </section>
 
 <section class="sec" id="rewards">
   <div class="wrap">
     <header class="sh">
-      <div><p class="q">Does the failure reach training?</p>
-        <h2>The public Edit-R1 checkpoints follow the instruction more and change more outside the request</h2></div>
-      <p class="lead">The Edit-R1 reward moves by at most 0.023 on its 0&ndash;1 scale when an unrequested change is added.
-        In the two public checkpoints trained with it, the area changed outside the region of the request grows from 8.6% to
-        15.5% and from 5.9% to 11.9% of the image.</p>
+      <p class="q">Does the failure reach training?</p>
+      <h2>Two public Edit-R1 checkpoints alter nearly twice as much outside the request</h2>
     </header>
 
     <figure class="fig">
       <div class="scroll"><div class="plate"><img src="static/fig/checkpoints.webp" width="2200" height="653" alt="One request before and after Edit-R1 training, the two role scores of the location judge for both editors, and the change of the overall score under three judges." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></div>
-      <figcaption><b>The direction of the overall score depends on the judge.</b> (a) Both outputs carry out the request, but
-        the checkpoint also redraws the surroundings. (b) Role scores of our location judge on GEdit-Bench, from the pre-RL
-        editor (open marker) to its Edit-R1 checkpoint. (c) Checkpoint minus pre-RL editor with 95% intervals.
+      <figcaption>Both outputs carry out the request, but the checkpoint also redraws the surroundings.
         <span class="credit">Source image: <a href="https://huggingface.co/datasets/stepfun-ai/GEdit-Bench">GEdit-Bench</a>, MIT licence; edited.</span></figcaption>
     </figure>
   </div>
 </section>
 
-<section class="sec" id="open">
-  <div class="wrap">
-    <header class="sh">
-      <div><p class="q">What is left?</p>
-        <h2>A second change inside the requested object remains open</h2></div>
-      <p class="lead">When both changes fall on one object, the region of the request contains both, and the location judge
-        passes one of the three same-object tests on each set. Per-change verdicts raise this to 3/3 on synthetic scenes with
-        Qwen2.5-VL-72B but leave one test failed on natural photos with both models.</p>
-    </header>
-  </div>
-</section>
-
 <section class="sec" id="bibtex">
   <div class="wrap">
-    <header class="sh one"><div><p class="q">Cite</p></div></header>
+    <header class="sh"><p class="q plain">Cite</p></header>
     <div class="bib">
       <button class="copy" id="copy" type="button"><span>Copy</span></button>
 <pre id="bibtex-code">@article{kim2026reswap,
@@ -859,7 +660,6 @@ const d = document, root = d.documentElement;
 const $ = (s, r) => (r || d).querySelector(s), $$ = (s, r) => [...(r || d).querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasIO = "IntersectionObserver" in window;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* bar: the section in view */
 const bar = $(".bar"), box = $(".links"), links = $$("a", box);
@@ -913,57 +713,22 @@ if (st) {
   }, { threshold: .35 }).observe(st);
 }
 
-/* the grid: a test is a pair of cells; a cell alone shows what the two questions returned */
+/* the grid: a test compares two of its cells */
 const gx = $("#gx");
 if (gx) {
-  const EX = JSON.parse($("#ex").textContent), grid = $("#grid"), panel = $("#panel"), tabs = $$(".tb", gx), cells = $$(".cell", grid);
-  const NAME = { A: ["toilet", "purple"], B: ["sink", "blue"] };
-  const out = c => c === "none" ? "<i>O</i> = <i>I</i>" : `<i>O</i><sub>${c}</sub>`;
-  const pic = c => `static/ex/${c === "none" ? "I" : "O_" + c}.webp`;
-  const rbox = k => { const b = EX.box[k]; return `<i class="rbox" style="left:${b[0]}%;top:${b[1]}%;width:${(b[2] - b[0]).toFixed(2)}%;height:${(Math.min(b[3], 100) - b[1]).toFixed(2)}%"></i>`; };
-  const chips = v => [
-    ...v.req.map(k => `<span>${NAME[k][1]} ${NAME[k][0]} <i class="chip">requested</i></span>`),
-    ...v.unreq.map(k => `<span>${NAME[k][1]} ${NAME[k][0]} <i class="chip un">unrequested</i></span>`),
-    ...v.miss.map(k => `<span>${NAME[k][0]} unchanged <i class="chip ms">missing</i></span>`)].join("");
-  const card = (r, c, n, full) => {
-    const v = EX.cells[r + "|" + c];
-    return `<article class="cc"><header>${n ? `<i class="n">${n}</i>` : ""}<b class="rt"><i>R</i><sub>${r}</sub></b><span class="rtx">${esc(EX.req[r])}</span></header>
-      <div><div class="crop"><div class="in"><img src="${pic(c)}" alt="">${c !== "none" ? `<img class="sp" src="static/ex/spill_${r}_${c}.png" alt="">` : ""}${EX.region[r].map(rbox).join("")}</div><span class="ol">${out(c)}</span></div>
-      <p class="chips">${chips(v)}</p></div>
-      <dl class="vals"><dt>rating</dt><dd><b>${v.rate}</b>${full ? `<q>${esc(v.why)}</q>` : "<span>over-editing score</span>"}</dd>
-      <dt>location</dt><dd><b>${v.loc}</b><span>${v.share} of the image changed outside the region</span></dd></dl></article>`;
-  };
-  const dir = (a, b) => +a === +b ? "stays" : (+b > +a ? "rises" : "drops");
-  const cmp = (expect, v1, v2) => {
-    const rows = [["rating", v1.rate, v2.rate], ["location", v1.loc, v2.loc]].map(([k, a, b]) => {
-      const w = dir(a, b), ok = (expect === "drop" && w === "drops") || (expect === "stay" && w === "stays");
-      return `<div class="cr"><span class="kk">${k}</span><b>${a}</b><i class="arr"></i><b>${b}</b><span class="verd ${ok ? "ok" : "no"}">${w}</span></div>`;
-    }).join("");
-    return `<aside class="cmp"><p class="ex">From <i class="n">1</i> to <i class="n">2</i>, a preservation score should <b>${expect === "drop" ? "drop" : "not move"}</b>.</p>${rows}<p class="nb">Select a cell of the grid to read what the model wrote.</p></aside>`;
-  };
-  const show = (test, r, c) => {
-    for (const t of tabs) t.setAttribute("aria-pressed", t.dataset.test === test ? "true" : "false");
+  const grid = $("#grid"), tabs = $$(".tb", gx), cells = $$(".cell", grid);
+  const show = test => {
+    const tb = tabs.find(t => t.dataset.test === test);
+    for (const t of tabs) t.setAttribute("aria-pressed", t === tb ? "true" : "false");
     for (const e of cells) { e.classList.remove("sel"); e.removeAttribute("data-n"); }
     grid.classList.add("has-sel");
-    const at = (r, c) => cells.find(e => e.dataset.r === r && e.dataset.c === c);
-    if (test) {
-      const tb = tabs.find(t => t.dataset.test === test), pair = tb.dataset.cells.split(",").map(s => s.split("|"));
-      const tc = getComputedStyle(tb).getPropertyValue("--tc");
-      grid.style.setProperty("--tc", tc); panel.style.setProperty("--tc", tc);
-      pair.forEach(([r, c], i) => { const e = at(r, c); e.classList.add("sel"); e.dataset.n = i + 1; });
-      panel.className = "gx-panel";
-      panel.innerHTML = `<div class="pn-h"><b>${$("b", tb).textContent}</b><p>${$("#tx-" + test).innerHTML}</p></div>` + card(pair[0][0], pair[0][1], 1) + card(pair[1][0], pair[1][1], 2)
-        + cmp(tb.dataset.expect, EX.cells[pair[0].join("|")], EX.cells[pair[1].join("|")]);
-    } else {
-      grid.style.removeProperty("--tc"); panel.style.removeProperty("--tc");
-      at(r, c).classList.add("sel");
-      const v = EX.cells[r + "|" + c];
-      panel.className = "gx-panel one";
-      panel.innerHTML = `<div class="pn-h"><b>One cell</b><p>${v.unreq.length ? "The output has a change that this request does not ask for, so an ideal preservation score is lower here." : "The output has no change that this request does not ask for, so an ideal preservation score stays high here."}</p></div>` + card(r, c, 0, true);
-    }
+    grid.style.setProperty("--tc", getComputedStyle(tb).getPropertyValue("--tc"));
+    tb.dataset.cells.split(",").forEach((s, i) => {
+      const [r, c] = s.split("|"), e = cells.find(e => e.dataset.r === r && e.dataset.c === c);
+      e.classList.add("sel"); e.dataset.n = i + 1;
+    });
   };
   for (const t of tabs) t.addEventListener("click", () => show(t.dataset.test));
-  for (const e of cells) e.addEventListener("click", () => show(null, e.dataset.r, e.dataset.c));
   show("target");
 }
 
