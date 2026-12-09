@@ -81,10 +81,16 @@
 
   /* ---- the swap: one output, two requests ---- */
   .stage { border-top: 2px solid var(--ink); }
-  .st-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 6px; }
-  .st-swap { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 9px; border: 1px solid var(--ink); font-size: .84rem; font-weight: 500; }
-  .st-swap:hover { background: var(--ink); color: #fff; }
-  .st-swap svg { width: 17px; height: 17px; transition: transform .55s var(--e); transform: rotate(calc(var(--turn, 0) * 180deg)); }
+  .st-top { padding: 16px 0 8px; }
+  .st-reqs { position: relative; }
+  /* the one control of the scene: it sits on the line between the two requests and calls for a press until it gets one */
+  .st-swap { position: absolute; right: 0; top: 50%; z-index: 2; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px 0 15px;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; transition: background .2s, color .2s; }
+  .st-swap:hover { background: #fff; color: var(--ink); }
+  .st-swap:active { transform: translateY(-50%) scale(.97); }
+  .st-swap svg { width: 20px; height: 20px; transition: transform .55s var(--e); transform: rotate(calc(var(--turn, 0) * 180deg)); }
+  .st-swap.nudge { animation: nudge 2.1s cubic-bezier(.2, .6, .3, 1) infinite; }
+  @keyframes nudge { 0% { box-shadow: 0 0 0 0 rgba(12, 14, 17, .5); } 65%, 100% { box-shadow: 0 0 0 15px rgba(12, 14, 17, 0); } }
   .st-req { position: relative; display: grid; grid-auto-rows: 1fr; border-bottom: 1px solid var(--ink); }
   .st-req::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
   .rq { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); align-items: baseline; width: 100%; padding: 15px 0 16px; color: var(--mute);
@@ -300,6 +306,9 @@
     .sec { padding-top: 72px; }
     .sh.two { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .st-top .kick { font-size: .68rem; }
+    .st-swap { position: static; transform: none; display: flex; justify-content: center; width: 100%; height: 48px; margin-top: 14px; }
+    .st-swap:active { transform: scale(.985); }
+    @keyframes nudge { 0% { box-shadow: 0 0 0 0 rgba(12, 14, 17, .5); } 65%, 100% { box-shadow: 0 0 0 10px rgba(12, 14, 17, 0); } }
     .rq { grid-template-columns: 2.6em minmax(0, 1fr); padding: 12px 0 13px; font-size: clamp(.74rem, 3.35vw, .9rem); letter-spacing: -.05em; }
     .meter { padding: 16px 0; }
     .meter h3 { font-size: 1.04rem; }
@@ -327,7 +336,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -382,11 +391,13 @@
     <div class="stage" id="swap" data-r="a">
       <div class="st-top">
         <p class="kick">The request given to the judge</p>
-        <button class="st-swap" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v12M2.8 12.3 6 15.5l3.2-3.2M14 16.5v-12M10.8 7.7 14 4.5l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Swap the request</button>
       </div>
+      <div class="st-reqs">
       <div class="st-req">
         <button class="rq" type="button" data-r="a" aria-pressed="true"><span class="tag"><i>R</i><sub>A</sub></span><span class="tx">Change the color of the <b>toilet</b> to <b class="cp">purple</b>.</span></button>
         <button class="rq" type="button" data-r="b" aria-pressed="false"><span class="tag"><i>R</i><sub>B</sub></span><span class="tx">Change the color of the <b>sink</b> to <b class="cb">blue</b>.</span></button>
+      </div>
+      <button class="st-swap" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v12M2.8 12.3 6 15.5l3.2-3.2M14 16.5v-12M10.8 7.7 14 4.5l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Swap the request</button>
       </div>
 
       <div class="st-body">
@@ -703,10 +714,11 @@ if (st) {
     for (const e of $$("[data-on]", st)) e.setAttribute("aria-hidden", e.dataset.on === r ? "false" : "true");
   };
   const flip = () => { set(st.dataset.r === "a" ? "b" : "a"); btn.style.setProperty("--turn", ++turns); };
-  const stop = () => { auto = false; clearInterval(timer); };
+  const stop = () => { auto = false; clearInterval(timer); btn.classList.remove("nudge"); };
   for (const b of rqs) b.addEventListener("click", () => { stop(); if (b.dataset.r !== st.dataset.r) flip(); });
   btn.addEventListener("click", () => { stop(); flip(); });
   set("a");
+  if (!calm) btn.classList.add("nudge");
   if (auto && hasIO) new IntersectionObserver(es => {
     clearInterval(timer);
     if (auto && es[0].isIntersecting) timer = setInterval(flip, 4200);
