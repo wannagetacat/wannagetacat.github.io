@@ -1,0 +1,201 @@
+/* Personal page of Sihyun Kim. Serif text, mono labels, one accent.
+   The corner marks around each thumbnail are the page's one motif: a selected region. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #1a1a18;
+  --soft: #55534e;
+  --muted: #7b7973;
+  --rule: #e2dfd7;
+  --mark: #b9b5aa;
+  --accent: #1d4ed8;
+  --serif: "Newsreader", "Noto Serif KR", "Iowan Old Style", "Apple SD Gothic Neo", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131414;
+    --ink: #ebe9e4;
+    --soft: #bdbab3;
+    --muted: #8f8c85;
+    --rule: #2b2c2c;
+    --mark: #5a5954;
+    --accent: #a9bfff;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.12s, text-decoration-color 0.12s;
+}
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.page { max-width: 980px; margin: 0 auto; padding: 104px 32px 72px; }
+
+/* ---- header ---- */
+.head { padding-bottom: 56px; }
+.head h1 {
+  margin: 0;
+  font-size: clamp(42px, 7vw, 62px);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.head .ko {
+  font-family: "Noto Serif KR", var(--serif);
+  font-size: 0.34em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-left: 0.6em;
+  white-space: nowrap;
+}
+.role { margin-top: 20px; font-size: 1.08em; color: var(--soft); text-wrap: balance; }
+.links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 22px 0 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+
+/* ---- sections: label in the margin, content beside it ---- */
+.row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 30px;
+  padding: 34px 0 40px;
+  border-top: 1px solid var(--rule);
+}
+.row > h2 {
+  margin: 0.55em 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- biography ---- */
+.bio { max-width: 38em; min-height: 6.2em; }
+.bio p + p { margin-top: 0.9em; }
+
+/* ---- publications ---- */
+.pubs { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 38px; }
+.pub {
+  display: grid;
+  grid-template-columns: 211px minmax(0, 1fr);
+  column-gap: 34px;
+  align-items: start;
+}
+.thumb {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 9px 0 0 7px;          /* 7px: room for the corner marks */
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--rule);
+}
+.thumb::after {                 /* four corner marks, 7px outside the pictures */
+  --c: var(--mark);
+  --l: 13px;
+  --w: 1.5px;
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l);
+  background-repeat: no-repeat;
+}
+.pub:hover .thumb::after { --c: var(--accent); }
+
+.pub h3 { margin: 0; font-size: 1.14em; font-weight: 500; line-height: 1.28; text-wrap: balance; }
+.pub h3 a { text-decoration-color: transparent; }
+.pub h3 a:hover { text-decoration-color: currentColor; }
+.authors { margin-top: 8px; font-size: 0.95em; color: var(--soft); }
+.me { color: var(--ink); font-weight: 600; }
+.gist { margin-top: 8px; font-size: 0.95em; color: var(--soft); text-wrap: pretty; }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.venue { color: var(--ink); font-weight: 500; margin-right: 4px; }
+
+/* ---- education ---- */
+.edu { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 18px; }
+.edu li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+.edu .when { grid-column: 2; grid-row: 1; font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 0.45em; }
+.edu .what, .edu .where { grid-column: 1; }
+.edu .where { font-size: 0.95em; color: var(--soft); margin-top: 2px; }
+
+/* ---- footer ---- */
+.foot {
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---- narrower screens ---- */
+@media (max-width: 860px) {
+  .page { padding-top: 72px; }
+  .row { grid-template-columns: minmax(0, 1fr); padding: 26px 0 34px; }
+  .row > h2 { margin: 0 0 18px; }
+  .bio { min-height: 4.6em; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17.5px; }
+  .page { padding: 52px 22px 56px; }
+  .head { padding-bottom: 40px; }
+  .pub { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .thumb { width: 204px; }
+}
