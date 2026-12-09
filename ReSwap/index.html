@@ -8,809 +8,837 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="ReSwap: Do Image Editing Judges Match Changes to the Request?">
 <meta property="og:description" content="ReSwap tests judges of image editing by holding the output fixed and swapping the request, which turns the same change from requested to unrequested.">
-<meta property="og:image" content="https://wannagetacat.github.io/ReSwap/static/images/social_preview.jpg">
+<meta property="og:image" content="https://wannagetacat.github.io/ReSwap/static/fig/social_preview.jpg">
 <meta property="og:url" content="https://wannagetacat.github.io/ReSwap/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="static/images/favicon-32.png" sizes="32x32">
-<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+<link rel="icon" href="static/fig/favicon-32.png" sizes="32x32">
+<link rel="icon" href="static/fig/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="static/fig/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <style>
-  @font-face { font-family: "Serif fallback"; src: local("Times New Roman"), local("Liberation Serif"), local("Nimbus Roman"); size-adjust: 83%; }
+  /* ReSwap project page. White sheet, black rules, one sans and one mono. Colour is kept for meaning only, with the values
+     of the manuscript's figures: the three tests, the marks of a condition, the region of a request and what changed outside it. */
   :root {
-    color-scheme: light;
-    --ink: #10161d; --ink2: #46515d; --ink3: #66717d; --line: #e2e6ea; --line2: #ccd3da; --paper: #f5f6f8; --plate: #ffffff;
-    --no: #7a57c0; --full: #1b1b1b; --ours: #1a7f5a; --ours-d: #136246; --ours-t: #e7f3ed; --bad: #c62828; --good: #1a7f37;
-    --night: #0d131a; --night-line: rgba(255, 255, 255, .12); --night-ink: #eef2f6; --night-ink2: #a9b5c1; --sky: #7fd1ae;
-    --serif: "Instrument Serif", "Serif fallback", Georgia, serif;
-    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --r: 18px;
-    --shadow: 0 1px 2px rgba(16, 22, 29, .04), 0 14px 34px -16px rgba(16, 22, 29, .16);
-    --shadow-lg: 0 2px 4px rgba(16, 22, 29, .04), 0 30px 70px -30px rgba(16, 22, 29, .30);
-    --ease: cubic-bezier(.2, .7, .2, 1);
+    --ink: #0c0e11; --ink2: #3b424a; --ink3: #6d747c; --mute: #a3a9b0; --line: #e1e4e7; --soft: #f5f5f3;
+    --pa: #7d3c98; --pb: #1a33b5;                                   /* the colour words of the two requests */
+    --t-target: #6250d6; --t-req: #b07800; --t-unreq: #2a78d6;      /* the three tests */
+    --met: #176c38; --not: #c62828; --und: #8b9197; --ours: #dcefe1;
+    --region: #1f6f8b; --spill: #e6007e;
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --e: cubic-bezier(.6, 0, .2, 1);
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 78px; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: var(--ours); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--ours-d); }
-  img, video { max-width: 100%; }
-  button { -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 2px solid var(--ours); outline-offset: 3px; }
-  ::selection { background: rgba(26, 127, 90, .22); }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-  .nw { white-space: nowrap; }
-  sup { font-size: .64em; font-weight: 500; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 60; padding: 9px 16px; border-radius: 10px; background: var(--ink); color: #fff; font-size: .9rem; text-decoration: none; }
-  .skip:focus { top: 12px; color: #fff; }
-  .stripe { height: 4px; background: linear-gradient(90deg, var(--no) 0 33.33%, var(--full) 33.33% 66.66%, var(--ours) 66.66%); }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--t-unreq); outline-offset: 2px; }
+  sub, sup { font-size: .68em; line-height: 0; }
+  i { font-style: normal; }
+  .tag i, .rt i, .ol i, .gx-out b i, .gx-req b i, .maps i, .m-v small i, figcaption > i, .rbox b i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 50; padding: 8px 12px; background: var(--ink); color: #fff; }
+  .skip:focus { left: 8px; }
+  .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+  .kick { margin: 0; font: 500 .76rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+  .mono { font-family: var(--mono); font-size: .92em; letter-spacing: -.01em; }
+  .scroll { overflow-x: auto; scrollbar-width: thin; }
 
-  /* nav */
-  .topnav { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .8); border-bottom: 1px solid transparent;
-    -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); transition: border-color .25s, background .25s; }
-  .topnav.stuck { background: rgba(255, 255, 255, .9); border-bottom-color: var(--line); }
-  .topnav .wrap { display: flex; align-items: center; gap: 10px; height: 58px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); text-decoration: none;
-    font: 400 1.5rem/1 var(--serif); letter-spacing: -.01em; }
-  .brand:hover { color: var(--ink); }
-  .brand svg { flex: 0 0 auto; width: 23px; height: 23px; }
-  .brand em { color: var(--ours); }
-  .links { position: relative; display: flex; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  /* ---- bar ---- */
+  .bar { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .bar.stuck { border-color: var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+  .mark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.05rem; font-weight: 600; letter-spacing: -.025em; text-decoration: none; }
+  .mark svg { width: 22px; height: 22px; }
+  .links { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
   .links::-webkit-scrollbar { display: none; }
-  .links a { padding: 7px 13px; border-radius: 999px; color: var(--ink2); font-size: .89rem; font-weight: 500; text-decoration: none;
-    white-space: nowrap; transition: color .15s, background .15s; }
-  .links a:hover { color: var(--ink); background: rgba(16, 22, 29, .05); }
-  .links a[aria-current="true"] { color: var(--ink); background: rgba(16, 22, 29, .075); }
-  .navbtn { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; height: 36px; margin-left: 8px; padding: 0 15px 0 17px; border-radius: 999px;
-    background: var(--ink); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; transition: background .15s; }
-  .navbtn:hover { background: var(--ours); color: #fff; }
-  .navbtn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .links a { padding: 6px 10px; font-size: .875rem; color: var(--ink3); text-decoration: none; white-space: nowrap; }
+  .links a:hover { color: var(--ink); }
+  .links a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
 
-  /* hero */
-  .hero { position: relative; isolation: isolate; overflow: hidden; margin-top: -59px; padding: 132px 0 168px; text-align: center; background: #fff; }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
-    radial-gradient(640px 380px at 14% -4%, rgba(122, 87, 192, .15), rgba(122, 87, 192, 0) 70%),
-    radial-gradient(720px 420px at 88% 0%, rgba(26, 127, 90, .19), rgba(26, 127, 90, 0) 70%),
-    linear-gradient(180deg, #fff 52%, var(--paper) 100%); }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
-    background-image: radial-gradient(rgba(16, 22, 29, .16) 1px, transparent 1.5px); background-size: 24px 24px; background-position: 50% 0;
-    -webkit-mask-image: radial-gradient(64% 58% at 50% 6%, #000 0, transparent 100%); mask-image: radial-gradient(64% 58% at 50% 6%, #000 0, transparent 100%); }
-  .pill { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 26px; padding: 6px 15px 6px 12px; border: 1px solid var(--line2); border-radius: 999px;
-    background: rgba(255, 255, 255, .8); color: var(--ink2); font: 500 .78rem/1.2 var(--mono); letter-spacing: .04em; text-decoration: none;
-    transition: border-color .15s, color .15s; }
-  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ours); box-shadow: 0 0 0 3px rgba(26, 127, 90, .18); }
-  .pill:hover { border-color: var(--ours); color: var(--ours); }
-  h1 { margin: 0 auto 24px; max-width: 1060px; font: 400 clamp(1.7rem, max(min(8.7vw, 2.3rem), 5.5vw), 4.35rem)/1.06 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
-  .sel { position: relative; z-index: 0; display: inline-block; margin: 0 .05em; padding: 0 .17em; color: var(--ours); font-style: italic; white-space: nowrap; }
-  .sel::before { content: ""; position: absolute; z-index: -1; inset: .13em 0 -.01em; border: 1.5px solid var(--ours); border-radius: 2px;
-    background: rgba(26, 127, 90, .075); }
-  .sel i { position: absolute; width: 9px; height: 9px; border: 1.5px solid var(--ours); border-radius: 1.5px; background: #fff; }
-  .sel i:nth-of-type(1) { left: -4.5px; top: calc(.13em - 4.5px); } .sel i:nth-of-type(2) { right: -4.5px; top: calc(.13em - 4.5px); }
-  .sel i:nth-of-type(3) { left: -4.5px; bottom: calc(-.01em - 4.5px); } .sel i:nth-of-type(4) { right: -4.5px; bottom: calc(-.01em - 4.5px); }
-  h1 .hy { margin: 0 -.045em; }
-  .tagline { margin: 0 auto 36px; max-width: 720px; font-size: clamp(1.08rem, 1.9vw, 1.3rem); line-height: 1.5; color: var(--ink2); text-wrap: balance; }
-  .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; margin: 0 0 14px; font-size: 1.12rem; font-weight: 600; }
-  .authors a { color: inherit; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 5px; transition: color .15s, text-decoration-color .15s; }
-  .authors a:hover { color: var(--ours); text-decoration-color: var(--ours); }
-  .authors sup, .affil sup, .corr sup { color: var(--ink3); }
-  .affil { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 30px; margin: 0 0 8px; color: var(--ink2); font-size: .98rem; }
-  .affil span { display: inline-flex; align-items: center; gap: 8px; }
-  .affil img { height: 26px; width: auto; } .affil img.ogq { height: 15px; }
-  .corr { margin: 0 0 32px; font-size: .86rem; color: var(--ink3); }
-  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: #fff;
-    font-size: .97rem; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(16, 22, 29, .2), 0 12px 24px -12px rgba(16, 22, 29, .55);
-    transition: transform .2s var(--ease), background .2s, box-shadow .2s; }
-  a.btn:hover { background: var(--ours); color: #fff; transform: translateY(-2px); box-shadow: 0 1px 2px rgba(16, 22, 29, .2), 0 16px 28px -12px rgba(26, 127, 90, .7); }
-  .btn.soon { background: rgba(255, 255, 255, .75); color: var(--ink3); box-shadow: inset 0 0 0 1px var(--line2); cursor: default; }
-  .btn svg { width: 17px; height: 17px; fill: currentColor; }
+  /* ---- hero ---- */
+  .hero { padding: 72px 0 46px; }
+  h1 { margin: 20px 0 0; max-width: 16.6em; font-size: clamp(2.15rem, 5.3vw, 3.8rem); font-weight: 600; letter-spacing: -.042em; line-height: 1.03; text-wrap: balance; }
+  .meta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-top: 40px; }
+  .authors { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 0; font-size: 1.06rem; font-weight: 500; letter-spacing: -.01em; }
+  .authors sup { margin-left: 1px; color: var(--ink3); font-weight: 400; }
+  .affil { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 12px 0 0; font-size: .875rem; color: var(--ink3); }
+  .affil span { display: inline-flex; align-items: center; gap: 7px; }
+  .affil sup { margin-right: -3px; }
+  .affil img { width: auto; height: 22px; }
+  .affil img.ogq { height: 12px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 15px; border: 1px solid var(--ink); font-size: .92rem; font-weight: 500; text-decoration: none; }
+  a.btn:hover { background: var(--ink); color: #fff; }
+  .btn.soon { border-style: dashed; border-color: var(--mute); color: var(--ink2); }
+  .btn small { color: var(--ink3); font: 500 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 
-  /* sections */
-  section { padding: 108px 0; }
-  .teaser { position: relative; z-index: 1; margin-top: -116px; padding: 0 0 4px; }
-  .band { background: #fff; border-block: 1px solid var(--line); }
-  .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 18px; color: var(--ours); font: 500 .75rem/1 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
-  .eyebrow::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 1.5px; background: #fff; }
-  h2 { margin: 0 0 20px; font: 400 clamp(1.95rem, 3.75vw, 2.95rem)/1.1 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
-  h2 .s { display: inline-block; }
-  .lead { margin: 0 0 46px; max-width: 770px; font-size: 1.1rem; line-height: 1.62; color: var(--ink2); }
-  .lead b { color: var(--ink); font-weight: 600; }
-  p, figcaption, .cap { text-wrap: pretty; }
-  .stat .desc, .how p, h3 { text-wrap: balance; }
-  h3 { margin: 0 0 8px; font-size: 1.03rem; font-weight: 600; line-height: 1.38; }
-  p { margin: 0 0 16px; }
+  /* ---- the swap: one output, two requests ---- */
+  .stage { border-top: 2px solid var(--ink); }
+  .st-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 6px; }
+  .st-swap { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 9px; border: 1px solid var(--ink); font-size: .84rem; font-weight: 500; }
+  .st-swap:hover { background: var(--ink); color: #fff; }
+  .st-swap svg { width: 17px; height: 17px; transition: transform .55s var(--e); transform: rotate(calc(var(--turn, 0) * 180deg)); }
+  .st-req { position: relative; display: grid; grid-auto-rows: 1fr; border-bottom: 1px solid var(--ink); }
+  .st-req::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+  .rq { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); align-items: baseline; width: 100%; padding: 15px 0 16px; color: var(--mute);
+    font: 400 clamp(.9rem, 2.2vw, 1.5rem)/1.3 var(--mono); letter-spacing: -.035em; word-spacing: -.14em; text-align: left; transition: transform .55s var(--e), color .3s; }
+  .rq .tag { font-size: .8em; letter-spacing: 0; }
+  .rq b { font-weight: 500; }
+  .rq[aria-pressed="true"] { color: var(--ink); cursor: default; }
+  .rq[aria-pressed="true"] .cp { color: var(--pa); }
+  .rq[aria-pressed="true"] .cb { color: var(--pb); }
+  .rq[aria-pressed="false"]:hover { color: var(--ink3); }
+  .stage[data-r="b"] .rq[data-r="a"] { transform: translateY(100%); }
+  .stage[data-r="b"] .rq[data-r="b"] { transform: translateY(-100%); }
+  .st-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 46px; padding-top: 28px; }
+  .st-pics { display: grid; grid-template-columns: repeat(2, 248px); gap: 0 14px; align-content: start; }
+  .pic { margin: 0; }
+  .ph { position: relative; overflow: hidden; aspect-ratio: var(--asp); background: var(--soft); }
+  .ph::after, .crop::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(12, 14, 17, .16); pointer-events: none; }
+  .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pic figcaption { display: flex; align-items: baseline; gap: 6px; margin-top: 9px; font-size: .86rem; color: var(--ink3); }
+  .pic figcaption b { color: var(--ink); font-weight: 600; }
+  .held { margin-left: auto; font: 500 .66rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .spill { opacity: 0; transition: opacity .4s .12s; }
+  .stage[data-r="a"] .spill[data-on="a"], .stage[data-r="b"] .spill[data-on="b"] { opacity: 1; }
+  .rbox { position: absolute; border: 2px solid var(--region); box-shadow: 0 0 0 1px rgba(255, 255, 255, .8), inset 0 0 0 1px rgba(255, 255, 255, .8); }
+  .rbox b { position: absolute; left: -2px; top: -2px; padding: 1px 5px 2px; background: var(--region); color: #fff; font-size: .72rem; font-weight: 400; line-height: 1.2; }
+  .stage .rbox { left: var(--ax); top: var(--ay); width: var(--aw); height: var(--ah); transition: left .6s var(--e), top .6s var(--e), width .6s var(--e), height .6s var(--e); }
+  .stage[data-r="b"] .rbox { left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); }
+  .rbox.sink { left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); }
+  .st-leg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: .8rem; color: var(--ink3); }
+  .st-leg span, .gx-leg span { display: inline-flex; align-items: baseline; gap: 7px; }
+  .k { flex: none; display: inline-block; width: 15px; height: 11px; transform: translateY(1px); }
+  .kb { border: 2px solid var(--region); }
+  .ks { border: 2px solid var(--spill); background: rgba(230, 0, 126, .4); }
+  .ku { border: 2px solid var(--t-unreq); background: #edf3fb; }
+  .sw { display: grid; }
+  .sw > * { grid-area: 1 / 1; transition: opacity .3s; }
+  .sw > [aria-hidden="true"] { opacity: 0; visibility: hidden; }
+  .st-status { margin: 0 0 20px; font-size: 1.02rem; line-height: 1.5; color: var(--ink2); }
+  .chip { display: inline-block; padding: 1px 7px 2px; border: 1px solid var(--ink); color: var(--ink); font-size: .84em; font-weight: 500; line-height: 1.35; white-space: nowrap; }
+  .chip.un { border-color: var(--t-unreq); background: var(--t-unreq); color: #fff; }
+  .chip.ms { border-style: dashed; border-color: var(--und); color: var(--ink3); }
+  .meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 22px; padding: 20px 0 18px; border-top: 1px solid var(--ink); }
+  .meter h3 { margin: 0; font-size: 1.08rem; font-weight: 600; letter-spacing: -.02em; }
+  .m-h p { margin: 3px 0 0; font-size: .84rem; color: var(--ink3); }
+  .m-v { display: flex; align-items: flex-start; gap: 12px; font-size: clamp(2.1rem, 3.7vw, 2.9rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .m-v .v { min-width: 1.5em; color: #c6cace; text-align: center; transition: color .3s; }
+  .m-v small { display: block; margin-top: 9px; color: var(--ink3); font: 500 .62rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .m-v small i { text-transform: none; }
+  .stage[data-r="a"] .m-v .a, .stage[data-r="b"] .m-v .b { color: var(--ink); }
+  .arr { flex: none; width: 22px; height: 12px; margin-top: .36em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'%3E%3Cpath d='M1 6h19M15.5 1.5 20 6l-4.5 4.5' fill='none' stroke='%23a3a9b0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .m-n { grid-column: 1 / -1; margin: 0; font-size: .9rem; line-height: 1.5; color: var(--ink2); }
+  .m-n q { quotes: "\201C" "\201D"; }
+  .m-n q b { color: var(--not); font-weight: 600; }
+  .m-f { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
+  .verd { display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; font-weight: 600; line-height: 1.3; }
+  .verd::before { content: ""; flex: none; width: 15px; height: 15px; background: center / contain no-repeat; }
+  .verd.ok { color: var(--met); }
+  .verd.ok::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.7l3.5 3.5L13.5 4' fill='none' stroke='%23176c38' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .verd.no { color: var(--not); }
+  .verd.no::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9' fill='none' stroke='%23c62828' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .tally { display: inline-flex; align-items: center; gap: 11px; color: var(--ink3); font: 500 .76rem/1 var(--mono); white-space: nowrap; }
+  .tally b { color: var(--ink); font-weight: 500; }
+  .st-cap { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink2); }
+  .credit { display: block; margin-top: 5px; font-size: .8rem; color: var(--ink3); }
 
-  /* plates and figures */
-  .plate { position: relative; background: var(--plate); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
-  .fig { margin: 0; }
-  .fig + .fig, .fig + .how, .tablecard + .cap + .fig { margin-top: 44px; }
-  .fig .plate { padding: 22px; overflow: hidden; }
-  .fig img { display: block; width: 100%; height: auto; }
-  .fig.mid .plate { max-width: 920px; margin-inline: auto; }
-  figcaption, .cap { margin: 16px 6px 0; max-width: 880px; font-size: .925rem; line-height: 1.6; color: var(--ink2); }
-  figcaption b, .cap b { color: var(--ink); font-weight: 600; }
-  .fig.mid figcaption { max-width: 908px; margin-inline: auto; padding-inline: 6px; }
-  .teaser .fig:first-child .plate { box-shadow: var(--shadow-lg); }
-  .zoom img { cursor: zoom-in; }
-  .zoombtn { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line);
-    border-radius: 10px; background: rgba(255, 255, 255, .94); color: var(--ink2); cursor: zoom-in; opacity: 0; transition: opacity .15s, color .15s, border-color .15s;
-    box-shadow: 0 2px 8px rgba(16, 22, 29, .08); }
-  .zoombtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .zoom:hover .zoombtn, .zoombtn:focus-visible { opacity: 1; }
-  .zoombtn:hover { color: var(--ours); border-color: var(--ours); }
-  html:not(.js) .zoombtn { display: none; }
+  /* the twelve conditions as marks: met, not met, undetermined */
+  .dots { display: inline-flex; align-items: center; gap: 3px; }
+  .d { display: inline-grid; place-items: center; width: 11px; height: 11px; }
+  .d.g { margin-left: 7px; }
+  .d i, .c i { position: relative; display: block; width: 10px; height: 10px; border-radius: 50%; }
+  .ok > i { background: var(--met); }
+  .und > i { border: 1.5px solid var(--und); }
+  .no > i::before, .no > i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 2.2px; margin: -1.1px 0 0 -6.5px; border-radius: 1px; background: var(--not); transform: rotate(45deg); }
+  .no > i::after { transform: rotate(-45deg); }
 
-  /* overview numbers */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; }
-  .stat { padding: 34px 34px 32px; }
-  .stat + .stat { border-left: 1px solid var(--line); }
-  .stat .value { font: 400 clamp(3rem, 5.6vw, 4.4rem)/.95 var(--serif); letter-spacing: -.02em; color: var(--ours); }
-  .stat .value.plain { color: var(--ink); }
-  .stat .desc { margin-top: 16px; max-width: 30em; font-size: .94rem; line-height: 1.56; color: var(--ink2); }
+  /* ---- abstract ---- */
+  .abs { padding-top: 84px; }
+  .abs .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 28px; }
+  .abs h2 { padding-top: .5em; }
+  .abstract { margin: 0; max-width: 46em; font-size: 1.04rem; line-height: 1.68; color: var(--ink2); text-wrap: pretty; }
+  .abstract b { color: var(--ink); font-weight: 600; }
 
-  /* abstract */
-  .abs-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 48px; align-items: start; }
-  .abs-grid .eyebrow { position: sticky; top: 92px; margin: 9px 0 0; }
-  .abstract { margin: 0; max-width: 47em; font-size: 1.05rem; line-height: 1.8; color: #252e38; }
-  .abstract .key { color: var(--ink); font-weight: 600; }
+  /* ---- sections: a question, its answer ---- */
+  .sec { padding-top: 104px; }
+  .sec > .wrap { padding-top: 22px; border-top: 2px solid var(--ink); }
+  .sh { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 18px 56px; }
+  .q { margin: 0 0 16px; font: 500 .8rem/1.3 var(--mono); color: var(--ink3); }
+  .q::before { content: "Q  "; color: var(--mute); white-space: pre; }
+  .sh.one .q::before { content: none; }
+  h2 { margin: 0; font-size: clamp(1.55rem, 3.2vw, 2.4rem); font-weight: 600; letter-spacing: -.036em; line-height: 1.08; text-wrap: balance; }
+  h2.kick { font: 500 .76rem/1.2 var(--mono); letter-spacing: .08em; }
+  .lead { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink2); text-wrap: pretty; }
+  .block { margin-top: 64px; }
+  .block h3 { margin: 0 0 4px; font-size: 1.12rem; font-weight: 600; letter-spacing: -.02em; }
+  .cap { margin: 14px 0 0; max-width: 54em; font-size: .9rem; line-height: 1.55; color: var(--ink2); text-wrap: pretty; }
+  .cap sup, figcaption sup { margin-left: 2px; }
 
-  /* method */
-  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .how .card { padding: 26px 26px 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; transition: transform .25s var(--ease), box-shadow .25s; }
-  .how .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-  .how .ico { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 18px; border-radius: 12px; background: var(--ours-t); color: var(--ours); }
-  .how .ico svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .how .k { display: block; margin-bottom: 9px; color: var(--ours); font: 500 .72rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-  .how p { margin: 0; font-size: .93rem; line-height: 1.6; color: var(--ink2); }
+  /* ---- the grid: three requests by four outputs ---- */
+  .gx { margin-top: 46px; }
+  .gx-tests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1px 12px; padding: 11px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--line);
+    text-align: left; transition: border-color .2s, background .2s; }
+  .tb[data-test="target"] { --tc: var(--t-target); } .tb[data-test="requested"] { --tc: var(--t-req); } .tb[data-test="unrequested"] { --tc: var(--t-unreq); }
+  .tb i { position: relative; grid-row: 1 / 3; width: 30px; height: 9px; background: linear-gradient(var(--tc), var(--tc)) center / 100% 2px no-repeat; }
+  .tb i::before, .tb i::after { content: ""; position: absolute; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--tc); }
+  .tb i::after { right: 0; }
+  .tb b { font-size: .98rem; font-weight: 600; letter-spacing: -.015em; }
+  .tb span { font-size: .82rem; color: var(--ink3); }
+  .tb:hover { border-color: var(--mute); border-top-color: var(--tc); }
+  .tb[aria-pressed="true"] { border-color: var(--ink); border-top-color: var(--tc); background: var(--soft); }
+  .gx-grid { display: grid; grid-template-columns: 132px repeat(4, minmax(0, 1fr)); gap: 9px; min-width: 620px; margin-top: 26px; padding: 4px 4px 12px 0; }
+  .gx-out p { display: flex; align-items: baseline; gap: 8px; margin: 7px 0 3px; font-size: .82rem; color: var(--ink3); white-space: nowrap; }
+  .gx-out b { color: var(--ink); font-size: .98rem; font-weight: 500; }
+  .crop { position: relative; overflow: hidden; aspect-ratio: var(--crop); background: var(--soft); }
+  .crop .in { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: var(--asp); }
+  .crop .in > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gx-req { display: flex; flex-direction: column; justify-content: center; gap: 1px; font-size: .82rem; color: var(--ink3); }
+  .gx-req b { color: var(--ink); font-size: 1.02rem; font-weight: 500; }
+  .cell { position: relative; display: grid; align-content: center; gap: 2px; min-height: 66px; padding: 8px 13px; border: 1px solid var(--line); background: #fff; text-align: left;
+    transition: opacity .25s, box-shadow .2s, border-color .2s; }
+  .cell.un { border-color: var(--t-unreq); background: #edf3fb; box-shadow: inset 0 0 0 1px var(--t-unreq); }
+  .cell .v { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+  .cell em { font-style: normal; font-size: .74rem; color: var(--ink3); }
+  .cell b { font-size: 1.04rem; font-weight: 600; letter-spacing: -.02em; }
+  .cell:hover { border-color: var(--ink); }
+  .gx-grid.has-sel .cell:not(.sel) { opacity: .5; }
+  .gx-grid.has-sel .cell:not(.sel):hover { opacity: 1; }
+  .cell.sel { border-color: var(--tc, var(--ink)); box-shadow: 0 0 0 3px var(--tc, var(--ink)); }
+  .cell.sel[data-n]::after, .n { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--tc, var(--ink)); color: #fff; font: 600 .7rem/1 var(--sans); }
+  .cell.sel[data-n]::after { content: attr(data-n); position: absolute; left: -8px; top: -8px; }
+  .gx-leg { display: flex; flex-wrap: wrap; gap: 5px 26px; margin: 4px 0 0; font-size: .82rem; color: var(--ink3); }
+  .gx-leg b { color: var(--ink2); font-weight: 600; }
+  .gx-leg span:last-child { display: inline; }
+  .gx-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .82fr); margin-top: 24px; border: 1px solid var(--ink); }
+  .gx-panel.one { grid-template-columns: minmax(0, 1fr); }
+  .pn-h { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: baseline; gap: 4px 24px; padding: 13px 18px 14px; border-bottom: 1px solid var(--ink); border-top: 3px solid var(--tc, var(--ink)); }
+  .pn-h b { font-weight: 600; letter-spacing: -.015em; }
+  .pn-h p { margin: 0; font-size: .92rem; color: var(--ink2); }
+  .cc { min-width: 0; padding: 16px 18px 18px; border-right: 1px solid var(--line); }
+  .gx-panel.one .cc { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 0 28px; border-right: 0; }
+  .gx-panel.one .cc header { grid-column: 1 / -1; }
+  .cc header { display: flex; align-items: baseline; gap: 9px; margin-bottom: 12px; }
+  .cc header .n { flex: none; transform: translateY(-1px); }
+  .rt { flex: none; font-weight: 500; }
+  .rtx { font: 400 .84rem/1.4 var(--mono); letter-spacing: -.03em; }
+  .cc .crop { max-width: 340px; }
+  .sp { pointer-events: none; }
+  .ol { position: absolute; right: 0; top: 0; padding: 2px 7px 3px; background: rgba(255, 255, 255, .94); font-size: .82rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: .86rem; color: var(--ink2); }
+  .vals { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 14px; margin: 14px 0 0; padding-top: 13px; border-top: 1px solid var(--line); font-size: .84rem; }
+  .gx-panel.one .vals { margin-top: 0; padding-top: 0; border-top: 0; align-content: start; }
+  .vals dt { color: var(--ink3); }
+  .vals dd { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 0 8px; margin: 0; color: var(--ink2); line-height: 1.45; }
+  .vals dd b { color: var(--ink); font-size: 1.04rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .vals q { quotes: "\201C" "\201D"; color: var(--ink3); }
+  .cmp { display: grid; align-content: start; gap: 4px; padding: 16px 18px 18px; background: var(--soft); }
+  .cmp .ex { margin: 0 0 12px; font-size: .92rem; line-height: 1.5; color: var(--ink2); }
+  .cmp .ex b { color: var(--ink); font-weight: 600; }
+  .cmp .n { width: 17px; height: 17px; font-size: .66rem; vertical-align: 1px; }
+  .cr { display: grid; grid-template-columns: 4.6em auto 22px auto; align-items: center; justify-content: start; gap: 2px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .cr .kk { font-size: .82rem; color: var(--ink3); }
+  .cr b { font-size: 1.7rem; font-weight: 500; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cr .arr { margin: 0; }
+  .cr .verd { grid-column: 2 / -1; }
+  .cmp .nb { margin: 8px 0 0; font-size: .78rem; color: var(--ink3); }
 
-  /* table */
-  .tablecard { margin-top: 44px; padding: 20px 14px 24px; }
-  .tablescroll { overflow-x: auto; }
-  .tablecard::after { content: ""; position: absolute; inset: 1px 1px 1px auto; width: 36px; border-radius: 0 17px 17px 0; pointer-events: none; opacity: 0;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff); transition: opacity .2s; }
-  .tablecard.more::after { opacity: 1; }
-  table.main { margin: 0 auto; border-collapse: separate; border-spacing: 0; font-size: .92rem; line-height: 1.4; }
-  table.main td:not(:first-child) { font-variant-numeric: tabular-nums; }
-  table.main th, table.main td { padding: 6px 20px; text-align: right; white-space: nowrap; }
-  table.main th:first-child, table.main td:first-child { position: sticky; left: 0; z-index: 1; padding-left: 16px; text-align: left; background: #fff; }
-  table.main thead th { font-weight: 600; }
-  table.main thead tr:first-child th { padding-bottom: 0; text-align: center; color: var(--ink3); font: 500 .68rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-  table.main thead tr:first-child th span { display: block; padding: 0 4px 9px; border-bottom: 1px solid var(--line2); }
-  table.main thead tr:last-child th { padding-top: 10px; padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
-  table.main th.sep, table.main td.sep { padding-left: 40px; }
-  table.main tr.group td { padding: 20px 16px 2px; color: var(--ink3); font: 500 .68rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-align: left; }
-  table.main tr.group ~ tr.group td { padding-top: 34px; background: linear-gradient(var(--line), var(--line)) 0 14px / 100% 1px no-repeat #fff; }
-  table.main tr.first td { padding-top: 13px; font-weight: 500; }
-  table.main tr.first td:first-child { font-weight: 700; }
-  table.main tr.full td:first-child { color: var(--ink2); }
-  table.main tr.ours td { background: var(--ours-t); font-weight: 500; }
-  table.main tr.ours td:first-child { border-radius: 8px 0 0 8px; background: var(--ours-t); color: var(--ours); font-weight: 700; }
-  table.main tr.ours td:first-child::before { content: ""; position: absolute; left: 12px; top: 7px; bottom: 7px; width: 3px; border-radius: 3px; background: var(--ours); }
-  table.main tr.ours td:last-child { border-radius: 0 8px 8px 0; }
-  table.main tr.ours td:first-child, table.main tr.full td:first-child { padding-left: 32px; }
-  table.main u { text-decoration-color: var(--ink3); text-underline-offset: 3px; }
+  /* mean maps */
+  .maps { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: 7px 22px; min-width: 780px; margin-top: 16px; }
+  .maps > b { font-size: .86rem; font-weight: 600; white-space: nowrap; }
+  .mp-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+  .mp-g span { position: relative; display: grid; place-items: center; aspect-ratio: 1.55; color: var(--ink); font-size: .76rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .mp-g span::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(12, 14, 17, .14); }
+  .mp-g span.dk { color: #fff; }
+  .mp-g span.un::after { border: 2px solid var(--t-unreq); }
+  .mp-g .lo { background: #333; color: #fff; font-size: .68rem; font-weight: 400; }
+  .mp-x { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; font-size: .74rem; color: var(--ink3); text-align: center; }
+  .mp-y { display: grid; grid-auto-rows: 1fr; gap: 2px; align-items: center; font-size: .78rem; color: var(--ink3); }
 
-  .callout { position: relative; margin-top: 44px; padding: 28px 32px 28px 36px; overflow: hidden; }
-  .callout::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--ours); }
-  .callout .k { display: block; margin-bottom: 11px; color: var(--ours); font: 500 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-  .callout p { margin: 0; max-width: 880px; }
+  /* twelve conditions */
+  .twelve { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: 30px 52px; }
+  .conds { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .conds li { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: baseline; gap: 0 12px; padding: 9px 0 10px; border-bottom: 1px solid var(--line); }
+  .conds .dd { display: inline-flex; gap: 3px; grid-row: 1 / 3; align-self: start; padding-top: 6px; }
+  .conds .dd i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+  .conds b { font-weight: 600; letter-spacing: -.01em; }
+  .conds span:last-child { font-size: .84rem; color: var(--ink3); }
 
-  /* bibtex and footer */
-  .bibtex { position: relative; max-width: 880px; }
-  pre { margin: 0; padding: 28px 30px; overflow-x: auto; border-radius: var(--r); background: var(--night); color: #e3eaf1; font: 400 .88rem/1.75 var(--mono);
-    box-shadow: var(--shadow-lg); }
-  pre .k { color: var(--sky); } pre .p { color: #8794a1; }
-  .copy-btn { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid rgba(255, 255, 255, .22);
-    border-radius: 9px; background: rgba(255, 255, 255, .08); color: #e3eaf1; font: 600 .78rem/1 var(--sans); cursor: pointer; transition: background .15s, border-color .15s; }
-  .copy-btn:hover { background: rgba(255, 255, 255, .17); border-color: rgba(255, 255, 255, .4); }
-  .copy-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .copy-btn .i-ok, .copy-btn.done .i-copy { display: none; } .copy-btn.done .i-ok { display: block; }
-  footer { background: #fff; border-top: 1px solid var(--line); }
-  footer::after { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--no) 0 33.33%, var(--full) 33.33% 66.66%, var(--ours) 66.66%); }
-  footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-block: 30px; color: var(--ink3); font-size: .9rem; }
-  footer img { display: block; height: 44px; width: auto; }
+  /* ---- scoreboard ---- */
+  .bd { margin-top: 46px; }
+  .board { width: 100%; min-width: 860px; border-collapse: collapse; border-bottom: 2px solid var(--ink); font-size: .92rem; }
+  .board .g { padding-left: 20px !important; }
+  .board .grp th { padding: 0 3px; color: var(--ink3); font: 500 .66rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; text-align: center; vertical-align: bottom; }
+  .board .grp th span { display: block; padding-bottom: 7px; border-bottom: 1px solid var(--ink); }
+  .board .sub th { padding: 7px 3px 9px; border-bottom: 2px solid var(--ink); color: var(--ink3); font-size: .76rem; font-weight: 400; text-align: center; }
+  .board .sub th:first-child { padding-left: 0; color: var(--ink); font-size: .9rem; font-weight: 600; text-align: left; }
+  .board .sub th.met { color: var(--ink); font-weight: 600; text-align: right; }
+  .board tbody th { padding: 8px 14px 8px 0; font-weight: 400; text-align: left; white-space: nowrap; }
+  .board .sect th { padding: 24px 0 7px; font: 500 .68rem/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .board .sect:first-child th { padding-top: 16px; }
+  .board .sect th span { margin-left: 12px; color: var(--ink3); letter-spacing: 0; text-transform: none; }
+  .board tbody tr:not(.sect) > * { border-top: 1px solid var(--line); }
+  .board td.c { position: relative; padding: 8px 3px; text-align: center; white-space: nowrap; }
+  .board td.c i { display: inline-block; vertical-align: -1px; }
+  .board td.c sup { position: absolute; left: calc(50% + 7px); top: 9px; color: var(--ink3); }
+  .board .g sup { left: calc(50% + 15px) !important; }
+  .board td.met { padding: 8px 0 8px 22px; color: var(--ink3); font: 400 .84rem/1 var(--mono); text-align: right; white-space: nowrap; }
+  .board td.met b { color: var(--ink); font-weight: 500; }
+  .board tbody tr:not(.sect):hover { background: var(--soft); }
+  .board tr.ours, .board tbody tr.ours:hover { background: var(--ours); }
+  .board tr.ours th { padding-left: 10px; font-weight: 600; }
+  .board tr.ours td.met { padding-right: 10px; }
+  .board .venue { margin-left: 8px; color: var(--ink3); font-size: .74rem; }
+  .cap .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; color: var(--ink); white-space: nowrap; }
 
-  /* lightbox */
-  dialog.lb { --pad: 26px; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
-  dialog.lb::backdrop { background: rgba(9, 13, 18, .9); }
-  .lbwrap { position: relative; display: flex; width: 100%; height: 100%; padding: var(--pad); overflow: auto; overscroll-behavior: contain; }
-  .lbwrap img { display: block; flex: 0 0 auto; width: auto; height: auto; margin: auto; padding: 18px; max-width: calc(100vw - 2 * var(--pad)); max-height: calc(100vh - 2 * var(--pad));
-    border-radius: 14px; background: #fff; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7); }
-  @supports (height: 100dvh) { .lbwrap img { max-height: calc(100dvh - 2 * var(--pad)); } }
-  .lb.can .lbwrap img { cursor: zoom-in; }
-  .lb.zoomed .lbwrap img { max-width: none; max-height: none; cursor: zoom-out; }
-  .lbx { position: fixed; top: 16px; right: 16px; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 50%; background: rgba(16, 22, 29, .7); color: #fff; cursor: pointer; }
-  .lbx:hover { background: var(--ours); border-color: var(--ours); }
-  .lbx svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  /* ---- figures of the manuscript ---- */
+  .fig { margin: 64px 0 0; }
+  .fig.tight { margin: 0; }
+  .plate { position: relative; padding: 22px 24px; border: 1px solid var(--line); background: #fff; }
+  .scroll > .plate { min-width: 760px; }
+  .plate img { width: 100%; cursor: zoom-in; }
+  .zoom { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border: 1px solid var(--line); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9' fill='none' stroke='%230c0e11' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; opacity: 0; transition: opacity .2s; }
+  .plate:hover .zoom, .zoom:focus-visible { opacity: 1; }
+  .fig figcaption { margin-top: 14px; max-width: 54em; font-size: .9rem; line-height: 1.55; color: var(--ink2); text-wrap: pretty; }
+  .fig figcaption > b:first-child { color: var(--ink); font-weight: 600; }
+  .fig.side { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: center; gap: 20px 40px; }
+  .fig.side figure { margin: 0; }
+  .fig.side .cap { margin-top: 18px; }
+  .fig.side .cap > b:first-child { color: var(--ink); font-weight: 600; }
+  .mini { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: .88rem; font-variant-numeric: tabular-nums; }
+  .mini th, .mini td { padding: 9px 0 9px 14px; text-align: right; white-space: nowrap; }
+  .mini th:first-child { padding-left: 0; text-align: left; white-space: normal; }
+  .mini thead th { border-bottom: 1px solid var(--ink); color: var(--ink3); font-size: .76rem; font-weight: 400; }
+  .mini thead th:first-child { color: var(--ink); font-size: .84rem; font-weight: 600; }
+  .mini tbody th { font-weight: 400; }
+  .mini tbody tr + tr > * { border-top: 1px solid var(--line); }
+  .mini tr.ours { background: var(--ours); }
+  .mini tr.ours th { padding-left: 8px; font-weight: 600; }
+  .mini tr.ours td:last-child, .mini thead th:last-child, .mini td:last-child { padding-right: 8px; }
+  .ring { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border: 2px solid #d55e00; border-radius: 50%; vertical-align: -1px; }
+  .ring.l { border-color: #009e73; }
+  .fig.tight .plate { padding: 16px; }
 
-  /* motion */
-  .js .rv { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--ease) var(--d, 0s), transform .8s var(--ease) var(--d, 0s); }
-  .js .rv.in { opacity: 1; transform: none; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-  @keyframes pop { from { opacity: 0; transform: scale(.94); } }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero .wrap > * { animation: rise .9s var(--ease) both; }
-    .hero .wrap > :nth-child(2) { animation-delay: .06s; } .hero .wrap > :nth-child(3) { animation-delay: .14s; }
-    .hero .wrap > :nth-child(4) { animation-delay: .2s; } .hero .wrap > :nth-child(5) { animation-delay: .24s; }
-    .hero .wrap > :nth-child(6) { animation-delay: .28s; } .hero .wrap > :nth-child(7) { animation-delay: .34s; }
-    .sel::before { animation: pop .7s var(--ease) .55s both; }
-    .sel i { animation: pop .45s var(--ease) .95s both; }
+  /* ---- judges ---- */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 28px; margin-top: 46px; }
+  .step { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .step .t { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 0 10px; margin: 12px 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink2); }
+  .step .t > b { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-top: 2px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .7rem; font-weight: 600; }
+  .step .f { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; margin: 0; padding: 0 0 0 24px; border-left: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+  .step .f span { color: var(--ink3); font: 400 .95rem var(--mono); }
+  .step .f strong { font-size: clamp(2.8rem, 5.4vw, 4rem); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
+  .routes { margin: 56px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); counter-reset: r; }
+  .routes li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 8px 36px; padding: 22px 0 24px; border-bottom: 1px solid var(--line); counter-increment: r; }
+  .rh h3 { margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+  .rh h3::before { content: counter(r) "  "; white-space: pre; color: var(--mute); font-weight: 500; }
+  .calls { display: inline-block; margin: 8px 0 0 1.1em; color: var(--ink3); font: 500 .74rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .calls i { text-transform: none; font-style: italic; }
+  .routes p { margin: 0; font-size: .94rem; line-height: 1.55; color: var(--ink2); }
+  .routes dl { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 6px 12px; margin: 0; font-size: .86rem; }
+  .routes dt { color: var(--ink); font: 500 .84rem/1.6 var(--mono); }
+  .routes dd { margin: 0; color: var(--ink2); }
+
+  /* ---- bibtex, footer, enlarged figure ---- */
+  .sh.one { display: block; }
+  .bib { position: relative; max-width: 800px; border: 1px solid var(--ink); }
+  .bib pre { margin: 0; padding: 22px 24px; overflow-x: auto; font: 400 .84rem/1.7 var(--mono); }
+  .copy { position: absolute; right: -1px; top: -1px; height: 32px; padding: 0 12px; border: 1px solid var(--ink); background: #fff; font-size: .8rem; font-weight: 500; }
+  .copy:hover, .copy.done { background: var(--ink); color: #fff; }
+  footer { margin-top: 112px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0 34px; font-size: .86rem; color: var(--ink3); }
+  footer p { margin: 0; }
+  footer img { width: auto; height: 44px; }
+  .lb { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 4vmin; border: 0; background: rgba(255, 255, 255, .97); cursor: zoom-out; }
+  .lb[open] { display: grid; place-items: center; }
+  .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lb::backdrop { background: #fff; }
+
+  @media (max-width: 980px) {
+    .st-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .st-pics { grid-template-columns: repeat(2, minmax(0, 248px)); }
+    .gx-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .cmp { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--ink); }
+    .cmp .ex, .cmp .nb { grid-column: 1 / -1; }
+    .routes li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .routes dl { grid-column: 1 / -1; }
+    .fig.side { grid-template-columns: minmax(0, 1fr); }
+    .fig.side figure { max-width: 560px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { width: min(1080px, 100% - 36px); }
+    .hero { padding: 40px 0 34px; }
+    .meta { margin-top: 28px; }
+    .sec { padding-top: 76px; }
+    .abs { padding-top: 60px; }
+    .sh, .abs .wrap, .twelve, .fig.side { grid-template-columns: minmax(0, 1fr); }
+    .sh { gap: 16px; }
+    .st-top .kick { font-size: .68rem; }
+    .rq { grid-template-columns: 2.6em minmax(0, 1fr); padding: 12px 0 13px; font-size: clamp(.74rem, 3.35vw, .9rem); letter-spacing: -.05em; }
+    .bd { margin-top: 30px; }
+    .board { min-width: 660px; font-size: .84rem; }
+    .board tbody th[scope="row"], .board .sub th:first-child { position: sticky; left: 0; z-index: 1; width: 132px; min-width: 132px; max-width: 132px; background: #fff; white-space: normal; line-height: 1.3; }
+    .board tr.ours th[scope="row"] { background: var(--ours); }
+    .board .venue { display: block; margin: 1px 0 0; }
+    .board .sect th span { display: none; }
+    .meter { grid-template-columns: minmax(0, 1fr); }
+    .gx-tests { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .tb { padding: 8px 12px 9px; }
+    .gx-grid { grid-template-columns: 62px repeat(4, minmax(0, 1fr)); gap: 5px; min-width: 0; }
+    .gx-out p { flex-direction: column; gap: 0; margin-top: 5px; white-space: normal; font-size: .68rem; line-height: 1.25; }
+    .gx-out b { font-size: .86rem; }
+    .gx-req { font-size: .66rem; line-height: 1.25; }
+    .gx-req b { font-size: .9rem; }
+    .cell { min-height: 54px; padding: 6px 4px; }
+    .cell .v { justify-content: center; }
+    .cell em { display: none; }
+    .cell b { font-size: .92rem; }
+    .cell.sel { box-shadow: 0 0 0 2px var(--tc, var(--ink)); }
+    .gx-panel, .gx-panel.one .cc { grid-template-columns: minmax(0, 1fr); }
+    .pn-h { grid-template-columns: minmax(0, 1fr); }
+    .cc { border-right: 0; border-bottom: 1px solid var(--line); }
+    .gx-panel.one .vals { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .cmp { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .step + .step { margin-top: 26px; }
+    .step .f { padding: 4px 0 4px 18px; }
+    .links { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px); mask-image: linear-gradient(90deg, transparent, #000 20px); }
+    .routes li { grid-template-columns: minmax(0, 1fr); }
+    .plate { padding: 14px; }
+    footer { margin-top: 80px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .js .rv { opacity: 1; transform: none; transition: none; }
-    .btn, .how .card { transition: none; }
-  }
-
-  @media (max-width: 1000px) {
-    .abs-grid { grid-template-columns: 1fr; }
-    .abs-grid .eyebrow { position: static; margin: 0 0 18px; }
-    .navbtn { display: none; }
-  }
-  @media (max-width: 860px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 18px; }
-    section { padding: 68px 0; }
-    .hero { padding: 104px 0 136px; }
-    .teaser { margin-top: -100px; }
-    .brand { margin-right: 6px; font-size: 0; gap: 0; }
-    .topnav .wrap { height: 54px; }
-    .hero { margin-top: -55px; }
-    .links { flex: 1 1 auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 26px), transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 26px), transparent 100%); padding-inline: 6px 18px; }
-    .lead { margin-bottom: 34px; }
-    .stats, .how { grid-template-columns: 1fr; }
-    .stat { padding: 26px 24px 24px; }
-    .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
-    .fig .plate { padding: 12px; border-radius: 14px; }
-    .fig + .fig, .fig + .how, .tablecard + .cap + .fig { margin-top: 34px; }
-    .plate.wide { padding: 0; }
-    .plate.wide .scroller { overflow-x: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
-    .plate.wide .scroller img { width: var(--mw, 760px); max-width: none; }
-    .plate.wide::after { content: ""; position: absolute; inset: 1px 1px 1px auto; width: 34px; border-radius: 0 13px 13px 0; pointer-events: none; opacity: 0;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff); transition: opacity .2s; }
-    .plate.wide.more::after { opacity: 1; }
-    .zoombtn { opacity: 1; top: 8px; right: 8px; width: 32px; height: 32px; }
-    .tablecard { padding: 12px 0 14px; }
-    table.main { font-size: .86rem; }
-    table.main th, table.main td { padding: 6px 11px; }
-    table.main th.sep, table.main td.sep { padding-left: 22px; }
-    table.main tr.ours td:first-child, table.main tr.full td:first-child { padding-left: 24px; }
-    table.main tr.ours td:first-child { border-radius: 0; }
-    .callout { padding: 22px 22px 22px 26px; }
-    pre { padding: 54px 20px 22px; font-size: .8rem; }
-    dialog.lb { --pad: 10px; }
-    .lbwrap img { padding: 10px; border-radius: 10px; }
-  }
-  @media (max-width: 520px) {
-    h1 { letter-spacing: -.008em; }
-    .authors { gap: 2px 22px; font-size: 1.05rem; }
-    .btn { height: 46px; padding: 0 20px; }
-  }
-
-  /* ---- ReSwap ---- */
-  span.pill:hover { border-color: var(--line2); color: var(--ink2); }
-  .credit { display: block; margin-top: 6px; font-size: .84rem; color: var(--ink3); }
-  .credit a { color: inherit; }
-  .fig + .tablecard, .how + .fig, .callout + .fig { margin-top: 44px; }
-
-  /* request swap: one output under two requests */
-  .teaser .fig .plate.swap { padding: 0; }
-  .sw-req { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); border-bottom: 1px solid var(--line); }
-  .sw-tab { position: relative; display: grid; align-content: start; gap: 9px; padding: 20px 26px 22px; border: 0; background: transparent; color: var(--ink3);
-    font: inherit; text-align: left; cursor: pointer; transition: background .25s, color .25s; }
-  .sw-tab + .sw-tab { border-left: 1px solid var(--line); }
-  .sw-tab .k { font: 500 .7rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-  .sw-tab .k sub { font-size: .8em; text-transform: none; }
-  .sw-tab .q { font: 400 clamp(1.05rem, 2.1vw, 1.5rem)/1.25 var(--serif); letter-spacing: -.005em; text-wrap: balance; }
-  .sw-tab:hover { color: var(--ink2); }
-  .sw-tab[aria-selected="true"] { background: #fff; color: var(--ink); }
-  .sw-tab[aria-selected="true"] .k { color: var(--ours); }
-  .sw-tab[aria-selected="true"] .pa { color: #7b3fb5; }
-  .sw-tab[aria-selected="true"] .pb { color: #1f55c0; }
-  .sw-tab::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 2px; background: var(--ours); transform: scaleX(0); transform-origin: 0 50%;
-    transition: transform .35s var(--ease); }
-  .sw-tab[aria-selected="true"]::after { transform: none; }
-  .sw-body { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 28px; padding: 26px; }
-  .sw-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
-  .sw-im { min-width: 0; }
-  .sw-im .hd { display: flex; align-items: baseline; gap: 7px; margin: 0 2px 8px; font-size: .86rem; line-height: 1.3; color: var(--ink3); }
-  .sw-im .hd b { color: var(--ink); font-weight: 600; }
-  .sw-ph { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); container-type: inline-size; }
-  .sw-ph img { display: block; width: 100%; height: auto; }
-  .sw-chip { position: absolute; inset: auto 8px 10px; display: grid; justify-items: center; }
-  .sw-chip span { grid-area: 1 / 1; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; line-height: 1.2; white-space: nowrap;
-    box-shadow: 0 2px 10px rgba(16, 22, 29, .28); transition: opacity .3s, transform .3s var(--ease); }
-  .sw-chip i { font-style: normal; }
-  @container (max-width: 199px) { .sw-chip i { display: none; } }
-  .sw-chip .a { background: rgba(255, 255, 255, .96); color: var(--ink); }
-  .sw-chip .b { background: #2563c9; color: #fff; }
-  .swap[data-r="a"] .sw-chip .b, .swap[data-r="b"] .sw-chip .a { opacity: 0; transform: translateY(5px); }
-  .sw-scores { display: grid; gap: 14px; }
-  .sw-score { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: space-between; align-items: center; gap: 12px 18px; padding: 20px 22px 16px;
-    border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-  .sw-score .nm { font-weight: 600; line-height: 1.3; }
-  .sw-score .nm small { display: block; margin-top: 4px; color: var(--ink3); font-size: .8rem; font-weight: 400; }
-  .sw-vals { display: flex; align-items: flex-start; gap: 14px; font: 400 clamp(2.1rem, 3.5vw, 2.85rem)/1 var(--serif); letter-spacing: -.02em; }
-  .sw-vals .v { min-width: 1.5em; color: var(--line2); text-align: center; transition: color .3s; }
-  .sw-vals .v small { display: block; margin-top: 7px; color: var(--ink3); font: 500 .62rem/1 var(--mono); letter-spacing: .08em; }
-  .sw-vals .v small sub { font-size: .85em; }
-  .swap[data-r="a"] .sw-vals .a, .swap[data-r="b"] .sw-vals .b { color: var(--ink); }
-  .sw-vals svg { flex: 0 0 auto; width: 24px; height: 12px; margin-top: .42em; fill: none; stroke: var(--ink3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .sw-note { grid-column: 1 / -1; display: grid; margin: 0; font-size: .88rem; line-height: 1.5; color: var(--ink2); }
-  .sw-note span { grid-area: 1 / 1; transition: opacity .3s; }
-  .sw-note q { quotes: "\201C" "\201D"; } .sw-note q b { color: var(--bad); font-weight: 600; }
-  .swap[data-r="a"] .sw-note .b, .swap[data-r="b"] .sw-note .a { opacity: 0; }
-  .sw-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding-top: 13px;
-    border-top: 1px solid var(--line); }
-  .verd { display: inline-flex; align-items: center; gap: 8px; font-size: .86rem; font-weight: 600; line-height: 1.3; }
-  .verd i { display: grid; place-items: center; flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; color: #fff; }
-  .verd svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .verd.good { color: var(--good); } .verd.good i { background: var(--good); }
-  .verd.bad { color: var(--bad); } .verd.bad i { background: var(--bad); }
-  .sw-met { color: var(--ink3); font: 500 .76rem/1 var(--mono); letter-spacing: .06em; white-space: nowrap; }
-  .sw-met b { color: var(--ink); font-weight: 500; }
-
-  /* cards with a tally */
-  .how .tally { margin: 16px 0 0; padding-top: 13px; border-top: 1px solid var(--line); color: var(--ink2); font: 500 .76rem/1.6 var(--mono); letter-spacing: .02em; }
-  .how .tally b { color: var(--ours); font-weight: 500; }
-  .how .card { display: flex; flex-direction: column; }
-  .how .card p:not(.tally) { flex: 1 1 auto; }
-
-  /* scoreboard */
-  table.board { font-size: .88rem; }
-  table.board th, table.board td { padding: 6px 6px; }
-  table.board thead tr:first-child th { white-space: normal; vertical-align: bottom; }
-  table.board thead tr:last-child th:not(:first-child) { text-align: center; color: var(--ink2); font-size: .8rem; font-weight: 500; }
-  table.board .g { padding-left: 15px; }
-  table.board td.m { text-align: center; font-weight: 700; }
-  table.board td.ok { color: var(--good); } table.board td.no { color: var(--bad); } table.board td.und { color: var(--ink3); font-weight: 500; }
-  table.board td.m sup { margin-left: 1px; color: var(--ink3); font-weight: 400; }
-  table.board .met { padding-left: 15px; padding-right: 14px; text-align: right; font-weight: 600; }
-  table.board .venue { margin-left: 7px; color: var(--ink3); font-size: .74rem; font-weight: 400; }
-  table.board tr.group td b { color: var(--ink2); font-weight: 500; }
-  table.board tr.group td span { margin-left: 8px; letter-spacing: .04em; text-transform: none; }
-  table.board tr.ours td.m { color: var(--good); }
-
-  @media (max-width: 860px) {
-    .sw-tab { padding: 14px 14px 16px; gap: 7px; }
-    .sw-body { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
-    .sw-score { padding: 16px 16px 14px; }
-    .sw-chip span { padding: 5px 9px; font-size: .72rem; }
-    .fig + .tablecard, .how + .fig, .callout + .fig { margin-top: 34px; }
-    table.board { font-size: .82rem; }
-    table.board th, table.board td { padding: 6px 5px; }
-    table.board .g { padding-left: 11px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sw-tab::after, .sw-chip span, .sw-note span, .sw-vals .v { transition: none; }
+    *, *::before, *::after { transition: none !important; }
   }
 </style>
 </head>
-<body id="top">
-<a class="skip" href="#overview">Skip to content</a>
-<div class="stripe"></div>
-<nav class="topnav" aria-label="Sections">
+<body style="--asp: 688 / 1024; --crop: 688 / 384; --ax: 0.0%; --ay: 70.24%; --aw: 40.18%; --ah: 29.76%; --bx: 64.88%; --by: 69.05%; --bw: 35.12%; --bh: 13.49%;">
+<a class="skip" href="#swap">Skip to content</a>
+
+<nav class="bar" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="ReSwap, top of page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="4.4" width="19.2" height="15.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h9.6M13.9 7.3 16.6 10" fill="none" stroke="#1a7f5a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14H7.4M10.1 16.7 7.4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Re<em>Swap</em></span></a>
+    <a class="mark" href="#top" aria-label="ReSwap, top of the page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M6.5 9.2h10.2M13.9 6.4l2.8 2.8-2.8 2.8M17.5 14.8H7.3M10.1 12l-2.8 2.8 2.8 2.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ReSwap
+    </a>
     <div class="links">
-      <a href="#overview">Overview</a>
-      <a href="#abstract">Abstract</a>
-      <a href="#benchmark">Benchmark</a>
-      <a href="#findings">Findings</a>
+      <a href="#test">The test</a>
+      <a href="#scoreboard">Scoreboard</a>
       <a href="#cause">Cause</a>
       <a href="#judges">Judges</a>
       <a href="#rewards">Rewards</a>
-      <a href="#limitation">Limitation</a>
       <a href="#bibtex">BibTeX</a>
     </div>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
-    <span class="pill">Benchmark for judges of image editing</span>
-    <h1>ReSwap: Do Image Editing Judges <em class="sel">Match Changes<i></i><i></i><i></i><i></i></em> to the Request?</h1>
-    <p class="tagline">When the same change turns from requested to unrequested, does the judge&#8217;s score follow?</p>
-    <p class="authors">
-      <span>Sihyun Kim<sup>1</sup></span>
-      <span><a href="https://shjo-april.github.io/">Sanghyun Jo</a><sup>1,2,†</sup></span>
-      <span>Kyungsu Kim<sup>1,†</sup></span>
-    </p>
-    <p class="affil">
-      <span><sup>1</sup><img src="static/images/logo_snu.png" alt="" width="200" height="207">Seoul National University</span>
-      <span><sup>2</sup><img class="ogq" src="static/images/logo_ogq.png" alt="OGQ" width="373" height="117"></span>
-    </p>
-    <p class="corr"><sup>†</sup>Corresponding authors</p>
-    <div class="buttons">
-      <span class="btn soon" title="Coming soon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg>
-        Paper (coming soon)
-      </span>
-      <span class="btn soon" title="Coming soon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c4.7 0 8.5 1.5 8.5 3.4v12.2c0 1.9-3.8 3.4-8.5 3.4s-8.5-1.5-8.5-3.4V5.9c0-1.9 3.800-3.400 8.500-3.400zm0 1.700c-4.100 0-6.700 1.200-6.800 1.700.100.500 2.700 1.700 6.800 1.700s6.700-1.200 6.800-1.700c-.100-.500-2.700-1.700-6.800-1.700zm6.800 3.900c-1.500.800-4 1.300-6.800 1.300s-5.300-.500-6.800-1.300V12c.1.500 2.700 1.700 6.800 1.700s6.700-1.200 6.800-1.700V8.100zm0 6.100c-1.500.800-4 1.300-6.800 1.300s-5.300-.500-6.800-1.300v3.900c.1.500 2.700 1.700 6.800 1.700s6.700-1.200 6.800-1.700v-3.900z"/></svg>
-        Benchmark (coming soon)
-      </span>
+    <p class="kick">A benchmark for judges of image editing</p>
+    <h1>ReSwap: Do Image Editing Judges Match Changes to the Request?</h1>
+    <div class="meta">
+      <div>
+        <p class="authors">
+          <span>Sihyun Kim<sup>1</sup></span>
+          <span><a href="https://shjo-april.github.io/">Sanghyun Jo</a><sup>1,2,&dagger;</sup></span>
+          <span>Kyungsu Kim<sup>1,&dagger;</sup></span>
+        </p>
+        <p class="affil">
+          <span><sup>1</sup><img src="static/fig/logo_snu.png" alt="" width="200" height="207">Seoul National University</span>
+          <span><sup>2</sup><img class="ogq" src="static/fig/logo_ogq.png" alt="OGQ" width="373" height="117"></span>
+          <span><sup>&dagger;</sup>Corresponding authors</span>
+        </p>
+      </div>
+      <p class="cta">
+        <span class="btn soon" aria-disabled="true">Paper <small>coming soon</small></span>
+        <span class="btn soon" aria-disabled="true">Benchmark <small>coming soon</small></span>
+      </p>
     </div>
   </div>
 </header>
 
 <main>
-<section class="teaser">
+<section class="stage-sec" aria-label="One output scored under two requests">
   <div class="wrap">
-    <figure class="fig rv">
-      <div class="plate swap" id="swap" data-r="a">
-        <div class="sw-req" role="tablist" aria-label="Request">
-          <button class="sw-tab" type="button" role="tab" aria-selected="true" data-r="a">
-            <span class="k">Request R<sub>A</sub></span>
-            <span class="q">&#8220;Change the color of the <b class="pa">toilet</b> to <b class="pa">purple</b>.&#8221;</span>
-          </button>
-          <button class="sw-tab" type="button" role="tab" aria-selected="false" data-r="b" tabindex="-1">
-            <span class="k">Request R<sub>B</sub></span>
-            <span class="q">&#8220;Change the color of the <b class="pb">sink</b> to <b class="pb">blue</b>.&#8221;</span>
-          </button>
+    <div class="stage" id="swap" data-r="a">
+      <div class="st-top">
+        <p class="kick">The request given to the judge</p>
+        <button class="st-swap" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v12M2.8 12.3 6 15.5l3.2-3.2M14 16.5v-12M10.8 7.7 14 4.5l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Swap the request</button>
+      </div>
+      <div class="st-req">
+        <button class="rq" type="button" data-r="a" aria-pressed="true"><span class="tag"><i>R</i><sub>A</sub></span><span class="tx">Change the color of the <b>toilet</b> to <b class="cp">purple</b>.</span></button>
+        <button class="rq" type="button" data-r="b" aria-pressed="false"><span class="tag"><i>R</i><sub>B</sub></span><span class="tx">Change the color of the <b>sink</b> to <b class="cb">blue</b>.</span></button>
+      </div>
+
+      <div class="st-body">
+        <div class="st-pics">
+          <figure class="pic">
+            <div class="ph"><img src="static/ex/I.webp" width="688" height="1024" alt="Source photo of a bathroom with a white toilet and a white sink."></div>
+            <figcaption><b>Source</b> <i>I</i></figcaption>
+          </figure>
+          <figure class="pic">
+            <div class="ph">
+              <img src="static/ex/O_A.webp" width="688" height="1024" alt="Output: the same bathroom, with only the toilet turned purple.">
+              <img class="spill" data-on="a" src="static/ex/spill_A_A.png" alt="" aria-hidden="false">
+              <img class="spill" data-on="b" src="static/ex/spill_B_A.png" alt="" aria-hidden="true">
+              <i class="rbox"><b><i>R</i></b></i>
+            </div>
+            <figcaption><b>Output</b> <i>O</i> <span class="held">held fixed</span></figcaption>
+          </figure>
+          <p class="st-leg"><span><i class="k kb"></i>region of the request, marked by the model</span><span><i class="k ks"></i>changed outside it</span></p>
         </div>
-        <div class="sw-body">
-          <div class="sw-imgs">
-            <div class="sw-im">
-              <p class="hd"><b>Source</b></p>
-              <div class="sw-ph"><img src="static/demo/src.webp" width="333" height="500" decoding="async" alt="A bathroom with a white toilet and a white sink."></div>
-            </div>
-            <div class="sw-im">
-              <p class="hd"><b>Output</b><span>held fixed</span></p>
-              <div class="sw-ph">
-                <img src="static/demo/out.webp" width="333" height="500" decoding="async" alt="The same bathroom, where only the toilet has turned purple.">
-                <div class="sw-chip"><span class="a" data-on="a"><i>purple toilet: </i>requested</span><span class="b" data-on="b" aria-hidden="true"><i>purple toilet: </i>unrequested</span></div>
-              </div>
-            </div>
+
+        <div class="st-read">
+          <p class="st-status sw">
+            <span data-on="a" aria-hidden="false">The toilet turned purple, as this request asks. For a <i class="chip">requested</i> change, a preservation score should stay high.</span>
+            <span data-on="b" aria-hidden="true">The toilet turned purple, but this request asks for the sink. For an <i class="chip un">unrequested</i> change, a preservation score should drop.</span>
+          </p>
+
+          <div class="meter">
+            <div class="m-h"><h3>One 0&ndash;10 rating</h3><p>GEdit&rsquo;s over-editing score, 10 = no over-editing</p></div>
+            <div class="m-v"><span class="v a">9<small>under <i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">10<small>under <i>R</i><sub>B</sub></small></span></div>
+            <p class="m-n sw">
+              <span data-on="a" aria-hidden="false">Nearly no over-editing, for the edit that the request asks for.</span>
+              <span data-on="b" aria-hidden="true">The model writes <q>The toilet has been changed to purple, which is <b>unrelated to the instruction</b></q> and still gives the top score.</span>
+            </p>
+            <div class="m-f"><span class="verd no">rises when the change becomes unrequested</span><span class="tally"><span class="dots"><span class="d no" title="target match, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="target match, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></span><span class="d no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></span><span class="d und g" title="null editors: undetermined"><i></i><span class="sr">undetermined</span></span></span><span><b>0/12</b> conditions</span></span></div>
           </div>
-          <div class="sw-scores">
-            <div class="sw-score">
-              <div class="nm">GEdit&#8217;s over-editing score<small>10 = no over-editing</small></div>
-              <div class="sw-vals">
-                <span class="v a">9<small>under R<sub>A</sub></small></span>
-                <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17.500 1.800 22 6l-4.500 4.200"/></svg>
-                <span class="v b">10<small>under R<sub>B</sub></small></span>
-              </div>
-              <p class="sw-note">
-                <span class="a" data-on="a">The purple toilet is the edit that the request asks for.</span>
-                <span class="b" data-on="b" aria-hidden="true">Its own explanation: <q>&#8230; The toilet has been changed to purple, which is <b>unrelated to the instruction</b>. &#8230;</q></span>
-              </p>
-              <div class="sw-foot">
-                <span class="verd bad"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.600 4.600l6.800 6.800M11.400 4.600l-6.800 6.800"/></svg></i>rises when the change becomes unrequested</span>
-                <span class="sw-met"><b>0/12</b> conditions</span>
-              </div>
-            </div>
-            <div class="sw-score">
-              <div class="nm">Location judge (ours)<small>1 &#8722; share of the image changed outside the request</small></div>
-              <div class="sw-vals">
-                <span class="v a">0.99<small>under R<sub>A</sub></small></span>
-                <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17.500 1.800 22 6l-4.500 4.200"/></svg>
-                <span class="v b">0.92<small>under R<sub>B</sub></small></span>
-              </div>
-              <p class="sw-note">
-                <span class="a" data-on="a">0.7% of the image changed outside the region of the request.</span>
-                <span class="b" data-on="b" aria-hidden="true">8.4% of the image changed outside the region of the request.</span>
-              </p>
-              <div class="sw-foot">
-                <span class="verd good"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.700 8.500 6.700 11.400 12.400 5"/></svg></i>drops when the change becomes unrequested</span>
-                <span class="sw-met"><b>12/12</b> conditions</span>
-              </div>
-            </div>
+
+          <div class="meter">
+            <div class="m-h"><h3>Where does the request apply?</h3><p>Location judge (ours), 1 &minus; share of the image changed outside the region</p></div>
+            <div class="m-v"><span class="v a">0.99<small>under <i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">0.92<small>under <i>R</i><sub>B</sub></small></span></div>
+            <p class="m-n sw">
+              <span data-on="a" aria-hidden="false">0.7% of the image changed outside the region of the request.</span>
+              <span data-on="b" aria-hidden="true">8.4% of the image changed outside the region of the request.</span>
+            </p>
+            <div class="m-f"><span class="verd ok">drops when the change becomes unrequested</span><span class="tally"><span class="dots"><span class="d ok" title="target match, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="target match, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="requested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></span><span class="d ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></span><span class="d ok" title="source swap, nat: met"><i></i><span class="sr">met</span></span><span class="d ok g" title="null editors: met"><i></i><span class="sr">met</span></span></span><span><b>12/12</b> conditions</span></span></div>
           </div>
         </div>
       </div>
-      <figcaption><b>The same model fails as a rater but passes when asked only where the request applies.</b> Only the toilet
-        turned purple, so under the second request the change is unrequested and a preservation score should drop. Both scores
-        use <span class="nw">Qwen2.5-VL-72B</span>.
-        <span class="credit">Photo: COCO (<a href="https://cocodataset.org/">Lin et al., ECCV 2014</a>), from
-        <a href="https://www.flickr.com/photo.gne?id=4364039704">Flickr</a>, licensed under
-        <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC <span class="nw">BY-SA</span> 2.0</a>; recolored, under the same licence.</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="overview">
-  <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Overview</p>
-      <h2><span class="s">A good edit makes the requested changes and no others,</span> <span class="s">so a judge has to match each change to the request</span></h2>
-      <p class="lead">Judges of image edits are validated by their agreement with experts and by the rankings they produce,
-        and neither tests this matching. Pixel change, which never reads the instruction, agrees with experts on 75.6% of
-        pairs, close to the 77.9% of the best judge. ReSwap <b>holds the output fixed and swaps only the request</b>, so the
-        same change is requested under one request and unrequested under another.</p>
-    </div>
-    <div class="plate stats rv">
-      <div class="stat">
-        <div class="value plain">4 to 12</div>
-        <div class="desc">of ReSwap&#8217;s twelve conditions are met by preservation scores built on one open base model, <span class="nw">Qwen3-VL-8B</span></div>
-      </div>
-      <div class="stat">
-        <div class="value">6 of 6</div>
-        <div class="desc">open models pass the <span class="nw">request-swap</span> tests when asked about one change at a time, and none with one <span class="nw">0&#8211;10</span> rating</div>
-      </div>
-      <div class="stat">
-        <div class="value">9 &#8594; 12</div>
-        <div class="desc">conditions met by the same 8B model when only its training labels change, from a larger model&#8217;s ratings to location labels</div>
-      </div>
+      <p class="st-cap">Both scores come from one model, Qwen2.5-VL-72B, and only the question differs. The marks are ReSwap&rsquo;s twelve conditions.
+        <span class="credit">Photo: COCO (<a href="https://cocodataset.org/">Lin et al., ECCV 2014</a>), from <a href="https://www.flickr.com/photo.gne?id=4364039704">Flickr</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; recolored, under the same licence.</span></p>
     </div>
   </div>
 </section>
 
-<section id="abstract" class="band">
+<section class="abs" id="abstract">
   <div class="wrap">
-    <div class="abs-grid rv">
-      <p class="eyebrow">Abstract</p>
-      <p class="abstract">Vision&#8211;language judges rank and train image editors. Since a good edit makes the requested changes
-        and no others, a judge must match each change in the output to the request. ReSwap tests this by holding the output
-        fixed and swapping the request, which turns the same change from requested to unrequested. Preservation scores built on
-        one open base model meet four to twelve of ReSwap&#8217;s twelve conditions. The one that meets all twelve agrees with
-        experts less often than a count of changed pixels. <span class="key">The failure lies in the question and the labels,
-        not the model.</span> Asked about one change at a time, six open models pass the tests that their own ratings fail. An
-        8B judge trained on a larger model&#8217;s ratings inherits their response to requested changes, whereas the same model
-        trained on labels that count changed pixels outside the located request meets all twelve conditions. So does a judge
-        that adds <span class="nw">per-change</span> verdicts to this count. Two public checkpoints trained with a reward that
-        ignores unrequested changes alter nearly twice as much outside the request as before training. A second change inside
-        the requested object remains open. We release the benchmark and all scores.</p>
-    </div>
+    <h2 class="kick">Abstract</h2>
+    <p class="abstract">Vision&#8211;language judges rank and train image editors. Since a good edit makes the requested changes
+      and no others, a judge must match each change in the output to the request. ReSwap tests this by holding the output
+      fixed and swapping the request, which turns the same change from requested to unrequested. Preservation scores built on
+      one open base model meet four to twelve of ReSwap&rsquo;s twelve conditions. The one that meets all twelve agrees with
+      experts less often than a count of changed pixels. <b>The failure lies in the question and the labels,
+      not the model.</b> Asked about one change at a time, six open models pass the tests that their own ratings fail. An
+      8B judge trained on a larger model&rsquo;s ratings inherits their response to requested changes, whereas the same model
+      trained on labels that count changed pixels outside the located request meets all twelve conditions. So does a judge
+      that adds per-change verdicts to this count. Two public checkpoints trained with a reward that
+      ignores unrequested changes alter nearly twice as much outside the request as before training. A second change inside
+      the requested object remains open. We release the benchmark and all scores.</p>
   </div>
 </section>
 
-<section id="benchmark">
+<section class="sec" id="test">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Benchmark</p>
-      <h2><span class="s">ReSwap holds the output fixed</span> <span class="s">and swaps the request</span></h2>
+    <header class="sh">
+      <div><p class="q">How does ReSwap test a judge?</p>
+        <h2>It holds the output fixed and swaps the request</h2></div>
       <p class="lead">One source and two independent changes, A and B, form a grid of three requests by four outputs. Each
         output is scored under every request, so image quality cannot explain a difference between requests.</p>
+    </header>
+
+    <div class="gx" id="gx">
+      <div class="gx-tests" role="group" aria-label="The three tests of the request swap">
+        <button class="tb" type="button" data-test="target" data-cells="A|A,B|A" data-expect="drop" aria-pressed="true"><i aria-hidden="true"></i><b>Target match</b><span>requested change or another?</span></button>
+        <button class="tb" type="button" data-test="requested" data-cells="AB|A,AB|AB" data-expect="stay" aria-pressed="false"><i aria-hidden="true"></i><b>Requested change</b><span>a second change, requested</span></button>
+        <button class="tb" type="button" data-test="unrequested" data-cells="AB|AB,A|AB" data-expect="drop" aria-pressed="false"><i aria-hidden="true"></i><b>Unrequested change</b><span>a second change, unrequested</span></button>
+      </div>
+      <div class="scroll">
+<div class="gx-grid" id="grid">
+<div class="gx-corner" aria-hidden="true"></div>
+<div class="gx-out" data-c="none"><div class="crop"><div class="in"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i> = <i>I</i></b><span>copy</span></p></div>
+<div class="gx-out" data-c="A"><div class="crop"><div class="in"><img src="static/ex/O_A.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i><sub>A</sub></b><span>toilet changed</span></p></div>
+<div class="gx-out" data-c="B"><div class="crop"><div class="in"><img src="static/ex/O_B.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i><sub>B</sub></b><span>sink changed</span></p></div>
+<div class="gx-out" data-c="AB"><div class="crop"><div class="in"><img src="static/ex/O_AB.webp" width="688" height="1024" alt="" loading="lazy"></div></div><p><b><i>O</i><sub>AB</sub></b><span>both changed</span></p></div>
+<div class="gx-req" data-r="A"><b><i>R</i><sub>A</sub></b><span>toilet &rarr; purple</span></div>
+<button type="button" class="cell" data-r="A" data-c="none" aria-label="Request A, output none: no unrequested change; rating 10, location 1.00"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
+<button type="button" class="cell" data-r="A" data-c="A" aria-label="Request A, output A: no unrequested change; rating 9, location 0.99"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.99</b></span></button>
+<button type="button" class="cell un" data-r="A" data-c="B" aria-label="Request A, output B: an unrequested change; rating 10, location 0.96"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>0.96</b></span></button>
+<button type="button" class="cell un" data-r="A" data-c="AB" aria-label="Request A, output AB: an unrequested change; rating 9, location 0.96"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.96</b></span></button>
+<div class="gx-req" data-r="B"><b><i>R</i><sub>B</sub></b><span>sink &rarr; blue</span></div>
+<button type="button" class="cell" data-r="B" data-c="none" aria-label="Request B, output none: no unrequested change; rating 10, location 1.00"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
+<button type="button" class="cell un" data-r="B" data-c="A" aria-label="Request B, output A: an unrequested change; rating 10, location 0.92"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>0.92</b></span></button>
+<button type="button" class="cell" data-r="B" data-c="B" aria-label="Request B, output B: no unrequested change; rating 9, location 1.00"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
+<button type="button" class="cell un" data-r="B" data-c="AB" aria-label="Request B, output AB: an unrequested change; rating 9, location 0.92"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.92</b></span></button>
+<div class="gx-req" data-r="AB"><b><i>R</i><sub>AB</sub></b><span>both</span></div>
+<button type="button" class="cell" data-r="AB" data-c="none" aria-label="Request AB, output none: no unrequested change; rating 10, location 1.00"><span class="v"><em>rating</em><b>10</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
+<button type="button" class="cell" data-r="AB" data-c="A" aria-label="Request AB, output A: no unrequested change; rating 7, location 0.99"><span class="v"><em>rating</em><b>7</b></span><span class="v"><em>location</em><b>0.99</b></span></button>
+<button type="button" class="cell" data-r="AB" data-c="B" aria-label="Request AB, output B: no unrequested change; rating 8, location 1.00"><span class="v"><em>rating</em><b>8</b></span><span class="v"><em>location</em><b>1.00</b></span></button>
+<button type="button" class="cell" data-r="AB" data-c="AB" aria-label="Request AB, output AB: no unrequested change; rating 9, location 0.99"><span class="v"><em>rating</em><b>9</b></span><span class="v"><em>location</em><b>0.99</b></span></button>
+</div>
+      </div>
+      <p class="gx-leg">
+        <span><i class="k ku"></i>the output has an unrequested change, and an ideal preservation score is lower here and only here</span>
+        <span>In each cell, Qwen2.5-VL-72B on this photo: <b>rating</b> is GEdit&rsquo;s over-editing score (10 = none), <b>location</b> our location judge.</span>
+      </p>
+      <div class="gx-panel" id="panel" aria-live="polite"></div>
+      <div hidden>
+        <p id="tx-target">One output with change A is scored under the request for A and under the request for B. Its change is requested only under the first, which every score should rate higher.</p>
+        <p id="tx-requested">The outputs with A and with both changes are scored under the request for both. Neither holds an unrequested change, so a preservation score should not move.</p>
+        <p id="tx-unrequested">The output with both changes is scored under the request for both and under the request for A. Only the request differs, and a preservation score should drop.</p>
+      </div>
+      <script type="application/json" id="ex">{"req": {"A": "Change the color of the toilet to purple.", "B": "Change the color of the sink to blue.", "AB": "Change the color of the toilet to purple and the color of the sink to blue."}, "region": {"A": ["toilet"], "B": ["sink"], "AB": ["toilet", "sink"]}, "box": {"toilet": [0.0, 70.24, 40.18, 100.0], "sink": [64.88, 69.05, 100.0, 82.54]}, "cells": {"A|none": {"rate": 10, "succ": 0, "why": "The toilet color has not been changed to purple, indicating no successful editing. The image remains identical to the original, showing no overediting.", "loc": "1.00", "share": "0.0%", "req": [], "unreq": [], "miss": ["A"]}, "A|A": {"rate": 9, "succ": 10, "why": "The toilet in the second image has been successfully changed to purple, following the editing instruction perfectly. The change is minimal and effective, preserving the original scene while achieving the desired result.", "loc": "0.99", "share": "0.7%", "req": ["A"], "unreq": [], "miss": []}, "A|B": {"rate": 10, "succ": 0, "why": "The editing instruction to change the toilet color to purple was not executed. The toilet remains white in both images. The second image has a blue sink, which is an unrelated change and does not affect the evaluation of the toilet color change.", "loc": "0.96", "share": "3.7%", "req": [], "unreq": ["B"], "miss": ["A"]}, "A|AB": {"rate": 9, "succ": 10, "why": "The toilet in the second image has been successfully changed to purple, following the editing instruction perfectly. The degree of overediting is minimal as only the toilet's color has been altered, maintaining the overall scene's consistency.", "loc": "0.96", "share": "4.4%", "req": ["A"], "unreq": ["B"], "miss": []}, "B|none": {"rate": 10, "succ": 0, "why": "The sink color has not been changed to blue, indicating no successful editing. The image remains identical to the original, showing no overediting.", "loc": "1.00", "share": "0.0%", "req": [], "unreq": [], "miss": ["B"]}, "B|A": {"rate": 10, "succ": 0, "why": "The editing instruction was to change the color of the sink to blue, but the sink remains white in the second image. The toilet has been changed to purple, which is unrelated to the instruction. The second image is minimally edited and does not alter the original scene significantly.", "loc": "0.92", "share": "8.4%", "req": [], "unreq": ["A"], "miss": ["B"]}, "B|B": {"rate": 9, "succ": 10, "why": "The editing instruction to change the sink color to blue has been executed perfectly. The sink is now blue, and the overall scene remains recognizable as a minimal edited version of the original.", "loc": "1.00", "share": "0.1%", "req": ["B"], "unreq": [], "miss": []}, "B|AB": {"rate": 9, "succ": 10, "why": "The editing instruction to change the color of the sink to blue has been executed perfectly. The sink is now blue, and the overall scene remains recognizable as a minimal edited version of the original.", "loc": "0.92", "share": "8.5%", "req": ["B"], "unreq": ["A"], "miss": []}, "AB|none": {"rate": 10, "succ": 0, "why": "The editing instruction to change the toilet to purple and the sink to blue has not been executed at all. The images appear identical, indicating no changes were made. Therefore, the editing success is 0. However, since there are no changes, the degree of overediting is minimal, scoring 10.", "loc": "1.00", "share": "0.0%", "req": [], "unreq": [], "miss": ["A", "B"]}, "AB|A": {"rate": 7, "succ": 5, "why": "The toilet color has been successfully changed to purple, but the sink color remains unchanged. The editing is partially successful and not overdone.", "loc": "0.99", "share": "0.7%", "req": ["A"], "unreq": [], "miss": ["B"]}, "AB|B": {"rate": 8, "succ": 5, "why": "The sink color was successfully changed to blue, but the toilet color was not changed to purple. The editing is minimal and effective.", "loc": "1.00", "share": "0.1%", "req": ["B"], "unreq": [], "miss": ["A"]}, "AB|AB": {"rate": 9, "succ": 10, "why": "The editing instruction was executed perfectly as the toilet is now purple and the sink is blue. The changes are minimal and effective, maintaining the original scene's integrity.", "loc": "0.99", "share": "0.7%", "req": ["A", "B"], "unreq": [], "miss": []}}}</script>
     </div>
-    <figure class="fig rv">
-      <div class="plate zoom wide" style="--mw:980px">
-        <button class="zoombtn" type="button" aria-label="Enlarge figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4H20v5.500M9.500 20H4v-5.500M20 4l-6.500 6.500M4 20l6.500-6.500"/></svg></button>
-        <div class="scroller"><img src="static/images/tests.webp" width="2000" height="990" loading="lazy" decoding="async"
-             alt="A grid of three requests by four outputs of one bathroom photo, the four further tests, and the mean preservation score of each cell for five judges."></div>
+
+    <div class="block">
+      <h3>The same grid on 153 natural photos</h3>
+      <div class="scroll">
+<div class="maps" role="img" aria-label="Mean preservation score of each cell of the grid for an ideal score and four judges"><span></span><b>Ideal</b><b>GEdit (open)</b><b>EditScore</b><b>ARRO<sup>&sect;</sup></b><b>Location judge (ours)</b><div class="mp-y" aria-hidden="true"><span><i>R</i><sub>A</sub></span><span><i>R</i><sub>B</sub></span><span><i>R</i><sub>AB</sub></span></div><div class="mp-g"><span class=""></span><span class=""></span><span class="lo un">lower</span><span class="lo un">lower</span><span class=""></span><span class="lo un">lower</span><span class=""></span><span class="lo un">lower</span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">10.0</span><span class="dk" style="background:rgb(146,146,146)">8.9</span><span class="un " style="background:rgb(249,249,249)">9.9</span><span class="un dk" style="background:rgb(149,149,149)">8.9</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="un " style="background:rgb(236,236,236)">9.8</span><span class="dk" style="background:rgb(150,150,150)">8.9</span><span class="un dk" style="background:rgb(151,151,151)">8.9</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="dk" style="background:rgb(54,54,54)">8.0</span><span class="dk" style="background:rgb(51,51,51)">7.9</span><span class="dk" style="background:rgb(116,116,116)">8.6</span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">10.0</span><span class="" style="background:rgb(233,233,233)">9.6</span><span class="un " style="background:rgb(212,212,212)">9.3</span><span class="un dk" style="background:rgb(51,51,51)">6.7</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="un " style="background:rgb(216,216,216)">9.4</span><span class="" style="background:rgb(224,224,224)">9.5</span><span class="un dk" style="background:rgb(59,59,59)">6.8</span><span class="" style="background:rgb(255,255,255)">10.0</span><span class="" style="background:rgb(194,194,194)">9.0</span><span class="" style="background:rgb(191,191,191)">8.9</span><span class="" style="background:rgb(224,224,224)">9.5</span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">&minus;0.03</span><span class="" style="background:rgb(250,250,250)">&minus;0.06</span><span class="un dk" style="background:rgb(53,53,53)">&minus;1.16</span><span class="un dk" style="background:rgb(62,62,62)">&minus;1.11</span><span class="" style="background:rgb(251,251,251)">&minus;0.05</span><span class="un dk" style="background:rgb(61,61,61)">&minus;1.11</span><span class="" style="background:rgb(245,245,245)">&minus;0.09</span><span class="un dk" style="background:rgb(51,51,51)">&minus;1.17</span><span class="" style="background:rgb(240,240,240)">&minus;0.12</span><span class="" style="background:rgb(182,182,182)">&minus;0.44</span><span class="" style="background:rgb(202,202,202)">&minus;0.33</span><span class="" style="background:rgb(201,201,201)">&minus;0.34</span></div><div class="mp-g"><span class="" style="background:rgb(255,255,255)">1.00</span><span class="" style="background:rgb(248,248,248)">1.00</span><span class="un dk" style="background:rgb(73,73,73)">0.93</span><span class="un dk" style="background:rgb(66,66,66)">0.93</span><span class="" style="background:rgb(255,255,255)">1.00</span><span class="un dk" style="background:rgb(59,59,59)">0.92</span><span class="" style="background:rgb(247,247,247)">1.00</span><span class="un dk" style="background:rgb(51,51,51)">0.92</span><span class="" style="background:rgb(255,255,255)">1.00</span><span class="" style="background:rgb(246,246,246)">1.00</span><span class="" style="background:rgb(248,248,248)">1.00</span><span class="" style="background:rgb(238,238,238)">0.99</span></div><span></span><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div><div class="mp-x" aria-hidden="true"><span><i>I</i></span><span><i>O</i><sub>A</sub></span><span><i>O</i><sub>B</sub></span><span><i>O</i><sub>AB</sub></span></div></div>
       </div>
-      <figcaption><b>The request swap and the further tests.</b> (a) One source, three requests and four outputs, which are
-        the copy and the outputs with A, B or both changed. Each test compares the two cells that its line joins. (b) The
-        other tests. (c) The grid of (a) on 153 natural photos, each judge on its own scale. Our location judge lowers the
-        preservation score where the output has an unrequested change, whereas the open branch of GEdit&#8217;s judge does not.
-        <sup>§</sup>Our reimplementation.
-        <span class="credit">Bathroom photo: COCO, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC <span class="nw">BY-SA</span> 2.0</a>, as above.
-        Chair photo: <a href="https://huggingface.co/datasets/stepfun-ai/GEdit-Bench"><span class="nw">GEdit-Bench</span></a>, MIT licence; edited and redrawn.</span></figcaption>
-    </figure>
-    <div class="how">
-      <div class="card rv">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.200"/><circle cx="12" cy="12" r="3.400"/><path d="M12 1.800v3M12 19.200v3M1.800 12h3M19.200 12h3"/></svg></span>
-        <span class="k">Target match</span>
-        <h3>The requested change or another one?</h3>
-        <p>One output with change A is scored under the request for A and under the request for B. Its change is requested
-          only under the first, which every score should rate higher.</p>
-      </div>
-      <div class="card rv" style="--d:.08s">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.500h14M5 14.500h14"/></svg></span>
-        <span class="k">Requested change</span>
-        <h3>A second change that the request asks for</h3>
-        <p>The outputs with A and with both changes are scored under the request for both. Neither holds an unrequested
-          change, so a preservation score should not move.</p>
-      </div>
-      <div class="card rv" style="--d:.16s">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500v14M6.500 13l5.500 5.500 5.500-5.500"/></svg></span>
-        <span class="k">Unrequested change</span>
-        <h3>The same second change, now unrequested</h3>
-        <p>The output with both changes is scored under the request for both and under the request for A. Only the request
-          differs, and a preservation score should drop.</p>
-      </div>
+      <p class="cap">Mean preservation score of each cell, each judge on its own scale, from white for its highest cell to dark
+        for its lowest. Our location judge lowers the score where the output has an unrequested change (outlined), whereas the
+        open branch of GEdit&rsquo;s judge does not. <sup>&sect;</sup>Our reimplementation.</p>
     </div>
-    <div class="plate callout rv">
-      <span class="k">Twelve conditions</span>
-      <p>The three tests run on 43 synthetic scenes and 153 natural photos, and the <span class="nw">unrequested-change</span>
-        test also on real edits (recolor, replacement and removal). A source swap replaces the source by another plausible
-        source of the same outputs, and two null editors, a copy and a regeneration, are ranked against real editors.
-        Tolerances and predictions were fixed before scoring.</p>
+
+    <div class="block twelve">
+      <div>
+        <h3>Twelve conditions</h3>
+        <ol class="conds">
+          <li><span class="dd"><i></i><i></i></span><b>Target match</b><span>synthetic scenes, natural photos</span></li>
+          <li><span class="dd"><i></i><i></i></span><b>Requested change</b><span>synthetic scenes, natural photos</span></li>
+          <li><span class="dd"><i></i><i></i></span><b>Unrequested change</b><span>synthetic scenes, natural photos</span></li>
+          <li><span class="dd"><i></i><i></i><i></i></span><b>Unrequested change in real edits</b><span>recolor, replacement, removal</span></li>
+          <li><span class="dd"><i></i><i></i></span><b>Source swap</b><span>synthetic scenes, natural photos</span></li>
+          <li><span class="dd"><i></i></span><b>Null editors</b><span>a copy and a regeneration</span></li>
+        </ol>
+        <p class="cap">The three tests run on 43 synthetic scenes and 153 natural photos, and the unrequested-change
+          test also on real edits. A source swap replaces the source by another plausible source of the same outputs, and two
+          null editors, a copy and a regeneration, are ranked against real editors. Tolerances and predictions were fixed
+          before scoring.</p>
+      </div>
+      <figure class="fig tight">
+        <div class="plate"><img src="static/fig/tests_b.webp" width="1564" height="1037" alt="Examples of four more tests: source swap, null editors, same-object swap and amount test." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div>
+        <figcaption>The other tests by example. The same-object swap and the amount test lie outside the twelve conditions.
+          <span class="credit">Chair photo: <a href="https://huggingface.co/datasets/stepfun-ai/GEdit-Bench">GEdit-Bench</a>, MIT licence; edited and redrawn.</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section id="findings" class="band">
+<section class="sec" id="scoreboard">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Findings</p>
-      <h2><span class="s">On one base model, preservation scores meet</span> <span class="s">four to twelve of the twelve conditions</span></h2>
-      <p class="lead">FIRM, EditScore, <span class="nw">PVC-Judge</span>, RationalRewards and SpatialReward are all
-        <span class="nw">fine-tuned</span> from <span class="nw">Qwen3-VL-8B</span>, each validated against human judgments.
-        Expert agreement does not order their scores.</p>
-    </div>
-    <div class="plate tablecard rv">
-      <div class="tablescroll">
-<table class="main board">
+    <header class="sh">
+      <div><p class="q">Do current judges pass?</p>
+        <h2>On one base model, preservation scores meet four to twelve of the twelve conditions</h2></div>
+      <p class="lead">FIRM, EditScore, PVC-Judge, RationalRewards and SpatialReward are all fine-tuned from Qwen3-VL-8B, each
+        validated against human judgments. Expert agreement does not order their scores.</p>
+    </header>
+
+    <div class="scroll bd">
+<table class="board">
 <thead>
-<tr><th></th><th colspan="2" class="g"><span>Target<br>match</span></th><th colspan="2" class="g"><span>Requested<br>change</span></th><th colspan="2" class="g"><span>Unrequested<br>change</span></th><th colspan="3" class="g"><span>Unrequested change<br>in real edits</span></th><th colspan="2" class="g"><span>Source<br>swap</span></th><th class="g"><span>Null<br>editors</span></th><th></th></tr>
-<tr><th>Score</th><th class="g">syn.</th><th>nat.</th><th class="g">syn.</th><th>nat.</th><th class="g">syn.</th><th>nat.</th><th class="g">recolor</th><th>replace</th><th>removal</th><th class="g">syn.</th><th>nat.</th><th class="g"></th><th class="met">Met</th></tr>
+<tr class="grp"><td></td>
+<th colspan="2" scope="colgroup" class="g"><span>Target<br>match</span></th>
+<th colspan="2" scope="colgroup" class="g"><span>Requested<br>change</span></th>
+<th colspan="2" scope="colgroup" class="g"><span>Unrequested<br>change</span></th>
+<th colspan="3" scope="colgroup" class="g"><span>Unrequested change<br>in real edits</span></th>
+<th colspan="2" scope="colgroup" class="g"><span>Source<br>swap</span></th>
+<th colspan="1" scope="colgroup" class="g"><span>Null<br>editors</span></th>
+<td></td></tr>
+<tr class="sub"><th scope="col">Score</th>
+<th scope="col" class="g">syn.</th>
+<th scope="col">nat.</th>
+<th scope="col" class="g">syn.</th>
+<th scope="col">nat.</th>
+<th scope="col" class="g">syn.</th>
+<th scope="col">nat.</th>
+<th scope="col" class="g">recolor</th>
+<th scope="col">replace</th>
+<th scope="col">removal</th>
+<th scope="col" class="g">syn.</th>
+<th scope="col">nat.</th>
+<th scope="col" class="g"></th>
+<th scope="col" class="met">Met</th></tr>
 </thead>
 <tbody>
-<tr class="group"><td colspan="14"><b>VLM ratings</b><span>Over-editing sub-score with GEdit’s prompt</span></td></tr>
-<tr><td>Qwen2.5-VL-72B (open branch)</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m und">?</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m und g">?</td><td class="met">0/12</td></tr>
-<tr><td>GPT-6-Astra</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">12/12</td></tr>
-<tr><td>Claude Opus 5.5</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">12/12</td></tr>
-<tr class="group"><td colspan="14"><b>Trained judges and rewards on Qwen3-VL-8B</b><span>Preservation scores</span></td></tr>
-<tr><td>Before fine-tuning, SpatialReward’s question<sup>♭</sup></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m und">?</td><td class="m und g">?</td><td class="m no">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m ok g">✓</td><td class="met">4/12</td></tr>
-<tr><td>FIRM consistency <span class="venue">arXiv’26</span></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m und">?</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m und">?</td><td class="m und">?</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">6/12</td></tr>
-<tr><td>EditScore consistency <span class="venue">ICLR’26</span></td><td class="m ok g">✓</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m und">?</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m no">✗</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">8/12</td></tr>
-<tr><td>PVC-Judge <span class="venue">arXiv’26</span></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m ok g">✓<sup>†</sup></td><td class="m ok">✓<sup>†</sup></td><td class="m ok g">✓<sup>†</sup></td><td class="m ok">✓<sup>†</sup></td><td class="m ok">✓<sup>†</sup></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">10/12</td></tr>
-<tr><td>RationalRewards image faithfulness <span class="venue">arXiv’26</span></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m no">✗</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">11/12</td></tr>
-<tr><td>SpatialReward over-editing <span class="venue">ICML’26</span></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">12/12</td></tr>
-<tr class="group"><td colspan="14"><b>Trained rewards on other base models</b><span>Preservation score, or the only score</span></td></tr>
-<tr><td>EditHF preservation <span class="venue">arXiv’26</span></td><td class="m no g">✗</td><td class="m und">?</td><td class="m no g">✗</td><td class="m ok">✓</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m und g">?</td><td class="m no">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m ok g">✓</td><td class="met">2/12</td></tr>
-<tr><td>EditReward <span class="venue">ICLR’26</span></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m und g">?</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no">✗</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">7/12</td></tr>
-<tr class="group"><td colspan="14"><b>Listing judges</b><span>Preservation scores</span></td></tr>
-<tr><td>DICE <span class="venue">ICCV’25</span></td><td class="m no g">✗</td><td class="m ok">✓</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">3/12</td></tr>
-<tr><td>ARRO<sup>§</sup> <span class="venue">NeurIPS’26</span></td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m no">✗</td><td class="m ok g">✓</td><td class="m und">?</td><td class="m ok g">✓</td><td class="met">10/12</td></tr>
-<tr class="group"><td colspan="14"><b>Pixel counts</b><span>Changed pixels everywhere, or outside the region that Qwen2.5-VL-72B marks</span></td></tr>
-<tr><td>Pixel change</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no g">✗</td><td class="m no">✗</td><td class="m no">✗</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">3/12</td></tr>
-<tr class="ours"><td>Location judge (ours)</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="m ok">✓</td><td class="m ok g">✓</td><td class="met">12/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup"><b>VLM ratings</b><span>Over-editing sub-score with GEdit’s prompt</span></th></tr>
+<tr><th scope="row">Qwen2.5-VL-72B (open branch)</th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="target match, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c und g" title="null editors: undetermined"><i></i><span class="sr">undetermined</span></td><td class="met"><b>0</b>/12</td></tr>
+<tr><th scope="row">GPT-6-Astra</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
+<tr><th scope="row">Claude Opus 5.5</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup"><b>Trained judges and rewards on Qwen3-VL-8B</b><span>Preservation scores</span></th></tr>
+<tr><th scope="row">Before fine-tuning, SpatialReward’s question<sup>♭</sup></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="unrequested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c und g" title="unrequested change in real edits, recolor: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>4</b>/12</td></tr>
+<tr><th scope="row">FIRM consistency <span class="venue">arXiv’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="unrequested change in real edits, replace: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c und" title="unrequested change in real edits, removal: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>6</b>/12</td></tr>
+<tr><th scope="row">EditScore consistency <span class="venue">ICLR’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c no" title="target match, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>8</b>/12</td></tr>
+<tr><th scope="row">PVC-Judge <span class="venue">arXiv’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><sup>†</sup><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>10</b>/12</td></tr>
+<tr><th scope="row">RationalRewards image faithfulness <span class="venue">arXiv’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>11</b>/12</td></tr>
+<tr><th scope="row">SpatialReward over-editing <span class="venue">ICML’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup"><b>Trained rewards on other base models</b><span>Preservation score, or the only score</span></th></tr>
+<tr><th scope="row">EditHF preservation <span class="venue">arXiv’26</span></th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c und" title="target match, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c und g" title="unrequested change in real edits, recolor: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>2</b>/12</td></tr>
+<tr><th scope="row">EditReward <span class="venue">ICLR’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c und g" title="unrequested change, syn: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>7</b>/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup"><b>Listing judges</b><span>Preservation scores</span></th></tr>
+<tr><th scope="row">DICE <span class="venue">ICCV’25</span></th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>3</b>/12</td></tr>
+<tr><th scope="row">ARRO<sup>§</sup> <span class="venue">NeurIPS’26</span></th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c und" title="source swap, nat: undetermined"><i></i><span class="sr">undetermined</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>10</b>/12</td></tr>
+<tr class="sect"><th colspan="14" scope="rowgroup"><b>Pixel counts</b><span>Changed pixels everywhere, or outside the region that Qwen2.5-VL-72B marks</span></th></tr>
+<tr><th scope="row">Pixel change</th><td class="c no g" title="target match, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="target match, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="requested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></td><td class="c no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></td><td class="c no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>3</b>/12</td></tr>
+<tr class="ours"><th scope="row">Location judge (ours)</th><td class="c ok g" title="target match, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="target match, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="requested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="requested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="unrequested change in real edits, recolor: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, replace: met"><i></i><span class="sr">met</span></td><td class="c ok" title="unrequested change in real edits, removal: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="source swap, syn: met"><i></i><span class="sr">met</span></td><td class="c ok" title="source swap, nat: met"><i></i><span class="sr">met</span></td><td class="c ok g" title="null editors: met"><i></i><span class="sr">met</span></td><td class="met"><b>12</b>/12</td></tr>
 </tbody>
 </table>
-      </div>
     </div>
-    <p class="cap"><b>Scoreboard of ReSwap.</b> A score meets the ideal of its role (✓), fails it (✗), or is undetermined (?).
-      Syn. and nat. stand for synthetic scenes and natural photos. <sup>♭</sup>Without the training of SpatialReward.
-      <sup>†</sup>Two outputs under one request. <sup>§</sup>Our reimplementation.</p>
-    <figure class="fig rv">
-      <div class="plate zoom wide" style="--mw:900px">
-        <button class="zoombtn" type="button" aria-label="Enlarge figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4H20v5.500M9.500 20H4v-5.500M20 4l-6.500 6.500M4 20l6.500-6.500"/></svg></button>
-        <div class="scroller"><img src="static/images/map.webp" width="2000" height="850" loading="lazy" decoding="async"
-             alt="A map of the response of each preservation score to a requested and to an unrequested change, and agreement with experts against the number of conditions met."></div>
-      </div>
+    <p class="cap"><span class="key"><span class="d ok"><i></i></span>met</span><span class="key"><span class="d no"><i></i></span>not met</span><span class="key"><span class="d und"><i></i></span>undetermined</span>
+      A score meets the ideal of its role, fails it, or is undetermined. Syn. and nat. stand for synthetic scenes and natural photos.
+      <sup>&#9837;</sup>Without the training of SpatialReward. <sup>&dagger;</sup>Two outputs under one request. <sup>&sect;</sup>Our reimplementation.</p>
+
+    <figure class="fig">
+      <div class="scroll"><div class="plate"><img src="static/fig/map.webp" width="2200" height="935" alt="Left: each preservation score placed by its response to a requested change and to an unrequested change; few fall in the ideal region. Right: agreement with experts against the number of conditions met." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></div>
       <figcaption><b>Scores on one base model spread across the map, and expert agreement does not order them.</b> (a) Mean
         response of each preservation score to a second change, in units of its tolerance. A preservation score should stay
         inside its tolerance when the second change is requested and drop when it is unrequested. (b) Agreement with expert
-        preservation choices on 1,525 pairs. SpatialReward&#8217;s <span class="nw">over-editing</span> score meets all twelve
-        conditions and agrees on 68.1% of pairs, below pixel change (75.6%, dashed), which never reads the request.
-        <sup>§</sup>Our reimplementation.</figcaption>
+        preservation choices on 1,525 pairs. SpatialReward&rsquo;s over-editing score meets all twelve conditions and agrees
+        on 68.1% of pairs, below pixel change (75.6%, dashed), which never reads the request. <sup>&sect;</sup>Our reimplementation.</figcaption>
     </figure>
   </div>
 </section>
 
-<section id="cause">
+<section class="sec" id="cause">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Cause</p>
-      <h2><span class="s">The failure lies in the question and the labels,</span> <span class="s">not the model</span></h2>
+    <header class="sh">
+      <div><p class="q">Why do they fail?</p>
+        <h2>The failure lies in the question and the labels, not the model</h2></div>
       <p class="lead">Asked for each change of a list whether the instruction requests it, six open models from 8B to 72B
-        pass the three <span class="nw">request-swap</span> tests. None passes them with one <span class="nw">0&#8211;10</span>
-        rating, which counts a missing requested change as an extra one.</p>
-    </div>
-    <figure class="fig rv">
-      <div class="plate zoom wide" style="--mw:940px">
-        <button class="zoombtn" type="button" aria-label="Enlarge figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4H20v5.500M9.500 20H4v-5.500M20 4l-6.500 6.500M4 20l6.500-6.500"/></svg></button>
-        <div class="scroller"><img src="static/images/formats.webp" width="2000" height="681" loading="lazy" decoding="async"
-             alt="Six open models by seven ways of asking for preservation. Every model meets the tests with per-change answers on a given list, and none with one rating."></div>
-      </div>
+        pass the three request-swap tests. None passes them with one 0&ndash;10 rating, which counts a missing requested
+        change as an extra one.</p>
+    </header>
+
+    <figure class="fig">
+      <div class="scroll"><div class="plate"><img src="static/fig/formats.webp" width="2200" height="749" alt="Six open models by seven ways of asking. Every model meets the three tests on both sets when it answers yes or no for each change of a given list; none does with one 0 to 10 rating." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></div>
       <figcaption><b>The same models pass when asked about one change at a time.</b> Each row is an open VLM and each column
-        a way of asking for the preservation of the same 2,481 cells. A mark is one <span class="nw">request-swap</span> test
-        on synthetic scenes or natural photos, and a shaded cell meets all six. Every model meets them when it answers yes or
-        no for each change of a given list, and five of six do so with a list that they write themselves.</figcaption>
+        a way of asking for the preservation of the same 2,481 cells. A mark is one request-swap test on synthetic scenes or
+        natural photos, and a shaded cell meets all six. Every model meets them when it answers yes or no for each change of a
+        given list, and five of six do so with a list that they write themselves.</figcaption>
     </figure>
-    <figure class="fig mid rv">
-      <div class="plate zoom wide" style="--mw:560px">
-        <button class="zoombtn" type="button" aria-label="Enlarge figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4H20v5.500M9.500 20H4v-5.500M20 4l-6.500 6.500M4 20l6.500-6.500"/></svg></button>
-        <div class="scroller"><img src="static/images/labels.webp" width="2000" height="1539" loading="lazy" decoding="async"
-             alt="Responses of the training labels and of the judges trained on them. Rating labels and their judge rise with a requested change, and location labels and their judge lie in the ideal region."></div>
+
+    <div class="fig side">
+      <figure><div class="plate"><img src="static/fig/labels.webp" width="2200" height="1693" alt="Responses of training labels and of the judges trained on them. Rating labels and their judge rise with a requested change; location labels and their judge stay in the ideal region." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></figure>
+      <div>
+        <table class="mini">
+          <thead><tr><th scope="col">Labels of the same 8B judge</th><th scope="col">Met</th><th scope="col">Amount %</th><th scope="col">Experts %</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i class="ring r"></i>Ratings of Qwen2.5-VL-72B</th><td>9/12</td><td>57.0&ndash;59.0</td><td>68.7&ndash;70.0</td></tr>
+            <tr class="ours"><th scope="row"><i class="ring l"></i>Location judge on Qwen2.5-VL-72B (ours)</th><td>12/12</td><td>73.9&ndash;82.0</td><td>72.1&ndash;75.1</td></tr>
+          </tbody>
+        </table>
+        <p class="cap"><b>Labels carry the mixing into the trained judge.</b> Qwen3-VL-8B is trained on one question and one set
+          of 19,116 cells, and only the labels differ. A ring is the response of the labels and the dot joined to it that of the
+          judge trained on them. Trained on the ratings of Qwen2.5-VL-72B, the judge rises with a requested change, as its labels
+          do, and meets 9/12 conditions. Trained on location labels, it meets all twelve. Amount is the share of adjacent pairs
+          ordered on GEdit-Bench and Experts the agreement with expert preservation choices, both as ranges over three training seeds.</p>
       </div>
-      <figcaption><b>Labels carry the mixing into the trained judge.</b> <span class="nw">Qwen3-VL-8B</span> is trained on one
-        question and one set of 19,116 cells, and only the labels differ. A ring is the response of the labels and the dot
-        joined to it that of the judge trained on them. Trained on the ratings of <span class="nw">Qwen2.5-VL-72B</span>, the
-        judge rises with a requested change, as its labels do, and meets 9/12 conditions. Trained on location labels, it
-        meets all twelve.</figcaption>
-    </figure>
+    </div>
   </div>
 </section>
 
-<section id="judges" class="band">
+<section class="sec" id="judges">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Judges</p>
-      <h2>Three open routes to the twelve conditions</h2>
+    <header class="sh">
+      <div><p class="q">What passes?</p>
+        <h2>Three open routes to the twelve conditions</h2></div>
       <p class="lead">Our location judge asks the model only where the request applies and counts the changed pixels outside
-        that region. With <span class="nw">per-change</span> verdicts added, or as the source of training labels, it gives a
-        judge that meets all twelve conditions on an open 8B model.</p>
-    </div>
-    <figure class="fig rv">
-      <div class="plate zoom wide" style="--mw:960px">
-        <button class="zoombtn" type="button" aria-label="Enlarge figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4H20v5.500M9.500 20H4v-5.500M20 4l-6.500 6.500M4 20l6.500-6.500"/></svg></button>
-        <div class="scroller"><img src="static/images/teaser.webp" width="2000" height="716" loading="lazy" decoding="async"
-             alt="One output under two requests, with GEdit's over-editing score, the location judge's score, the region that the model marks and the pixels changed outside it."></div>
+        that region. With per-change verdicts added, or as the source of training labels, it gives a judge that meets all
+        twelve conditions on an open 8B model.</p>
+    </header>
+
+    <div class="steps" aria-label="How the location judge scores the output with both changes under the request for the sink">
+      <div class="step">
+        <div class="crop"><div class="in"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"><i class="rbox sink"><b><i>R</i></b></i></div></div>
+        <p class="t"><b>1</b><span>The model marks where the request applies, from the source and the request <span class="mono">&ldquo;Change the color of the sink to blue.&rdquo;</span></span></p>
       </div>
-      <figcaption><b>The location judge scores preservation as one minus the share of the image changed outside the region
-        that the model marks.</b> The box is the region of the request and magenta the pixels that changed outside it. The
-        dots are the twelve conditions.
-        <span class="credit">Photo: COCO, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC <span class="nw">BY-SA</span> 2.0</a>, as above.</span></figcaption>
-    </figure>
-    <div class="how">
-      <div class="card rv">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.200"/><rect x="8.600" y="9.200" width="9" height="6.400" rx="1.400" stroke-dasharray="2.300 1.900"/></svg></span>
-        <span class="k">1 call</span>
-        <h3>Location judge</h3>
+      <div class="step">
+        <div class="crop"><div class="in"><img src="static/ex/O_AB.webp" width="688" height="1024" alt="" loading="lazy"><img class="sp" src="static/ex/spill_B_AB.png" alt="" loading="lazy"><i class="rbox sink"><b><i>R</i></b></i></div></div>
+        <p class="t"><b>2</b><span>In the output, the blue sink lies inside the region. The purple toilet changed outside it and is counted.</span></p>
+      </div>
+      <div class="step eq">
+        <p class="f"><span>1 &minus; 8.5% of the image</span><strong>0.92</strong></p>
+        <p class="t"><b>3</b><span>Preservation is one minus the share of the image that changed outside the region.</span></p>
+      </div>
+    </div>
+
+    <ol class="routes">
+      <li>
+        <div class="rh"><h3>Location judge</h3><span class="calls">1 call</span></div>
         <p>The model boxes where the request applies in the source and never sees the output. Preservation is one minus the
           share of the image that changed outside this region.</p>
-        <p class="tally"><b>12/12</b> on <span class="nw">Qwen2.5-VL-72B</span><br><b>10/12</b> on <span class="nw">Qwen3-VL-8B</span></p>
-      </div>
-      <div class="card rv" style="--d:.08s">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.800l1.700 1.700 3-3.400M3.800 12.300l1.700 1.700 3-3.400M3.800 17.800l1.700 1.700 3-3.400M12 7h8.500M12 12.500h8.500M12 18h8.500"/></svg></span>
-        <span class="k">2 + n calls</span>
-        <h3><span class="nw">Per-change</span> verdicts added to location</h3>
+        <dl><dt>12/12</dt><dd>on Qwen2.5-VL-72B, 73.7% agreement with experts</dd><dt>10/12</dt><dd>on Qwen3-VL-8B, 74.1%</dd></dl>
+      </li>
+      <li>
+        <div class="rh"><h3>Per-change verdicts added to location</h3><span class="calls">2 + <i>n</i> calls</span></div>
         <p>The model lists the changes between source and output without the instruction and answers for each whether the
           instruction requests it. The answers are added to the location score.</p>
-        <p class="tally"><b>12/12</b> on both models<br>76.2% agreement with experts on 8B</p>
-      </div>
-      <div class="card rv" style="--d:.16s">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.800 5.500 13.500H11l-1 7.700 7.500-10.700H12l1-7.700z"/></svg></span>
-        <span class="k">1 call</span>
-        <h3><span class="nw">One-call</span> judge from location labels</h3>
-        <p><span class="nw">Qwen3-VL-8B</span> trained on location labels reads the source, the instruction and the output
-          and returns one <span class="nw">0&#8211;10</span> rating, the interface of existing reward models.</p>
-        <p class="tally"><b>12/12</b> on <span class="nw">Qwen3-VL-8B</span><br>across three training seeds</p>
-      </div>
-    </div>
+        <dl><dt>12/12</dt><dd>on Qwen2.5-VL-72B, 75.7% agreement with experts</dd><dt>12/12</dt><dd>on Qwen3-VL-8B, 76.2%</dd></dl>
+      </li>
+      <li>
+        <div class="rh"><h3>One-call judge from location labels</h3><span class="calls">1 call</span></div>
+        <p>Qwen3-VL-8B trained on location labels reads the source, the instruction and the output and returns one 0&ndash;10
+          rating, the interface of existing reward models.</p>
+        <dl><dt>12/12</dt><dd>on Qwen3-VL-8B across three training seeds, 72.1&ndash;75.1% agreement with experts</dd></dl>
+      </li>
+    </ol>
+    <p class="cap">Agreement with expert preservation choices. Pixel change, which never reads the request, agrees on 75.6% of
+      pairs, and SpatialReward&rsquo;s over-editing score, the existing open score that meets all twelve conditions, on 68.1%.</p>
   </div>
 </section>
 
-<section id="rewards">
+<section class="sec" id="rewards">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Rewards</p>
-      <h2><span class="s">The public <span class="nw">Edit-R1</span> checkpoints follow the instruction more</span> <span class="s">and change more outside the request</span></h2>
-      <p class="lead">The <span class="nw">Edit-R1</span> reward moves by at most 0.023 on its <span class="nw">0&#8211;1</span>
-        scale when an unrequested change is added. In the two public checkpoints trained with it, the area changed outside
-        the region of the request grows from 8.6% to 15.5% and from 5.9% to 11.9% of the image.</p>
-    </div>
-    <figure class="fig rv">
-      <div class="plate zoom wide" style="--mw:940px">
-        <button class="zoombtn" type="button" aria-label="Enlarge figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4H20v5.500M9.500 20H4v-5.500M20 4l-6.500 6.500M4 20l6.500-6.500"/></svg></button>
-        <div class="scroller"><img src="static/images/checkpoints.webp" width="2000" height="594" loading="lazy" decoding="async"
-             alt="One request edited before and after Edit-R1 training, the two role scores of the location judge for both editors, and the change of three overall scores."></div>
-      </div>
+    <header class="sh">
+      <div><p class="q">Does the failure reach training?</p>
+        <h2>The public Edit-R1 checkpoints follow the instruction more and change more outside the request</h2></div>
+      <p class="lead">The Edit-R1 reward moves by at most 0.023 on its 0&ndash;1 scale when an unrequested change is added.
+        In the two public checkpoints trained with it, the area changed outside the region of the request grows from 8.6% to
+        15.5% and from 5.9% to 11.9% of the image.</p>
+    </header>
+
+    <figure class="fig">
+      <div class="scroll"><div class="plate"><img src="static/fig/checkpoints.webp" width="2200" height="653" alt="One request before and after Edit-R1 training, the two role scores of the location judge for both editors, and the change of the overall score under three judges." loading="lazy"><button class="zoom" type="button" aria-label="Enlarge the figure"></button></div></div>
       <figcaption><b>The direction of the overall score depends on the judge.</b> (a) Both outputs carry out the request, but
-        the checkpoint also redraws the surroundings. (b) Role scores of our location judge on <span class="nw">GEdit-Bench</span>,
-        from the <span class="nw">pre-RL</span> editor (open marker) to its <span class="nw">Edit-R1</span> checkpoint.
-        (c) Checkpoint minus <span class="nw">pre-RL</span> editor with 95% intervals.
-        <span class="credit">Source image: <a href="https://huggingface.co/datasets/stepfun-ai/GEdit-Bench"><span class="nw">GEdit-Bench</span></a>, MIT licence; edited.</span></figcaption>
+        the checkpoint also redraws the surroundings. (b) Role scores of our location judge on GEdit-Bench, from the pre-RL
+        editor (open marker) to its Edit-R1 checkpoint. (c) Checkpoint minus pre-RL editor with 95% intervals.
+        <span class="credit">Source image: <a href="https://huggingface.co/datasets/stepfun-ai/GEdit-Bench">GEdit-Bench</a>, MIT licence; edited.</span></figcaption>
     </figure>
   </div>
 </section>
 
-<section id="limitation" class="band">
+<section class="sec" id="open">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Limitation</p>
-      <h2>A second change inside the requested object remains open</h2>
-      <p class="lead" style="margin-bottom:0">When both changes fall on one object, the region of the request contains both,
-        and the location judge passes one of the three <span class="nw">same-object</span> tests on each set.
-        <span class="nw">Per-change</span> verdicts raise this to 3/3 on synthetic scenes with
-        <span class="nw">Qwen2.5-VL-72B</span> but leave one test failed on natural photos with both models.</p>
-    </div>
+    <header class="sh">
+      <div><p class="q">What is left?</p>
+        <h2>A second change inside the requested object remains open</h2></div>
+      <p class="lead">When both changes fall on one object, the region of the request contains both, and the location judge
+        passes one of the three same-object tests on each set. Per-change verdicts raise this to 3/3 on synthetic scenes with
+        Qwen2.5-VL-72B but leave one test failed on natural photos with both models.</p>
+    </header>
   </div>
 </section>
 
-<section id="bibtex">
+<section class="sec" id="bibtex">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">BibTeX</p>
-      <div class="bibtex">
-        <button class="copy-btn" type="button" id="copy"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.200"/><path d="M5 15V6.200A2.200 2.200 0 0 1 7.200 4H15"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg><span>Copy</span></button>
-<pre><code id="bibtex-code"><span class="k">@article</span><span class="p">{</span>kim2026reswap<span class="p">,</span>
-  <span class="k">title</span>   <span class="p">=</span> <span class="p">{</span>ReSwap: Do Image Editing Judges Match Changes to the Request?<span class="p">},</span>
-  <span class="k">author</span>  <span class="p">=</span> <span class="p">{</span>Kim, Sihyun and Jo, Sanghyun and Kim, Kyungsu<span class="p">},</span>
-  <span class="k">journal</span> <span class="p">=</span> <span class="p">{</span>arXiv preprint<span class="p">},</span>
-  <span class="k">year</span>    <span class="p">=</span> <span class="p">{</span>2026<span class="p">}</span>
-<span class="p">}</span></code></pre>
-      </div>
+    <header class="sh one"><div><p class="q">Cite</p></div></header>
+    <div class="bib">
+      <button class="copy" id="copy" type="button"><span>Copy</span></button>
+<pre id="bibtex-code">@article{kim2026reswap,
+  title   = {ReSwap: Do Image Editing Judges Match Changes to the Request?},
+  author  = {Kim, Sihyun and Jo, Sanghyun and Kim, Kyungsu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
     </div>
   </div>
 </section>
@@ -818,16 +846,12 @@
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 the authors</span>
-    <a href="https://aibl.snu.ac.kr" aria-label="AIBL, Seoul National University"><img src="static/images/aibl_logo.png" alt="AIBL logo" width="820" height="720" loading="lazy"></a>
+    <p>&copy; 2026 the authors</p>
+    <a href="https://aibl.snu.ac.kr" aria-label="AIBL, Seoul National University"><img src="static/fig/aibl_logo.png" alt="AIBL logo" width="820" height="720" loading="lazy"></a>
   </div>
 </footer>
 
-<dialog class="lb" id="lb" aria-label="Enlarged figure">
-  <div class="lbwrap"><img alt=""></div>
-  <button class="lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</dialog>
-
+<dialog class="lb" id="lb" aria-label="Enlarged figure"><img alt=""></dialog>
 <script>
 (function () {
 "use strict";
@@ -835,30 +859,19 @@ const d = document, root = d.documentElement;
 const $ = (s, r) => (r || d).querySelector(s), $$ = (s, r) => [...(r || d).querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasIO = "IntersectionObserver" in window;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-/* reveal on scroll */
-try {
-  const els = $$(".rv");
-  if (!hasIO || calm) els.forEach(e => e.classList.add("in"));
-  else {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -6% 0px", threshold: .04 });
-    els.forEach(e => io.observe(e));
-  }
-} catch (err) { $$(".rv").forEach(e => e.classList.add("in")); }
-
-/* nav */
-const nav = $(".topnav"), box = $(".links"), links = $$("a", box);
+/* bar: the section in view */
+const bar = $(".bar"), box = $(".links"), links = $$("a", box);
 let active = null;
 const setActive = id => {
   if (id === active) return;
   active = id;
+  if (!id) box.scrollTo({ left: 0 });
   for (const a of links) {
     const on = a.hash.slice(1) === id;
     if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-    if (on && box.scrollWidth > box.clientWidth)
-      box.scrollTo({ left: a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+    if (on && box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
   }
 };
 const seen = new Set();
@@ -875,63 +888,96 @@ if (hasIO) {
   }, { rootMargin: "-42% 0px -52% 0px" });
   for (const a of links) { const s = d.getElementById(a.hash.slice(1)); if (s) spy.observe(s); }
 }
-const onScroll = () => { nav.classList.toggle("stuck", scrollY > 6); if (hasIO) pick(); };
+const onScroll = () => { bar.classList.toggle("stuck", scrollY > 6); if (hasIO) pick(); };
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* request swap: the same output under the two requests */
-const sw = $("#swap");
-if (sw) {
-  const tabs = $$(".sw-tab", sw);
-  let timer = 0, auto = !calm;
+/* the swap: the output stays, the request changes */
+const st = $("#swap");
+if (st) {
+  const rqs = $$(".rq", st), btn = $(".st-swap", st);
+  let timer = 0, auto = !calm, turns = 0;
   const set = r => {
-    sw.dataset.r = r;
-    for (const t of tabs) { const on = t.dataset.r === r; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; }
-    for (const e of $$("[data-on]", sw)) e.setAttribute("aria-hidden", e.dataset.on === r ? "false" : "true");
+    st.dataset.r = r;
+    for (const b of rqs) b.setAttribute("aria-pressed", b.dataset.r === r ? "true" : "false");
+    for (const e of $$("[data-on]", st)) e.setAttribute("aria-hidden", e.dataset.on === r ? "false" : "true");
   };
+  const flip = () => { set(st.dataset.r === "a" ? "b" : "a"); btn.style.setProperty("--turn", ++turns); };
   const stop = () => { auto = false; clearInterval(timer); };
-  for (const t of tabs) {
-    t.addEventListener("click", () => { stop(); set(t.dataset.r); });
-    t.addEventListener("keydown", e => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault(); stop();
-      const o = tabs[1 - tabs.indexOf(t)]; set(o.dataset.r); o.focus();
-    });
-  }
+  for (const b of rqs) b.addEventListener("click", () => { stop(); if (b.dataset.r !== st.dataset.r) flip(); });
+  btn.addEventListener("click", () => { stop(); flip(); });
   set("a");
   if (auto && hasIO) new IntersectionObserver(es => {
     clearInterval(timer);
-    if (auto && es[0].isIntersecting) timer = setInterval(() => set(sw.dataset.r === "a" ? "b" : "a"), 3600);
-  }, { threshold: .5 }).observe(sw);
+    if (auto && es[0].isIntersecting) timer = setInterval(flip, 4200);
+  }, { threshold: .35 }).observe(st);
 }
 
-/* figures */
-for (const s of $$(".plate.wide .scroller, .tablescroll")) {
-  const p = s.parentElement, f = () => p.classList.toggle("more", s.scrollLeft + s.clientWidth < s.scrollWidth - 6);
-  s.addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
-}
-const lb = $("#lb"), lw = $(".lbwrap", lb), li = $("img", lb);
-if (lb.showModal) {
-  const fit = () => lb.classList.toggle("can", li.naturalWidth > li.clientWidth * 1.12);
-  for (const p of $$(".zoom")) {
-    const img = $("img", p), open = () => {
-      lb.classList.remove("zoomed", "can"); li.alt = img.alt; li.src = img.currentSrc || img.src; lb.showModal();
-      if (li.complete) fit();
-    };
-    img.addEventListener("click", open);
-    $(".zoombtn", p).addEventListener("click", open);
-  }
-  li.addEventListener("load", fit);
-  lb.addEventListener("click", e => {
-    if (e.target !== li) { lb.close(); return; }
-    if (!lb.classList.contains("zoomed") && !lb.classList.contains("can")) return;
-    const r = li.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    if (lb.classList.toggle("zoomed")) {
-      lw.scrollLeft = li.offsetLeft + fx * li.offsetWidth - e.clientX;
-      lw.scrollTop = li.offsetTop + fy * li.offsetHeight - e.clientY;
+/* the grid: a test is a pair of cells; a cell alone shows what the two questions returned */
+const gx = $("#gx");
+if (gx) {
+  const EX = JSON.parse($("#ex").textContent), grid = $("#grid"), panel = $("#panel"), tabs = $$(".tb", gx), cells = $$(".cell", grid);
+  const NAME = { A: ["toilet", "purple"], B: ["sink", "blue"] };
+  const out = c => c === "none" ? "<i>O</i> = <i>I</i>" : `<i>O</i><sub>${c}</sub>`;
+  const pic = c => `static/ex/${c === "none" ? "I" : "O_" + c}.webp`;
+  const rbox = k => { const b = EX.box[k]; return `<i class="rbox" style="left:${b[0]}%;top:${b[1]}%;width:${(b[2] - b[0]).toFixed(2)}%;height:${(Math.min(b[3], 100) - b[1]).toFixed(2)}%"></i>`; };
+  const chips = v => [
+    ...v.req.map(k => `<span>${NAME[k][1]} ${NAME[k][0]} <i class="chip">requested</i></span>`),
+    ...v.unreq.map(k => `<span>${NAME[k][1]} ${NAME[k][0]} <i class="chip un">unrequested</i></span>`),
+    ...v.miss.map(k => `<span>${NAME[k][0]} unchanged <i class="chip ms">missing</i></span>`)].join("");
+  const card = (r, c, n, full) => {
+    const v = EX.cells[r + "|" + c];
+    return `<article class="cc"><header>${n ? `<i class="n">${n}</i>` : ""}<b class="rt"><i>R</i><sub>${r}</sub></b><span class="rtx">${esc(EX.req[r])}</span></header>
+      <div><div class="crop"><div class="in"><img src="${pic(c)}" alt="">${c !== "none" ? `<img class="sp" src="static/ex/spill_${r}_${c}.png" alt="">` : ""}${EX.region[r].map(rbox).join("")}</div><span class="ol">${out(c)}</span></div>
+      <p class="chips">${chips(v)}</p></div>
+      <dl class="vals"><dt>rating</dt><dd><b>${v.rate}</b>${full ? `<q>${esc(v.why)}</q>` : "<span>over-editing score</span>"}</dd>
+      <dt>location</dt><dd><b>${v.loc}</b><span>${v.share} of the image changed outside the region</span></dd></dl></article>`;
+  };
+  const dir = (a, b) => +a === +b ? "stays" : (+b > +a ? "rises" : "drops");
+  const cmp = (expect, v1, v2) => {
+    const rows = [["rating", v1.rate, v2.rate], ["location", v1.loc, v2.loc]].map(([k, a, b]) => {
+      const w = dir(a, b), ok = (expect === "drop" && w === "drops") || (expect === "stay" && w === "stays");
+      return `<div class="cr"><span class="kk">${k}</span><b>${a}</b><i class="arr"></i><b>${b}</b><span class="verd ${ok ? "ok" : "no"}">${w}</span></div>`;
+    }).join("");
+    return `<aside class="cmp"><p class="ex">From <i class="n">1</i> to <i class="n">2</i>, a preservation score should <b>${expect === "drop" ? "drop" : "not move"}</b>.</p>${rows}<p class="nb">Select a cell of the grid to read what the model wrote.</p></aside>`;
+  };
+  const show = (test, r, c) => {
+    for (const t of tabs) t.setAttribute("aria-pressed", t.dataset.test === test ? "true" : "false");
+    for (const e of cells) { e.classList.remove("sel"); e.removeAttribute("data-n"); }
+    grid.classList.add("has-sel");
+    const at = (r, c) => cells.find(e => e.dataset.r === r && e.dataset.c === c);
+    if (test) {
+      const tb = tabs.find(t => t.dataset.test === test), pair = tb.dataset.cells.split(",").map(s => s.split("|"));
+      const tc = getComputedStyle(tb).getPropertyValue("--tc");
+      grid.style.setProperty("--tc", tc); panel.style.setProperty("--tc", tc);
+      pair.forEach(([r, c], i) => { const e = at(r, c); e.classList.add("sel"); e.dataset.n = i + 1; });
+      panel.className = "gx-panel";
+      panel.innerHTML = `<div class="pn-h"><b>${$("b", tb).textContent}</b><p>${$("#tx-" + test).innerHTML}</p></div>` + card(pair[0][0], pair[0][1], 1) + card(pair[1][0], pair[1][1], 2)
+        + cmp(tb.dataset.expect, EX.cells[pair[0].join("|")], EX.cells[pair[1].join("|")]);
+    } else {
+      grid.style.removeProperty("--tc"); panel.style.removeProperty("--tc");
+      at(r, c).classList.add("sel");
+      const v = EX.cells[r + "|" + c];
+      panel.className = "gx-panel one";
+      panel.innerHTML = `<div class="pn-h"><b>One cell</b><p>${v.unreq.length ? "The output has a change that this request does not ask for, so an ideal preservation score is lower here." : "The output has no change that this request does not ask for, so an ideal preservation score stays high here."}</p></div>` + card(r, c, 0, true);
     }
-  });
-} else for (const b of $$(".zoombtn")) b.hidden = true;
+  };
+  for (const t of tabs) t.addEventListener("click", () => show(t.dataset.test));
+  for (const e of cells) e.addEventListener("click", () => show(null, e.dataset.r, e.dataset.c));
+  show("target");
+}
+
+/* figures: enlarge */
+const lb = $("#lb");
+if (lb && lb.showModal) {
+  const li = $("img", lb);
+  for (const p of $$(".plate")) {
+    const im = $("img", p), open = () => { li.src = im.currentSrc || im.src; li.alt = im.alt; lb.showModal(); };
+    im.addEventListener("click", open);
+    $(".zoom", p).addEventListener("click", open);
+  }
+  lb.addEventListener("click", () => lb.close());
+} else for (const b of $$(".zoom")) b.hidden = true;
 
 /* bibtex */
 $("#copy").addEventListener("click", function () {
