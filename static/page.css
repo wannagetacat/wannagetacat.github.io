@@ -55,7 +55,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .page { max-width: 980px; margin: 0 auto; padding: 104px 32px 72px; }
 
 /* ---- header ---- */
-.head { padding-bottom: 56px; }
+.head { padding-bottom: 56px; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: 40px; }
+.head-text { min-width: 0; }
+.photo { display: block; width: 148px; height: auto; flex: none; border-radius: 3px; background: var(--rule); }
 .head h1 {
   margin: 0;
   font-size: clamp(42px, 7vw, 62px);
@@ -195,7 +197,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 @media (max-width: 600px) {
   body { font-size: 17.5px; }
   .page { padding: 52px 22px 56px; }
-  .head { padding-bottom: 40px; }
+  .head { padding-bottom: 40px; flex-direction: column; gap: 26px; }
+  .photo { width: 112px; }
   .pub { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
   .thumb { width: 204px; }
+}
+@media (max-width: 600px) {
+  .edu li { grid-template-columns: minmax(0, 1fr); }
+  .edu .when { grid-column: 1; grid-row: auto; padding: 0 0 2px; }
+  .role { text-wrap: wrap; }
 }
