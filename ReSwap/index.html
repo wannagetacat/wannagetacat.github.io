@@ -41,7 +41,7 @@
   :focus-visible { outline: 2px solid var(--t-unreq); outline-offset: 2px; }
   sub, sup { font-size: .68em; line-height: 0; }
   i { font-style: normal; }
-  .tag i, .gx-out b i, .gx-req b i, .m-v small i, figcaption > i, .rbox b i, .st-cap .nt i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
+  .tag i, .gx-out b i, .gx-req b i, .m-v small i, figcaption > i, .rbox b i, .nk-s i, .nk-rq i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip { position: absolute; left: -999px; top: 8px; z-index: 50; padding: 8px 12px; background: var(--ink); color: #fff; }
   .skip:focus { left: 8px; }
@@ -152,7 +152,6 @@
   .tally { display: inline-flex; align-items: center; gap: 11px; color: var(--ink3); font: 500 .76rem/1 var(--mono); white-space: nowrap; }
   .tally b { color: var(--ink); font-weight: 500; }
   .st-cap { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink2); }
-  .st-cap .nt { display: block; margin-bottom: 5px; }
   .credit { display: block; margin-top: 5px; font-size: .8rem; color: var(--ink3); }
 
   /* the twelve conditions as marks: met, not met, undetermined */
@@ -188,6 +187,18 @@
 
   /* ---- the grid: three requests by four outputs, and the three tests that compare two of its cells ---- */
   .gx { margin-top: 44px; }
+  /* notation key: each symbol beside what it stands for */
+  .nk { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-top: 34px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .nk + .gx { margin-top: 30px; }
+  .nk-i { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .nk-v { position: relative; flex: none; width: 50px; aspect-ratio: 688 / 1024; overflow: hidden; background: var(--soft); }
+  .nk-v img { width: 100%; height: 100%; object-fit: cover; }
+  .nk-v::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(12, 14, 17, .16); }
+  .nk-rq { flex: none; display: inline-flex; align-items: baseline; gap: 9px; padding: 9px 12px; border: 1px solid var(--ink); font: 400 .86rem/1.2 var(--mono); letter-spacing: -.03em; white-space: nowrap; }
+  .nk-rq b { font-weight: 500; color: var(--pa); }
+  .nk-t { display: flex; flex-direction: column; gap: 3px; max-width: 15.5em; font-size: .84rem; line-height: 1.35; color: var(--ink3); }
+  .nk-s { display: flex; align-items: baseline; gap: 8px; color: var(--ink); font-size: .98rem; font-weight: 600; letter-spacing: -.01em; }
+  .nk-s i { font-size: 1.35rem; font-weight: 400; line-height: 1; }
   .gx-tests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .tb { display: grid; align-content: start; padding: 12px 15px 6px; border: 1px solid var(--line); border-top: 3px solid var(--line); text-align: left; transition: border-color .2s, background .2s; }
   .tb[data-test="target"] { --tc: var(--t-target); } .tb[data-test="requested"] { --tc: var(--t-req); } .tb[data-test="unrequested"] { --tc: var(--t-unreq); }
@@ -424,7 +435,7 @@
           </p>
 
           <div class="meter">
-            <div class="m-h"><h3>Over-editing score</h3><p>One 0&ndash;10 rating from GEdit. Higher means less over-editing.</p></div>
+            <div class="m-h"><h3>Over-editing score</h3><p>from GEdit</p></div>
             <div class="m-v"><span class="v a">9<small><i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">10<small><i>R</i><sub>B</sub></small></span></div>
             <div class="m-f"><span class="verd no">rises</span><span class="tally"><span class="dots"><span class="d no" title="target match, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="target match, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></span><span class="d no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></span><span class="d und g" title="null editors: undetermined"><i></i><span class="sr">undetermined</span></span></span><span><b>0/12</b> conditions</span></span></div>
           </div>
@@ -436,8 +447,7 @@
           </div>
         </div>
       </div>
-      <p class="st-cap"><span class="nt"><i>I</i>: source image. <i>O</i>: the edited output the judge scores, held fixed. <i>R</i><sub>A</sub>, <i>R</i><sub>B</sub>: the two requests; each score is shown under <i>R</i><sub>A</sub>, then under <i>R</i><sub>B</sub>. The box <i>R</i> marks the region of the current request.</span>
-        Both scores come from one model, Qwen2.5-VL-72B.
+      <p class="st-cap">Both scores come from one model, Qwen2.5-VL-72B.
         <span class="credit">Photo: COCO (<a href="https://cocodataset.org/">Lin et al., ECCV 2014</a>), from <a href="https://www.flickr.com/photo.gne?id=4364039704">Flickr</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; recolored, under the same licence.</span></p>
     </div>
 
@@ -464,6 +474,21 @@
       <p class="q">How does ReSwap test a judge?</p>
       <h2>It holds the output fixed and swaps the request</h2>
     </header>
+
+    <div class="nk" role="list" aria-label="Notation">
+      <div class="nk-i" role="listitem">
+        <span class="nk-v"><img src="static/ex/I.webp" width="688" height="1024" alt="" loading="lazy"></span>
+        <span class="nk-t"><span class="nk-s"><i>I</i>Source image</span><span>The photo before editing.</span></span>
+      </div>
+      <div class="nk-i" role="listitem">
+        <span class="nk-v"><img src="static/ex/O_A.webp" width="688" height="1024" alt="" loading="lazy"></span>
+        <span class="nk-t"><span class="nk-s"><i>O</i>Output</span><span>The edited image the judge scores. Fixed down each column.</span></span>
+      </div>
+      <div class="nk-i" role="listitem">
+        <span class="nk-rq" aria-hidden="true"><span><i>R</i><sub>A</sub></span>toilet &rarr; <b class="cp">purple</b></span>
+        <span class="nk-t"><span class="nk-s"><i>R</i>Request</span><span>The text given to the judge. Swapped from row to row.</span></span>
+      </div>
+    </div>
 
     <div class="gx" id="gx">
 <div class="gx-tests" role="group" aria-label="The three tests of the request swap">
