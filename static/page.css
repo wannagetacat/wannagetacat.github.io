@@ -175,8 +175,9 @@ br.wide { display: none; }
 }
 
 /* ---- biography ---- */
-.bio { max-width: 38em; min-height: 6.2em; }
-.bio p + p { margin-top: 0.9em; }
+.bio { max-width: 34em; min-height: 6.2em; line-height: 1.7; }
+.bio p + p { margin-top: 1.2em; }
+.bio b { font-weight: 600; }
 
 /* ---- news ---- */
 .news { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 11px; }
