@@ -41,7 +41,7 @@
   :focus-visible { outline: 2px solid var(--t-unreq); outline-offset: 2px; }
   sub, sup { font-size: .68em; line-height: 0; }
   i { font-style: normal; }
-  .tag i, .gx-out b i, .gx-req b i, .m-v small i, figcaption > i, .rbox b i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
+  .tag i, .gx-out b i, .gx-req b i, .m-v small i, figcaption > i, .rbox b i, .st-cap .nt i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip { position: absolute; left: -999px; top: 8px; z-index: 50; padding: 8px 12px; background: var(--ink); color: #fff; }
   .skip:focus { left: 8px; }
@@ -152,6 +152,7 @@
   .tally { display: inline-flex; align-items: center; gap: 11px; color: var(--ink3); font: 500 .76rem/1 var(--mono); white-space: nowrap; }
   .tally b { color: var(--ink); font-weight: 500; }
   .st-cap { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink2); }
+  .st-cap .nt { display: block; margin-bottom: 5px; }
   .credit { display: block; margin-top: 5px; font-size: .8rem; color: var(--ink3); }
 
   /* the twelve conditions as marks: met, not met, undetermined */
@@ -423,7 +424,7 @@
           </p>
 
           <div class="meter">
-            <div class="m-h"><h3>One 0&ndash;10 rating</h3><p>GEdit&rsquo;s over-editing score</p></div>
+            <div class="m-h"><h3>Over-editing score</h3><p>One 0&ndash;10 rating from GEdit. Higher means less over-editing.</p></div>
             <div class="m-v"><span class="v a">9<small><i>R</i><sub>A</sub></small></span><i class="arr" aria-hidden="true"></i><span class="v b">10<small><i>R</i><sub>B</sub></small></span></div>
             <div class="m-f"><span class="verd no">rises</span><span class="tally"><span class="dots"><span class="d no" title="target match, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="target match, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="requested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d und" title="requested change, nat: undetermined"><i></i><span class="sr">undetermined</span></span><span class="d no g" title="unrequested change, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change, nat: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="unrequested change in real edits, recolor: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, replace: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="unrequested change in real edits, removal: not met"><i></i><span class="sr">not met</span></span><span class="d no g" title="source swap, syn: not met"><i></i><span class="sr">not met</span></span><span class="d no" title="source swap, nat: not met"><i></i><span class="sr">not met</span></span><span class="d und g" title="null editors: undetermined"><i></i><span class="sr">undetermined</span></span></span><span><b>0/12</b> conditions</span></span></div>
           </div>
@@ -435,7 +436,8 @@
           </div>
         </div>
       </div>
-      <p class="st-cap">Both scores come from one model, Qwen2.5-VL-72B.
+      <p class="st-cap"><span class="nt"><i>I</i>: source image. <i>O</i>: the edited output the judge scores, held fixed. <i>R</i><sub>A</sub>, <i>R</i><sub>B</sub>: the two requests; each score is shown under <i>R</i><sub>A</sub>, then under <i>R</i><sub>B</sub>. The box <i>R</i> marks the region of the current request.</span>
+        Both scores come from one model, Qwen2.5-VL-72B.
         <span class="credit">Photo: COCO (<a href="https://cocodataset.org/">Lin et al., ECCV 2014</a>), from <a href="https://www.flickr.com/photo.gne?id=4364039704">Flickr</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; recolored, under the same licence.</span></p>
     </div>
 
